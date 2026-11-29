@@ -512,18 +512,17 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 /* off the clock */
 .vhobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
 /* story map, phone */
-.vmap .mstops{position:relative;z-index:3;list-style:none;margin:8px 0 56px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 8px}
-.vmap .mstops li:nth-child(even){position:relative;top:54px}
-.mstop{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:4px;display:grid;justify-items:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;width:100%}
-.mi{display:grid;place-items:center;border-radius:50%;border:1.5px solid currentColor;background:var(--sbg,#0A090B);transition:transform .25s cubic-bezier(.2,1.4,.4,1),border-color .25s,box-shadow .25s}
-.vmap .mi{width:72px;height:72px}
-.mi svg{width:62%;height:62%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
-.mi svg .a{stroke:var(--sacc,#FCDF03)} .mi svg .f{fill:var(--sacc,#FCDF03);stroke:none}
-.mn{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:.6em;align-items:center;white-space:nowrap}
-.mn b{font-weight:500;color:var(--sacc,#FCDF03)}
-.mstop.wk .mi,.dstop.wk .mi{border-color:var(--sacc,#FCDF03);box-shadow:0 0 0 5px rgba(252,223,3,.16)}
-.mstop:active .mi{transform:scale(.93)}
-.mstop:focus-visible{outline:none}.mstop:focus-visible .mi{box-shadow:0 0 0 3px var(--sacc,#FCDF03)}
+.vmap .mstops{position:relative;z-index:3;list-style:none;margin:6px 0 40px -50px;padding:0}
+.mrow{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:grid;grid-template-columns:150px 1fr;align-items:center;min-height:68px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
+.mrow.lit{opacity:1}
+.mslot{display:block;width:150px;height:68px;margin-left:50px}
+.mrow .mlab{display:grid;gap:0;padding-left:0;margin-left:0}
+.vmap .mrow{grid-template-columns:200px 1fr}
+.mur{font-family:var(--f-urdu);font-weight:700;font-size:22px;line-height:1.7;direction:rtl;justify-self:start}
+.men{font-family:var(--f-text);font-style:italic;font-size:15px;line-height:1.2;display:flex;align-items:baseline;gap:10px;margin-left:-40px}
+.men b{font-family:var(--f-mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--sacc,#FCDF03);width:30px;text-align:right;flex:none}
+.mrow:active .mlab{transform:translateX(3px)}
+.mrow:focus-visible{outline:2px solid var(--sacc,#FCDF03);outline-offset:-2px}
 /* story map, desktop */
 .dmap{position:fixed;inset:0;z-index:4;background:#0A090B;color:#F3F3F3;--bg:#0A090B;--fg:#F3F3F3;--acc:#FCDF03;--sbg:#0A090B;--sacc:#FCDF03;visibility:hidden;will-change:transform;box-shadow:-40px 0 90px rgba(0,0,0,.3);display:grid;grid-template-rows:auto 1fr;padding:clamp(28px,7vh,72px) 5vw calc(70px + 3vh);box-sizing:border-box}
 .dmap.on{visibility:visible}
@@ -1395,32 +1394,43 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 <nav class="chapters" aria-label="Chapters" id="chapters"></nav>
 
 <script>
-/* ---------- the story map: one drawing per chapter, threaded on the ink line; tap a stop to jump there ---------- */
+/* ---------- the story map (phone): the pen draws each chapter in miniature down the left, names in a column on the right ---------- */
 (function(){
-  const I={
-    spark:'<path d="M0-16a11 11 0 0 0-6.5 19.8V8h13V3.8A11 11 0 0 0 0-16z"/><path d="M-5 12h10M-3 16h6"/><path class="a" d="M0 8V0M0 0l-3.5-4.5M0 0l3.5-4.5"/>',
-    edges:'<path d="M-20 16h40"/><path d="M-17 16V3h5v13M-11 16V-3l4-5 4 5v19"/><path d="M2 16v-27M0-4h4"/><path class="a" d="M7 16V5a5.5 5.5 0 0 1 11 0v11"/>',
-    systems:'<path d="M-21 4h9l3-7 4 15 5-25 4 17h17"/>',
-    family:'<circle cx="-11" cy="5" r="5.5"/><circle cx="1" cy="-3" r="7.5"/><circle class="a" cx="13" cy="6" r="4.5"/>',
-    drives:'<rect x="-12" y="-18" width="24" height="36" rx="11"/><path class="a" d="M0-9a4.5 4.5 0 1 1-.01 0zM-2.6-2h5.2l1.8 11h-8.8z"/>',
-    work:'<path d="M-17-6L-7-15L6-5L17-13L13 10L1 15L-11 9Z"/><circle class="f" cx="-17" cy="-6" r="2.8"/><circle class="f" cx="-7" cy="-15" r="2.8"/><circle class="f" cx="6" cy="-5" r="2.8"/><circle class="f" cx="17" cy="-13" r="2.8"/><circle class="f" cx="13" cy="10" r="2.8"/><circle class="f" cx="1" cy="15" r="2.8"/><circle class="f" cx="-11" cy="9" r="2.8"/>',
-    travels:'<path d="M18 0q-1.6-2.3-6-2.3H3L-4.5-17h-4L-4-2.3h-8.5l-3.5-5h-3l2 6v2.6l-2 6h3l3.5-5H-4L-8.5 17h4L3 2.3h9Q16.4 2.3 18 0z"/>',
-    off:'<circle cx="-11" cy="6" r="8"/><circle cx="11" cy="6" r="8"/><path d="M-11 6l6-12h11l5 12M-5-6l5 12 6-12M-8-10h6"/><path class="a" d="M4-10h5"/>',
-    thread:'<path d="M-21 9c7 0 10-3 12-9s7-10 12-6-1 13-7 11-4-13 5-14 13 9 20 11"/>',
-    lantern:'<path d="M0-21v5M-4-16h8M-9-7q1-8 9-9 8 1 9 9zM-10-7h20M-8-7v19M8-7v19M-10 12h20l-3 5h-14z"/><path class="a" d="M0-2q4.5 5 2.2 8.5-2.2 3-4.4 0Q-4.5 3 0-2z"/>'
+  // each drawing is made by the ink line itself: it enters at (-30,y) and leaves at (30,y); every second one is mirrored so the line drops straight to the next
+  const MO={
+    spark:"M-30,20 C-16,20 -8,20 -6,14 L-6,9 C-17,3 -17,-17 0,-19 C17,-17 17,3 6,9 L6,14 C8,20 16,20 30,20",
+    edges:"M-30,14 L-22,14 L-22,1 L-16,1 L-16,14 L-12,14 L-12,-5 L-8,-11 L-4,-5 L-4,14 L1,14 L1,-20 L3,-20 L3,14 L8,14 L8,3 C8,-5 20,-5 20,3 L20,14 L30,14",
+    systems:"M-30,4 L-14,4 L-10,-4 L-6,4 L-2,4 L3,-22 L8,22 L12,4 L30,4",
+    family:"M-30,12 L-22,12 L-22,6 A6,6 0 1 1 -10,6 A6,6 0 1 1 -22,6 L-7,-1 A8,8 0 1 1 9,-1 A8,8 0 1 1 -7,-1 L13,8 A5,5 0 1 1 23,8 A5,5 0 1 1 13,8 L23,12 L30,12",
+    drives:"M-30,18 L-13,18 L-13,-6 C-13,-23 13,-23 13,-6 L13,18 L-13,18 L-3,12 L-2,0 C-7,-3 -6,-12 0,-12 C6,-12 7,-3 2,0 L3,12 L13,18 L30,18",
+    work:"M-30,10 L-20,-4 L-8,-15 L5,-5 L17,-13 L21,8 L6,15 L-7,9 L-20,-4 L-7,9 L30,12",
+    travels:"M-30,16 C-18,16 -10,10 -2,2 C6,-6 14,-12 26,-14",
+    off:"M-30,12 L-23,8 A9.5,9.5 0 1 1 -4,8 A9.5,9.5 0 1 1 -23,8 L-13.5,8 L-4,-9 L9,-9 L13.5,8 L0,8 L-4,-9 L-6,-14 L-1,-14 L-4,-9 L9,-9 L7,-15 L12,-15 L7,-15 L13.5,8 L4,8 A9.5,9.5 0 1 1 23,8 A9.5,9.5 0 1 1 4,8 L23,8 L30,12",
+    thread:"M-30,10 C-18,10 -14,6 -10,-2 C-6,-13 7,-15 9,-4 C11,7 -3,11 -7,2 C-11,-7 0,-15 11,-11 C20,-7 21,9 30,10",
+    lantern:"M-30,-24 L0,-24 L0,-17 L-9,-9 L-11,10 L-6,17 L6,17 L11,10 L9,-9 L0,-17 L0,-9 L0,17 L0,23 L30,23"
   };
-  // [desktop rail label, phone chapter id, numeral, name, drawing]
-  const STOPS=[["Spark","spark","I","Spark","spark"],["Edges","edges","II","Edges","edges"],["Systems","systems","III","Systems","systems"],["Family","family","IV","Family","family"],
-    ["Drives","drives","V","Drives","drives"],["Work","work","✦","The Work","work"],["Travels","travels","VI","Travels","travels"],["Off duty","off-the-clock","VII","Off the clock","off"],
-    ["Thread","thread","VIII","Thread","thread"],["Lantern","lantern","IX","Lantern","lantern"]];
-  const icon=k=>`<span class="mi" aria-hidden="true"><svg viewBox="-24 -24 48 48">${I[k]}</svg></span>`;
+  const trm=(d,dx,dy,sx,sy)=>d.replace(/([MLCA])([^MLCA]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).map(Number);
+    if(c==="A") return `A${Math.abs(n[0]*sx)},${Math.abs(n[1]*sy)} ${n[2]} ${n[3]} ${sx<0?1-n[4]:n[4]} ${(n[5]*sx+dx).toFixed(2)},${(n[6]*sy+dy).toFixed(2)}`;
+    const o=[];for(let i=0;i<n.length;i+=2)o.push(`${(n[i]*sx+dx).toFixed(2)},${(n[i+1]*sy+dy).toFixed(2)}`);return c+o.join(" ");});
+  const SC=0.92, OFF=[38,50], ROWH=68;
+  window.__MAPDRAW={MO,trm,SC,OFF};
+  // [phone chapter id, numeral, name, urdu, chapter colour, drawing]
+  const STOPS=[["spark","I","Spark","چنگاری","#FCDF03","spark"],["edges","II","Edges of growth","سفر","#F3F3F3","edges"],["systems","III","Weight of systems","نظام","#F3F3F3","systems"],
+    ["family","IV","Family","گھر","#0A8FB6","family"],["drives","V","What drives me","تجسس","#EE1C25","drives"],["work","✦","The work","کام","#F3F3F3","work"],
+    ["travels","VI","Travels","سیاحت","#FCDF03","travels"],["off-the-clock","VII","Off the clock","شوق","#0A8FB6","off"],["thread","VIII","The thread","دھاگا","#F3F3F3","thread"],["lantern","IX","The lantern","فانوس","#F3F3F3","lantern"]];
+  // the few marks a single line can't make: the constellation's stars, the plane, the flame, the bulb's rays
+  const tx=(d,dx,dy,sc)=>d.replace(/-?[\d.]+,-?[\d.]+/g,m=>{const[x,y]=m.split(",").map(Number);return `${(x*sc+dx).toFixed(1)},${(y*sc+dy).toFixed(1)}`;});
+  const extra=(k,cx,cy,mx)=>{const Y="#FCDF03",P="#F3F3F3";
+    if(k==="work") return [[-20,-4],[-8,-15],[5,-5],[17,-13],[21,8],[6,15],[-7,9]].map(p=>`<circle cx="${cx+p[0]*SC*mx}" cy="${cy+p[1]*SC}" r="2.7" fill="${Y}"/>`).join("");
+    if(k==="travels") return `<path fill="${P}" transform="rotate(-22 ${cx+28*SC*mx} ${cy-15*SC})" d="${tx("M8,0 Q7,-1 4,-1 L1,-1 L-2,-7 L-4,-7 L-2,-1 L-6,-1 L-7,-3 L-8,-3 L-7.5,0 L-8,3 L-7,3 L-6,1 L-2,1 L-4,7 L-2,7 L1,1 L4,1 Q7,1 8,0Z",cx+28*SC*mx,cy-15*SC,1.35)}"/>`;
+    if(k==="lantern") return `<path fill="${Y}" d="${tx("M0,-2 Q5,4 2.5,8 Q0,11 -2.5,8 Q-5,4 0,-2Z",cx,cy+SC,1.05)}"/>`;
+    if(k==="spark") return [[-24,-20],[0,-30],[24,-20]].map(p=>`<path stroke="${Y}" stroke-width="2" stroke-linecap="round" d="M${cx+p[0]*SC*.8},${cy+p[1]*SC*.8} L${cx+p[0]*SC},${cy+p[1]*SC}"/>`).join("");
+    return ""; };
   const phoneJump=id=>{ try{history.pushState(null,"","#"+id);}catch(e){} dispatchEvent(new PopStateEvent("popstate")); };
-    // phone: a two-column trail of stops inside the storybook
   const ol=document.getElementById("vmapstops");
-  if(ol) STOPS.forEach(([dn,id,rn,name,k])=>{ const li=document.createElement("li"); li.className="rv";
-    li.innerHTML=`<button type="button" class="mstop${k==="work"?" wk":""}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}">${icon(k)}<span class="mn"><b>${rn}</b>${name}</span></button>`;
+  if(ol) STOPS.forEach(([id,rn,name,ur,col,k],i)=>{ const li=document.createElement("li");
+    li.innerHTML=`<button type="button" class="mrow" data-lit data-lit-at=".2" data-k="${k}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}"><span class="mslot" aria-hidden="true"><svg viewBox="0 0 150 ${ROWH}" width="150" height="${ROWH}">${extra(k,OFF[i%2],ROWH/2,i%2?-1:1)}</svg></span><span class="mlab"><span class="mur" lang="ur" style="color:${col}">${ur}</span><span class="men"><b>${rn}</b>${name}</span></span></button>`;
     li.firstChild.addEventListener("click",()=>phoneJump(id)); ol.appendChild(li); });
-  // desktop keeps its original opening: the map lives on the phone only
 })();
 </script>
 
@@ -2105,10 +2115,16 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     function curl(y,side){const cx=X0+(side||9),r=9;S([[cx+r,y-r],[cx,y-2*r+2],[cx-r,y-r],[cx,y],[X0,y+r+6]]);}
     S([[X0,0],[X0,12]]);
     const n=s.name;
-    if(n==="map"){const st=qa(".mstop .mi").map(R); if(st.length){const a=st[0]; G(a.cy-70); S([[X0+16,a.cy-34],[a.cx-40,a.cy-4],[a.cx,a.cy]]);
-        // beads on a thread: the line runs through each stop's disc (the discs sit above it) and turns in the open space between the columns
-        for(let k=1;k<st.length;k++){const pv=st[k-1],c=st[k],mx=(pv.cx+c.cx)/2,dy=c.cy-pv.cy; S([[mx,pv.cy+dy*.18],[mx,c.cy-dy*.18],[c.cx,c.cy]]);}
-        const z=st[st.length-1]; S([[z.cx-30,z.b+46],[X0+12,z.b+66]]);} G(H-1);}
+    if(n==="map"){const M=window.__MAPDRAW, rows=qa(".mrow"); if(M&&rows.length){
+        const tmp=document.createElementNS("http://www.w3.org/2000/svg","path"); s.svg.appendChild(tmp);
+        const draw=rows.map((row,i)=>{const sl=R(row.querySelector(".mslot")), cx=sl.l+M.OFF[i%2], cy=sl.t+sl.h/2, sx=i%2?-M.SC:M.SC;
+          tmp.setAttribute("d",M.trm(M.MO[row.dataset.k],cx,cy,sx,M.SC)); const Ltot=tmp.getTotalLength(), pts=[];
+          for(let l=0;l<=Ltot;l+=1.6){const p=tmp.getPointAtLength(l);pts.push([p.x,p.y]);} const e=tmp.getPointAtLength(Ltot); pts.push([e.x,e.y]); return pts;});
+        tmp.remove();
+        const a=draw[0][0]; G(a[1]-40); S([[X0+4,a[1]-16],[a[0]-6,a[1]]]);
+        // each drawing is traced point by point; between chapters the pen drops straight down to the next
+        draw.forEach(pts=>L(pts));
+        const z=draw[draw.length-1].slice(-1)[0]; S([[z[0]-14,z[1]+22],[X0+10,z[1]+40]]);} G(H-1);}
     if(n==="spark"){const b=R(q(".vbulb")),c=[b.cx,b.t+b.h*.36],rr=b.w*.62;
       G(b.t+b.h*.2);
       const hd=R(q(".vh")).b+16,ty=Math.max(c[1]-rr*.98,hd);
