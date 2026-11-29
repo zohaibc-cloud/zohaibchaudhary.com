@@ -1682,7 +1682,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     XP=Math.max(0,Math.min(maxX,origin+WORK_U*kp-iw*0.985)); DW=Math.round(ih*1.7); PL=Math.round(ih*1.8);
     // quicker stretches: the open road after Off the clock, and the Lantern, travel further per scroll so the ending never drags
     // each stretch has its own pace: scenes with words keep a reading pace, wide drawings and open road pass quicker
-    {const ux=u=>Math.max(0,origin+u*kp-iw*0.5), PACE=[[0,1.15],[2000,1.5],[5000,1.2],[6500,1.3],[7880,1.3],[9420,1.4],[11120,1.3],[14500,2.6],[15350,1.3],[16250,1.9]];
+    {const ux=u=>Math.max(0,origin+u*kp-iw*0.5), PACE=[[0,1.15],[2000,1.5],[5000,1.2],[6500,1.3],[7880,1.3],[9420,1.4],[11120,1.3],[13950,6],[15300,1.3],[16250,1.9]];
      ZN=PACE.map(([u,sp],k)=>({a:ux(u),b:k+1<PACE.length?ux(PACE[k+1][0]):Infinity,s:sp})).filter(z=>z.b>z.a);}
     XR=x2r(XP);
     scroller.style.height=(x2r(maxX)+DW+PL+ih)+"px";
@@ -1690,7 +1690,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     // line the scribble up with the centre of the sun (and the brushed name across it)
     const tall=iw/ih<1;
     // the knot sits in the open space between the opening line and the big name, left of the pinned print
-    if(!tall){const o0=opening.getBoundingClientRect(), vb=opening.querySelector(".intro .vowline").getBoundingClientRect(), nb=opening.querySelector(".bigname").getBoundingClientRect();
+    if(!tall){const o0=opening.getBoundingClientRect(), vb=(opening.querySelector(".intro .day")||opening.querySelector(".intro .vowline")).getBoundingClientRect(), nb=opening.querySelector(".bigname").getBoundingClientRect();
       scribble.style.top=((vb.bottom+nb.top)/2-o0.top-scribble.offsetHeight/2)+"px";} else scribble.style.top="";
     const sr=scribble.getBoundingClientRect(), orr=opening.getBoundingClientRect();
     const sx=sr.left-orr.left+sr.width*.62, sy=sr.top-orr.top+sr.height*.52, ex=iw+2, ey=bandTop+START[1]*kp;
