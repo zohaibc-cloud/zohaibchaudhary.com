@@ -513,18 +513,20 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vhobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
 /* story map, phone: the thread runs down the centre; each drawing leans a little left or right and its name sits on that side */
 .vmap .mstops{position:relative;z-index:3;list-style:none;margin:10px -22px 40px -50px;padding:0}
-.mrow{--lean:-8px;appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:block;position:relative;height:80px;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
+.mrow{--lean:-8px;appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:block;position:relative;height:92px;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
 .mrow.rt{--lean:8px}
 .mrow.lit{opacity:1}
-.mslot{position:absolute;top:0;left:calc(50% + var(--lean) - 75px);width:150px;height:80px}
+.mslot{position:absolute;top:0;left:calc(50% + var(--lean) - 75px);width:150px;height:92px}
 .mslot svg{display:block}
 .mlab{position:absolute;top:50%;transform:translateY(-50%);display:grid;gap:0;transition:transform .2s}
-.mrow.lf .mlab{right:calc(50% - var(--lean) + 46px);justify-items:end;text-align:right}
-.mrow.rt .mlab{left:calc(50% + var(--lean) + 46px);justify-items:start;text-align:left}
-.mur{font-family:var(--f-urdu);font-weight:700;font-size:22px;line-height:1.7;direction:rtl}
-.men{font-family:var(--f-text);font-style:italic;font-size:14px;line-height:1.2;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.mrow.lf .men{flex-direction:row-reverse}
-.men b{font-family:var(--f-mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--sacc,#FCDF03)}
+.mrow.lf .mlab{right:calc(50% - var(--lean) + 46px);justify-items:end;text-align:right;max-width:calc(50% + var(--lean) - 52px)}
+.mrow.rt .mlab{left:calc(50% + var(--lean) + 46px);justify-items:start;text-align:left;max-width:calc(50% - var(--lean) - 52px)}
+.mur{font-family:var(--f-urdu);font-weight:700;font-size:28px;line-height:1.6;direction:rtl}
+.men{font-family:var(--f-text);font-style:italic;font-size:18px;line-height:1.12;white-space:nowrap}
+.mtop{display:flex;align-items:center;gap:9px}
+.mrow.lf .mtop{flex-direction:row-reverse}
+.mtop b{font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--sacc,#FCDF03);flex:none;transform:translateY(3px)}
+.men b{font-family:var(--f-mono);font-style:normal;font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--sacc,#FCDF03);flex:none}
 .mrow.lf:active .mlab{transform:translate(-3px,-50%)}.mrow.rt:active .mlab{transform:translate(3px,-50%)}
 .mrow:focus-visible{outline:2px solid var(--sacc,#FCDF03);outline-offset:-2px}
 /* story map, desktop */
@@ -1439,7 +1441,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   const trm=(d,dx,dy,sx,sy)=>d.replace(/([MLCA])([^MLCA]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).map(Number);
     if(c==="A") return `A${Math.abs(n[0]*sx)},${Math.abs(n[1]*sy)} ${n[2]} ${n[3]} ${sx<0?1-n[4]:n[4]} ${(n[5]*sx+dx).toFixed(2)},${(n[6]*sy+dy).toFixed(2)}`;
     const o=[];for(let i=0;i<n.length;i+=2)o.push(`${(n[i]*sx+dx).toFixed(2)},${(n[i+1]*sy+dy).toFixed(2)}`);return c+o.join(" ");});
-  const SC=1.18, OFF=[38,50], ROWH=80;
+  const SC=1.18, OFF=[38,50], ROWH=92;
   window.__MAPDRAW={MO,trm,SC,OFF};
   // [phone chapter id, numeral, name, urdu, chapter colour, drawing]
   const STOPS=[["spark","I","Spark","چنگاری","#FCDF03","spark"],["edges","II","Edges of growth","سفر","#F3F3F3","edges"],["systems","III","Weight of systems","نظام","#F3F3F3","systems"],
@@ -1456,7 +1458,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   const phoneJump=id=>{ try{history.pushState(null,"","#"+id);}catch(e){} dispatchEvent(new PopStateEvent("popstate")); };
   const ol=document.getElementById("vmapstops");
   if(ol) STOPS.forEach(([id,rn,name,ur,col,k],i)=>{ const li=document.createElement("li");
-    li.innerHTML=`<button type="button" class="mrow ${i%2?"rt":"lf"}" data-lit data-lit-at=".2" data-k="${k}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}"><span class="mslot" aria-hidden="true"><svg viewBox="0 0 150 ${ROWH}" width="150" height="${ROWH}">${extra(k,75,ROWH/2,i%2?-1:1)}</svg></span><span class="mlab"><span class="mur" lang="ur" style="color:${col}">${ur}</span><span class="men"><b>${rn}</b>${name}</span></span></button>`;
+    li.innerHTML=`<button type="button" class="mrow ${i%2?"rt":"lf"}" data-lit data-lit-at=".2" data-k="${k}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}"><span class="mslot" aria-hidden="true"><svg viewBox="0 0 150 ${ROWH}" width="150" height="${ROWH}">${extra(k,75,ROWH/2,i%2?-1:1)}</svg></span><span class="mlab"><span class="mtop"><b>${rn}</b><span class="mur" lang="ur" style="color:${col}">${ur}</span></span><span class="men">${name}</span></span></button>`;
     li.firstChild.addEventListener("click",()=>phoneJump(id)); ol.appendChild(li); });
 })();
 </script>
