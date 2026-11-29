@@ -644,7 +644,8 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 
 /* the three "edges" prints glide sideways as you read past them */
 .vprints .vprint{flex:0 0 min(46vw,215px)}
-.vprints.auto{scroll-snap-type:none}
+.vprints.auto,.vprints[data-touched]{scroll-snap-type:none}
+.vprints.auto .vprint{translate:var(--gx,0px) 0;will-change:translate}
 
 /* every chapter ends on a soft hand-drawn curve that the next one's colour rises up beneath, never a straight cut */
 
@@ -2280,11 +2281,13 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   }
   const rows=[$("vrow1"),$("vrow2")].filter(Boolean);
   const lamp=root.querySelector(".vlampwrap"), port=root.querySelector(".vport");
-  rows.forEach(r=>["touchstart","pointerdown","wheel"].forEach(ev=>r.addEventListener(ev,()=>{r.dataset.touched=1;r.classList.remove("auto");},{passive:true})));
+  const handOver=el=>{ if(el.dataset.touched) return; el.dataset.touched=1; const gx=parseFloat(el.style.getPropertyValue("--gx"))||0; el.classList.remove("auto"); el.style.removeProperty("--gx"); el._v=null; el.scrollLeft=-gx; };
+  window.__handOver=handOver;
+  rows.forEach(r=>["touchstart","pointerdown","wheel"].forEach(ev=>r.addEventListener(ev,()=>handOver(r),{passive:true})));
   // snapshot rows: the top row glides left and the bottom row glides right as you read down, and both rewind on the way back up
   function driveRows(vh,tipY){ if(!rows.length) return; const sec=rows[0].closest(".vs"), sb=sec.getBoundingClientRect(); if(sb.bottom<-vh*0.2||sb.top>vh*1.05) rows.forEach(r=>{delete r.dataset.touched;});
     const rt=rows[0].getBoundingClientRect().top, a=vh*0.9-rt, b=sb.bottom-tipY; let q=a<=0?0:b<=0?1:a/(a+b); q=q*q*(3-2*q);
-    rows.forEach((r,k)=>{ if(r.dataset.touched) return; const lc=r.lastElementChild, max=Math.max(0,lc.offsetLeft+lc.offsetWidth+22-r.clientWidth), v=Math.round((k?1-q:q)*max); if(r._v===v) return; r._v=v; r.classList.add("auto"); r.scrollLeft=v; }); }
+    rows.forEach((r,k)=>{ if(r.dataset.touched) return; const lc=r.lastElementChild, max=Math.max(0,lc.offsetLeft+lc.offsetWidth+22-r.clientWidth), v=Math.round((k?1-q:q)*max); if(r._v===v) return; r._v=v; if(!r.classList.contains("auto")){r.scrollLeft=0;r.classList.add("auto");} r.style.setProperty("--gx",(-v)+"px"); }); }
   // walk the path ourselves in one pass (getPointAtLength re-walks the whole path on every call: seconds on a phone)
   function flatSample(d,N,Ltrue){
     const X=[],Y=[],C=[]; let cx=0,cy=0,acc=0;
@@ -2388,7 +2391,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   /* ---------- scroll: draw the line, move the pen ---------- */
   const nib=$("vnib"), bar=document.getElementById("progress");
   const strip=root.querySelector(".vprints");
-  if(strip) ["touchstart","pointerdown","wheel"].forEach(ev=>strip.addEventListener(ev,()=>{strip.dataset.touched=1;strip.classList.remove("auto");},{passive:true}));
+  if(strip) ["touchstart","pointerdown","wheel"].forEach(ev=>strip.addEventListener(ev,()=>window.__handOver(strip),{passive:true}));
   let ticking=false;
   const revealEls=[...root.querySelectorAll(".rv"),root.querySelector(".vstampwrap")].filter(Boolean);
   function setIn(el,on){ if(el.classList.contains("in")===on) return; el.classList.toggle("in",on);
@@ -2444,7 +2447,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
       const sr=strip.getBoundingClientRect(), eb=strip.closest(".vs").getBoundingClientRect().bottom;
       const a=vh*0.8-sr.top, b=eb-tipY; let q=a<=0?0:b<=0?1:a/(a+b); q=q*q*(3-2*q);
       const cards=strip.querySelectorAll(".vprint"); const dist=cards[1].offsetLeft-cards[0].offsetLeft;
-      strip.classList.add("auto"); strip.scrollLeft=q*dist;
+      const gv=Math.round(q*dist*2)/2; if(strip._v!==gv){ strip._v=gv; if(!strip.classList.contains("auto")){strip.scrollLeft=0;strip.classList.add("auto");} strip.style.setProperty("--gx",(-gv)+"px"); }
     }
     driveRows(vh,tipY);
     if(needMore&&!ticking){ticking=true;requestAnimationFrame(frame);}   // keep gliding until the pen has caught up
