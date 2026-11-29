@@ -2396,11 +2396,12 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     if(el.id==="vsteps"&&on) sw.forEach((x,i)=>{x.style.transitionDelay=(i*.12)+"s";});
     if(el.classList.contains("vstampwrap")) el.querySelectorAll(".vstamp").forEach(x=>x.classList.toggle("in",on)); }
   function sweep(vh){ const line=vh*0.94, y=window.scrollY; revealEls.forEach(el=>{ if(el._t==null) return; const top=el._t-y; setIn(el, top < line - el._h*0.2); }); }
-  let chromeKey=null;
+  let chromeKey=null, lastFrame=0, lastScrollY=null;
   function frame(){
     ticking=false; if(!window.__vmode) return;
     const vh=VH||window.innerHeight, tipY=vh*0.62;
-    let nibAt=null;
+    let nibAt=null, needMore=false; const fnow=performance.now(), fdt=Math.min(50,fnow-(lastFrame||fnow)); lastFrame=fnow;
+    const jumpSnap=Math.abs(window.scrollY-(lastScrollY==null?window.scrollY:lastScrollY))>vh*1.5; lastScrollY=window.scrollY;
     // read everything first, then write only what changed: keeps scrolling smooth on phones
     const rects=secs.map(s=>s.sec.getBoundingClientRect()), heroBottom=hero.getBoundingClientRect().bottom;
     secs.forEach(s=>{const r=rects[s.i], on=r.bottom>-40&&r.top<vh+40; if(s._on!==on){s.sec.classList.toggle("onscreen",on);s._on=on;}});
@@ -2416,13 +2417,17 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
       if(s._clip!==clip){s.spill.style.clipPath=clip;s._clip=clip;}
       const prevB=s.i?rects[s.i-1].bottom:heroBottom, ov=Math.max(0,prevB-r.top);
       const lastSec=s.i===secs.length-1, p=reduce?1:(tipY-r.top<ov)?0:clamp((tipY-r.top)/(lastSec?Math.max(1,r.height-(vh-tipY)):r.height));
-      if(far&&s._p===p) return;
+      if(far&&s._p===p&&s.dl===s.tl) return;
       s._p=p;
-      let idx=0; const target=p*s.tot; {let lo=0,hi=s.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(s.cum[m]<target)lo=m+1;else hi=m;}idx=lo;}
+      let ti=0; const target=p*s.tot; {let lo=0,hi=s.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(s.cum[m]<target)lo=m+1;else hi=m;}ti=lo;}
+      // the pen glides to where the scroll says it should be, instead of sprinting along long horizontal strokes and then pausing
+      s.tl=(s.samp[Math.min(ti,s.samp.length-1)]||[0])[0];
+      if(s.dl==null||far||reduce||jumpSnap) s.dl=s.tl; else { s.dl+=(s.tl-s.dl)*(1-Math.exp(-fdt/120)); if(Math.abs(s.tl-s.dl)<0.6) s.dl=s.tl; else needMore=true; }
+      let idx=0; {let lo=0,hi=s.samp.length-1;while(lo<hi){const m=(lo+hi)>>1;if(s.samp[m][0]<s.dl)lo=m+1;else hi=m;}idx=lo;}
       const smp=s.samp[Math.min(idx,s.samp.length-1)]||[0,X0,0];
-      const off=(s.L-smp[0]).toFixed(1); if(s._off!==off){s.path.style.strokeDashoffset=off;s.path2.style.strokeDashoffset=off;s._off=off;} const vis=p>0.001?"visible":"hidden"; if(s._vis!==vis){s.path.style.visibility=vis;s.path2.style.visibility=vis;s._vis=vis;}
-      s.marks&&s.marks.forEach(m=>{const on=m._on?(p>0&&idx>=m.ix-16):(p>0&&idx>=m.ix+2); if(m._on!==on){m.el.classList.toggle("lit",on);m._on=on;}});
-      if(p>0&&p<1){const pv=s.samp[Math.max(0,idx-2)];const ang=Math.atan2(smp[2]-pv[2],smp[1]-pv[1])*180/Math.PI;nibAt={x:smp[1],y:r.top+smp[2],ang,s};}
+      const off=(s.L-smp[0]).toFixed(1); if(s._off!==off){s.path.style.strokeDashoffset=off;s.path2.style.strokeDashoffset=off;s._off=off;} const vis=(p>0.001||s.dl>0.5)?"visible":"hidden"; if(s._vis!==vis){s.path.style.visibility=vis;s.path2.style.visibility=vis;s._vis=vis;}
+      s.marks&&s.marks.forEach(m=>{const live=s.dl>0.5; const on=m._on?(live&&idx>=m.ix-16):(live&&idx>=m.ix+2); if(m._on!==on){m.el.classList.toggle("lit",on);m._on=on;}});
+      if((p>0&&p<1)||(s.dl>0.5&&s.dl<s.L-0.5&&s.dl!==s.tl)){const pv=s.samp[Math.max(0,idx-2)];const ang=Math.atan2(smp[2]-pv[2],smp[1]-pv[1])*180/Math.PI;nibAt={x:smp[1],y:r.top+smp[2],ang,s};}
     });
     if(nibAt&&!reduce){
       const sx=nibAt.s, plane=sx.name==="travels";
@@ -2442,6 +2447,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
       strip.classList.add("auto"); strip.scrollLeft=q*dist;
     }
     driveRows(vh,tipY);
+    if(needMore&&!ticking){ticking=true;requestAnimationFrame(frame);}   // keep gliding until the pen has caught up
     // the lantern starts to glow as its chapter rises into view, not when the pen reaches it
     // the sailing photo turns to colour as soon as it starts to come on screen
     if(port){const pt=port.getBoundingClientRect().top, on=pt<vh*1.02; if(port._on!==on){port.classList.toggle("lit",on);port._on=on;}}
