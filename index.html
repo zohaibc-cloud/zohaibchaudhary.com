@@ -545,6 +545,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vmore::after{content:" +"}
 .vmore[aria-expanded="true"]::after{content:" −"}
 .vpre{opacity:.78}
+.vs[data-route="thread"]{padding-bottom:230px}
 .vhob{display:grid;justify-items:center;text-align:center;gap:5px}
 .vhob svg{width:72%;max-width:150px;height:auto;overflow:visible}
 .vhob svg path{fill:none;stroke:var(--sfg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.25,1)}
@@ -1414,25 +1415,12 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     ["Thread","thread","VIII","Thread","thread"],["Lantern","lantern","IX","Lantern","lantern"]];
   const icon=k=>`<span class="mi" aria-hidden="true"><svg viewBox="-24 -24 48 48">${I[k]}</svg></span>`;
   const phoneJump=id=>{ try{history.pushState(null,"","#"+id);}catch(e){} dispatchEvent(new PopStateEvent("popstate")); };
-  const deskJump=name=>{ const b=[...document.querySelectorAll("#chapters button")].find(x=>x.textContent.trim()===name); if(b) b.click(); };
-  // phone: a two-column trail of stops inside the storybook
+    // phone: a two-column trail of stops inside the storybook
   const ol=document.getElementById("vmapstops");
   if(ol) STOPS.forEach(([dn,id,rn,name,k])=>{ const li=document.createElement("li"); li.className="rv";
     li.innerHTML=`<button type="button" class="mstop${k==="work"?" wk":""}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}">${icon(k)}<span class="mn"><b>${rn}</b>${name}</span></button>`;
     li.firstChild.addEventListener("click",()=>phoneJump(id)); ol.appendChild(li); });
-  // desktop: a full-screen page that slides in over the opening and rides off with the world
-  const M=document.createElement("section"); M.className="dmap"; M.id="dmap"; M.setAttribute("aria-label","Story map");
-  M.innerHTML=`<div class="dmhead"><div class="plate"><span class="num"><b>✦</b>The Map</span><span class="ur" lang="ur">نقشہ</span><h2>The whole thread, at a glance.</h2></div><p class="dmsub">Pick any stop to jump there, or keep scrolling for the full story.</p></div><div class="dmfield"><svg class="dmline" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke"/></svg></div>`;
-  const field=M.querySelector(".dmfield"), YS=[62,30,68,36,72,30,64,28,60,42], pts=[[-30,190]];
-  STOPS.forEach(([dn,id,rn,name,k],i)=>{ const x=6+i*9.78, y=YS[i]; pts.push([x*10,y*4]);
-    const b=document.createElement("button"); b.type="button"; b.className="dstop"+(k==="work"?" wk":""); b.style.left=x+"%"; b.style.top=y+"%"; b.dataset.f=((x+3)/106).toFixed(3);
-    b.setAttribute("aria-label",`Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}`); b.innerHTML=icon(k)+`<span class="mn"><b>${rn}</b>${name}</span>`;
-    b.addEventListener("click",()=>deskJump(dn)); field.appendChild(b); });
-  pts.push([1030,170]);
-  let dd="M"+pts[0].join(","); for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
-    dd+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]},${p2[1]}`;}
-  M.querySelector(".dmline path").setAttribute("d",dd);
-  document.body.appendChild(M);
+  // desktop keeps its original opening: the map lives on the phone only
 })();
 </script>
 
@@ -1764,7 +1752,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     {const ux=u=>Math.max(0,origin+u*kp-iw*0.5), PACE=[[0,1.15],[2000,1.5],[5000,1.2],[6500,1.3],[7880,1.3],[9420,1.4],[11120,1.3],[14300,1.6],[14700,1.3],[15400,1.9]];
      ZN=PACE.map(([u,sp],k)=>({a:ux(u),b:k+1<PACE.length?ux(PACE[k+1][0]):Infinity,s:sp})).filter(z=>z.b>z.a);}
     XR=x2r(XP);
-    MP=mobile?0:Math.round(ih*1.5);
+    MP=0;   // the desktop map was retired; the phone keeps its own
     scroller.style.height=(MP+x2r(maxX)+DW+PL+ih)+"px";
     // the opening's line runs from the scribble to where the world's thread begins
     // line the scribble up with the centre of the sun (and the brushed name across it)
@@ -2166,7 +2154,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     if(n==="off"){const hb=qa(".vhob").map(R).filter(r=>r.w>0);const rows=[];hb.forEach(r=>{const row=rows.find(x=>Math.abs(x.t-r.t)<20);if(row){row.b=Math.max(row.b,r.b);}else rows.push({t:r.t,b:r.b});});rows.sort((a,b)=>a.t-b.t);
       G(rows[0].t-10);let left=false;S([[W*.5,rows[0].t-12],[W-8,rows[0].t-8]]);
       for(let k=0;k<rows.length-1;k++){const y=(rows[k].b+rows[k+1].t)/2;S([[left?14:W-6,y-4],[left?W-8:12,y]]);left=!left;}
-      const lb=rows[rows.length-1].b+12;S([[left?14:W-6,lb],[W*.5,lb+4],[X0,lb+16]]);G(H-1);}
+      const mb=q(".vmore"), lb=Math.max(rows[rows.length-1].b, mb?R(mb).b:0)+16;S([[left?14:W-6,lb],[W*.5,lb+4],[X0,lb+16]]);G(H-1);}
     if(n==="words"){qa(".vq").forEach(el=>{const k=R(el);G(k.b+2);curl(k.b+14,10);});G(H-1);}
     if(n==="person"){const g=R(q(".vgrid")),pad=12;G(g.t-18);
       S([[g.cx,g.t-pad-4],[g.r+pad,g.t-pad+2],[g.r+pad+4,g.cy],[g.r+pad-2,g.b+pad-2],[g.cx,g.b+pad+4],[g.l-pad+2,g.b+pad-4],[g.l-pad-2,g.cy],[g.l-pad+6,g.t-pad+4],[g.cx+30,g.t-pad-6],[g.r+pad+10,g.t+6]]);
