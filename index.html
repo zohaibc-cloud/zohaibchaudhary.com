@@ -163,7 +163,7 @@ body{font-family:var(--f-text);overflow-x:hidden}
 .hob:hover{transform:scale(1.14) rotate(-5deg)}
 .hob .hit{fill:transparent;stroke:none;pointer-events:all}
 .hob-name{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;fill:var(--fg)}
-.hob-sub{font-family:var(--f-text);font-style:italic;font-size:16px;fill:var(--acc)}
+.hob-sub{font-family:var(--f-text);font-style:italic;font-size:16px;fill:var(--fg);opacity:.92}
 .plane path{fill:var(--fg)}
 #contrail{fill:none;stroke:var(--fg);stroke-width:calc(var(--u) * 3px);stroke-linecap:round;stroke-dasharray:calc(var(--u) * .1px) calc(var(--u) * 11px);opacity:.75}
 .snap-cap{font-family:var(--f-text);font-style:italic;font-size:19px;fill:#0A090B}
@@ -192,8 +192,12 @@ body{font-family:var(--f-text);overflow-x:hidden}
 /* chapter rail */
 .chapters{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:clamp(4px,1.2vw,16px);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));flex-wrap:wrap;pointer-events:none}
-.chapters button{pointer-events:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);background:var(--bg);border:1px solid var(--fg);border-radius:999px;padding:5px 10px;cursor:pointer;transition:color .4s,border-color .4s,background .4s}
+.chapters button{pointer-events:auto;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);background:var(--bg);border:1px solid var(--fg);border-radius:999px;padding:5px 10px;cursor:pointer;transition:color .4s,border-color .4s,background .4s}
 .chapters button[aria-current="true"]{background:var(--fg);color:var(--bg)}
+.chapters button.rconnect{background:var(--yellow);color:var(--ink);border-color:var(--yellow);margin-left:8px;font-weight:500}
+.chapters button.rconnect:hover{transform:translateY(-1px)}
+.dveil{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.dveil.on{opacity:1}
 .progress{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--barc,var(--acc));z-index:6}
 
 /* tall, narrow screens: the figure moves to centre and the name sits across it */
@@ -217,7 +221,7 @@ body{font-family:var(--f-text);overflow-x:hidden}
   .cap blockquote{font-size:17px}
   .quotes{grid-template-columns:1fr;gap:5px} .q{min-height:0;padding:6px 9px;gap:2px;transform:none!important} .q .qm{display:none} .q p{font-size:12.5px!important;line-height:1.3} .q .place{font-size:9px}
   .vow{font-size:24px!important} .vow.giantv{font-size:40px!important} .vow.small{font-size:19px!important} .vow.k-steps{white-space:normal;font-size:24px!important}
-  .chapters{gap:4px} .chapters button{font-size:9px;padding:4px 7px}
+  .chapters{gap:4px} .chapters button{font-size:10px;padding:4px 7px}
   .intro p{font-size:17px}
 }
 @media (min-width:701px) and (max-aspect-ratio:4/5){
@@ -240,6 +244,8 @@ body{font-family:var(--f-text);overflow-x:hidden}
 .rv.in .xl,.rv.in.xl,.cap .xl,.mail .xl{background-size:100% 46%}
 .cap .xl{font-size:13px}
 html.heroready .vday .xl,html.heroready .day .xl{background-size:100% 46%;transition-delay:1.6s}
+.night{white-space:nowrap}
+.vday .night{display:block}
 .vday,.day{margin:2px 0 0;font-family:var(--f-text);font-size:14px;line-height:1.4;opacity:.85;max-width:30ch}
 .intro .day{font-size:16px;line-height:1.45;margin-top:14px}
 .vday .xl,.day .xl{font:inherit;letter-spacing:0;text-transform:none;font-style:italic}
@@ -510,8 +516,8 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vhob svg path{fill:none;stroke:var(--sfg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.25,1)}
 .vhob.in svg path{stroke-dashoffset:0}
 .vhob svg path.acc{stroke:var(--yellow)}
-.vhob b{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.vhob i{font-family:var(--f-text);font-size:14px;line-height:1.3;color:var(--sacc)}
+.vhob b{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.vhob i{font-family:var(--f-text);font-size:15px;line-height:1.3;color:var(--sfg)}
 .vgallery{margin-left:0;padding-left:4px}
 .vgallery .vprint{flex-basis:min(68%,300px)}
 .vhint{margin-top:-8px}
@@ -533,7 +539,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vlantern.lit .vlglow{opacity:.35}
 .vvow2{margin:0;font-family:var(--f-display);font-weight:300;font-size:clamp(24px,6.8vw,34px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .vvow2.vbig{font-size:clamp(46px,13.5vw,72px);font-weight:200;line-height:.95}
-.vdoubt.rv{filter:blur(9px);transition:opacity .8s,transform .8s,filter 1.8s .2s}
+.vdoubt.rv{filter:blur(4px);transition:opacity .8s,transform .8s,filter 1s .1s}
 .vdoubt.rv.in{filter:blur(0)}
 .vcourage.rv{font-weight:150;transition:opacity .8s,transform .8s,font-weight 1.8s .2s}
 .vcourage.rv.in{font-weight:850}
@@ -910,7 +916,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
       <div class="intro">
         <span class="kicker">Lahore · Montréal · Toronto</span>
         <p class="vowline" id="vowline"><span class="lead">Elevating people</span> by becoming a <span class="lan"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,6.5 C28,3 64,8.5 98,4.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg>steady lantern</span> in their moments of <span class="tr">transition</span>.</p>
-        <p class="day">By day, at <a class="fsin" href="https://www.frugalspark.ca/?utm_source=zohaibchaudhary.com&amp;utm_medium=referral&amp;utm_campaign=storybook&amp;utm_content=hero-desktop" target="_blank" rel="noopener"><span class="fsu">Frugal Spark<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,6.5 C28,3 64,8.5 98,4.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg></span><svg class="fsstar" viewBox="0 0 26.02 25.87" aria-hidden="true"><path d="M 12.83 25.58 C 12.8 25.52 12.77 25.32 12.75 25.14 C 12.71 24.72 12.35 23.25 12.15 22.72 C 12.07 22.48 11.96 22.19 11.92 22.06 C 11.66 21.32 10.8 19.76 10.19 18.91 C 7.91 15.8 4.59 13.75 0.76 13.1 C 0.4 13.04 0.09 12.98 0.08 12.97 C 0 12.89 0.55 12.71 1.05 12.66 C 1.47 12.62 2.54 12.33 3.41 12.02 C 6.29 10.98 9.15 8.7 10.66 6.21 C 10.77 6.02 10.96 5.71 11.07 5.53 C 11.53 4.77 12.16 3.23 12.41 2.25 C 12.62 1.45 12.77 0.72 12.77 0.51 C 12.77 0.43 12.8 0.3 12.82 0.23 C 12.91 0 13.02 0.17 13.11 0.67 C 13.73 4.14 15.26 6.93 17.75 9.18 C 19.82 11.05 22.23 12.21 25.12 12.72 C 25.94 12.86 26.02 12.96 25.38 13.05 C 19.95 13.82 15.37 17.68 13.66 22.92 C 13.43 23.63 13.24 24.4 13.16 24.95 C 13.05 25.64 12.93 25.87 12.83 25.58 Z""/></svg></a>.</p>
+        <p class="day">By day, at <a class="fsin" href="https://www.frugalspark.ca/?utm_source=zohaibchaudhary.com&amp;utm_medium=referral&amp;utm_campaign=storybook&amp;utm_content=hero-desktop" target="_blank" rel="noopener"><span class="fsu">Frugal Spark<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,6.5 C28,3 64,8.5 98,4.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg></span><svg class="fsstar" viewBox="0 0 26.02 25.87" aria-hidden="true"><path d="M 12.83 25.58 C 12.8 25.52 12.77 25.32 12.75 25.14 C 12.71 24.72 12.35 23.25 12.15 22.72 C 12.07 22.48 11.96 22.19 11.92 22.06 C 11.66 21.32 10.8 19.76 10.19 18.91 C 7.91 15.8 4.59 13.75 0.76 13.1 C 0.4 13.04 0.09 12.98 0.08 12.97 C 0 12.89 0.55 12.71 1.05 12.66 C 1.47 12.62 2.54 12.33 3.41 12.02 C 6.29 10.98 9.15 8.7 10.66 6.21 C 10.77 6.02 10.96 5.71 11.07 5.53 C 11.53 4.77 12.16 3.23 12.41 2.25 C 12.62 1.45 12.77 0.72 12.77 0.51 C 12.77 0.43 12.8 0.3 12.82 0.23 C 12.91 0 13.02 0.17 13.11 0.67 C 13.73 4.14 15.26 6.93 17.75 9.18 C 19.82 11.05 22.23 12.21 25.12 12.72 C 25.94 12.86 26.02 12.96 25.38 13.05 C 19.95 13.82 15.37 17.68 13.66 22.92 C 13.43 23.63 13.24 24.4 13.16 24.95 C 13.05 25.64 12.93 25.87 12.83 25.58 Z""/></svg></a>. <span class="night">By night, Baba.</span></p>
         <div class="hint hint2">Scroll to begin the story <i></i></div>
       </div>
       <div class="scribble" id="scribble" aria-hidden="true"></div>
@@ -1074,6 +1080,8 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
         <p>On the road bike, on the course, on the trail, on the water, and at my desk with a fountain pen. <span class="mark">That pen is the one drawing this story.</span></p>
       </div>
 
+      <!-- In Their Words: parked until real quotes arrive -->
+      <template id="words-later">
       <!-- VI -->
       <div class="cap" style="--x:14750;--y:7;--w:860">
         <div class="plate"><span class="num"><b>VIII</b>In Their Words</span><span class="ur" lang="ur">آوازیں</span><span class="place">Stand-ins, until the real ones arrive · the real ones live on <a class="xl" href="https://www.linkedin.com/in/zohaibch/details/recommendations/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -1084,15 +1092,17 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
         </div>
       </div>
 
+      </template>
+
       <!-- VII -->
       <div class="cap" style="--x:15680;--y:7;--w:430">
-        <div class="plate"><span class="num"><b>IX</b>The Thread</span><span class="ur" lang="ur">دھاگا</span><h2>Everyone carries answers.</h2></div>
+        <div class="plate"><span class="num"><b>VIII</b>The Thread</span><span class="ur" lang="ur">دھاگا</span><h2>Everyone carries answers.</h2></div>
         <p class="big">Sometimes they just need someone to help them <span class="mark">find the thread.</span></p>
       </div>
 
       <!-- VIII -->
       <div class="cap lamp" style="--x:16600;--y:6;--w:620">
-        <div class="plate"><span class="num"><b>X</b>The Lantern</span><span class="ur" lang="ur">فانوس</span></div>
+        <div class="plate"><span class="num"><b>IX</b>The Lantern</span><span class="ur" lang="ur">فانوس</span></div>
         <p class="vow">Elevating people by becoming a steady lantern in their moments of transition,</p>
       </div>
       <div class="cap lamp" style="--x:17270;--y:18;--w:440"><p class="vow giantv k-doubt">where doubt softens,</p></div>
@@ -1127,7 +1137,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="vhero-top">
       <span class="vkick">Lahore · Montréal · Toronto</span>
       <p class="vowline vvow"><span class="lead">Elevating people</span> by becoming a <span class="lan"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,6.5 C28,3 64,8.5 98,4.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg>steady lantern</span> in their moments of <span style="white-space:nowrap"><span class="tr">transition</span>.</span></p>
-      <p class="vday">By day, at <a class="fsin" href="https://www.frugalspark.ca/?utm_source=zohaibchaudhary.com&amp;utm_medium=referral&amp;utm_campaign=storybook&amp;utm_content=hero-phone" target="_blank" rel="noopener"><span class="fsu">Frugal Spark<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,6.5 C28,3 64,8.5 98,4.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg></span><svg class="fsstar" viewBox="0 0 26.02 25.87" aria-hidden="true"><path d="M 12.83 25.58 C 12.8 25.52 12.77 25.32 12.75 25.14 C 12.71 24.72 12.35 23.25 12.15 22.72 C 12.07 22.48 11.96 22.19 11.92 22.06 C 11.66 21.32 10.8 19.76 10.19 18.91 C 7.91 15.8 4.59 13.75 0.76 13.1 C 0.4 13.04 0.09 12.98 0.08 12.97 C 0 12.89 0.55 12.71 1.05 12.66 C 1.47 12.62 2.54 12.33 3.41 12.02 C 6.29 10.98 9.15 8.7 10.66 6.21 C 10.77 6.02 10.96 5.71 11.07 5.53 C 11.53 4.77 12.16 3.23 12.41 2.25 C 12.62 1.45 12.77 0.72 12.77 0.51 C 12.77 0.43 12.8 0.3 12.82 0.23 C 12.91 0 13.02 0.17 13.11 0.67 C 13.73 4.14 15.26 6.93 17.75 9.18 C 19.82 11.05 22.23 12.21 25.12 12.72 C 25.94 12.86 26.02 12.96 25.38 13.05 C 19.95 13.82 15.37 17.68 13.66 22.92 C 13.43 23.63 13.24 24.4 13.16 24.95 C 13.05 25.64 12.93 25.87 12.83 25.58 Z""/></svg></a>.</p>
+      <p class="vday">By day, at <a class="fsin" href="https://www.frugalspark.ca/?utm_source=zohaibchaudhary.com&amp;utm_medium=referral&amp;utm_campaign=storybook&amp;utm_content=hero-phone" target="_blank" rel="noopener"><span class="fsu">Frugal Spark<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,6.5 C28,3 64,8.5 98,4.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg></span><svg class="fsstar" viewBox="0 0 26.02 25.87" aria-hidden="true"><path d="M 12.83 25.58 C 12.8 25.52 12.77 25.32 12.75 25.14 C 12.71 24.72 12.35 23.25 12.15 22.72 C 12.07 22.48 11.96 22.19 11.92 22.06 C 11.66 21.32 10.8 19.76 10.19 18.91 C 7.91 15.8 4.59 13.75 0.76 13.1 C 0.4 13.04 0.09 12.98 0.08 12.97 C 0 12.89 0.55 12.71 1.05 12.66 C 1.47 12.62 2.54 12.33 3.41 12.02 C 6.29 10.98 9.15 8.7 10.66 6.21 C 10.77 6.02 10.96 5.71 11.07 5.53 C 11.53 4.77 12.16 3.23 12.41 2.25 C 12.62 1.45 12.77 0.72 12.77 0.51 C 12.77 0.43 12.8 0.3 12.82 0.23 C 12.91 0 13.02 0.17 13.11 0.67 C 13.73 4.14 15.26 6.93 17.75 9.18 C 19.82 11.05 22.23 12.21 25.12 12.72 C 25.94 12.86 26.02 12.96 25.38 13.05 C 19.95 13.82 15.37 17.68 13.66 22.92 C 13.43 23.63 13.24 24.4 13.16 24.95 C 13.05 25.64 12.93 25.87 12.83 25.58 Z""/></svg></a>. <span class="night">By night, Baba.</span></p>
     </div>
     <div class="vfig"><div class="vsun"></div><img id="vportrait" src="img/portrait.webp" fetchpriority="high" alt="Zohaib relaxing on a throne built from weight plates and barbells, a taped-up print with his name written in red Urdu"></div>
     <svg class="vtangle" id="vtangle" aria-hidden="true"><path/></svg>
@@ -1239,7 +1249,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section data-route="travels" class="vs" style="--sbg:#FCDF03;--sfg:#0A090B;--sacc:#EE1C25">
     <div class="vplate rv"><span class="vnum"><b>VI</b>Travels</span><span class="vur" lang="ur">سیاحت</span><h2 class="vh">Where the thread has taken me.</h2></div>
-    <div class="vtally rv" id="vtally"><span><b data-n="14">0</b> places</span><span><b data-n="3">0</b> continents</span></div>
+    <div class="vtally rv" id="vtally"><span><b data-n="14">14</b> places</span><span><b data-n="3">3</b> continents</span></div>
     <div class="vstampwrap"><div class="vstamps" id="vstamps"></div><svg class="vplane" viewBox="-40 -36 80 72" aria-hidden="true"><path d="M36,0 Q33,-4.5 24,-4.5 L6,-4.5 L-9,-33 L-17,-33 L-7,-4.5 L-24,-4.5 L-31,-14 L-36,-14 L-32,-3 L-32,3 L-36,14 L-31,14 L-24,4.5 L-7,4.5 L-17,33 L-9,33 L6,4.5 L24,4.5 Q33,4.5 36,0 Z"/></svg></div>
     <p class="vp rv">Every border crossed is another language, another table, another way of seeing.</p>
   </section>
@@ -1256,6 +1266,8 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="vprints vrow rv" id="vrow2" aria-label="Snapshots, row two"></div>
   </section>
 
+  <!-- In Their Words: parked until real quotes arrive -->
+  <template id="vwords-later">
   <section data-route="words" class="vs" style="--sbg:#F3F3F3;--sfg:#0A090B;--sacc:#EE1C25">
     <div class="vplate rv"><span class="vnum"><b>VIII</b>In Their Words</span><span class="vur" lang="ur">آوازیں</span><span class="vplace">Stand-ins, until the real ones arrive</span></div>
     <p class="vreal rv">The real ones live on <a class="xl" href="https://www.linkedin.com/in/zohaibch/details/recommendations/" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -1264,13 +1276,15 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="vq rv" style="--qc:#0A8FB6"><p>I feel the need. The need for a steady lantern at Mach 2.</p><span class="vplace">A naval aviator, probably</span></div>
   </section>
 
+  </template>
+
   <section data-route="thread" class="vs" style="--sbg:#0A090B;--sfg:#F3F3F3;--sacc:#FCDF03">
-    <div class="vplate rv"><span class="vnum"><b>IX</b>The Thread</span><span class="vur" lang="ur">دھاگا</span><h2 class="vh">Everyone carries answers.</h2></div>
+    <div class="vplate rv"><span class="vnum"><b>VIII</b>The Thread</span><span class="vur" lang="ur">دھاگا</span><h2 class="vh">Everyone carries answers.</h2></div>
     <p class="vb rv">Sometimes they just need someone to help them <span class="mark">find the thread.</span></p>
   </section>
 
   <section data-route="lantern" class="vs vlamp" style="--sbg:#0A090B;--sfg:#F3F3F3;--sacc:#FCDF03">
-    <div class="vplate rv"><span class="vnum"><b>X</b>The Lantern</span><span class="vur" lang="ur">فانوس</span></div>
+    <div class="vplate rv"><span class="vnum"><b>IX</b>The Lantern</span><span class="vur" lang="ur">فانوس</span></div>
     <div class="vlampwrap"><svg class="vlantern rv" viewBox="0 0 140 230" aria-hidden="true">
       <circle cx="70" cy="130" r="70" class="vlglow"/>
       <path d="M70,0 L70,24 M58,24 L82,24 L82,36 L58,36 Z M20,80 Q22,40 70,34 Q118,40 120,80 Z M16,80 L124,80 L118,92 L22,92 Z M26,92 L26,200 M114,92 L114,200 M48,92 L48,200 M92,92 L92,200 M16,200 L124,200 L110,218 L30,218 Z"/>
@@ -1371,7 +1385,6 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     {n:"Drives", x:7880,  bg:P.red,   fg:P.ink,   acc:P.yellow},
     {n:"Travels",x:9420,  bg:P.yellow,fg:P.ink,   acc:P.red},
     {n:"Off duty",x:11120,bg:P.blue,  fg:P.paper, acc:P.yellow},
-    {n:"Words",  x:14670, bg:P.paper, fg:P.ink,   acc:P.red},
     {n:"Thread", x:15630, bg:P.ink,   fg:P.paper, acc:P.yellow},
     {n:"Lantern",x:16510, bg:P.ink,   fg:P.paper, acc:P.yellow}
   ];
@@ -1592,7 +1605,16 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   const nav=$("chapters");
   const btns=CH.map(c=>{const b=document.createElement("button");b.type="button";b.textContent=c.n;b.addEventListener("click",()=>goTo(c.x));nav.appendChild(b);return b;});
   const wbtn=document.createElement("button"); wbtn.type="button"; wbtn.textContent="Work"; nav.insertBefore(wbtn,btns[6]);
-  wbtn.addEventListener("click",()=>window.scrollTo({top:scroller.offsetTop+XP+DW+PL*0.66,behavior:reduce?"auto":"smooth"}));
+  wbtn.addEventListener("click",()=>jumpTo(scroller.offsetTop+XP+DW+PL*0.66,P.ink));
+  // a way to reach out from anywhere in the story, not only at the very end
+  const cbtn=document.createElement("button"); cbtn.type="button"; cbtn.className="rconnect"; cbtn.textContent="Let's connect"; nav.appendChild(cbtn);
+  cbtn.addEventListener("click",()=>{ jumpTo(document.documentElement.scrollHeight,P.ink); setTimeout(()=>{const c=$("connect"); if(c&&c.getAttribute("aria-expanded")!=="true") c.click();},reduce?50:900); });
+  // long chapter jumps fade to the destination's colour and cut, instead of scrolling through every scene on the way
+  const veil=document.createElement("div"); veil.className="dveil"; veil.setAttribute("aria-hidden","true"); document.body.appendChild(veil);
+  function jumpTo(top,bg){ const d=Math.abs(top-window.scrollY);
+    if(reduce||d<innerHeight*3){ window.scrollTo({top,behavior:reduce?"auto":"smooth"}); return; }
+    veil.style.background=bg||P.ink; veil.classList.add("on");
+    setTimeout(()=>{ window.scrollTo({top,behavior:"instant"}); target=current=readScroll(); render(); requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.remove("on"))); },260); }
   const caps=[...document.querySelectorAll(".cap:not(.deco)")].map(c=>({e:c,x:parseFloat(c.style.getPropertyValue("--x"))}));
 
   let hero=null;
@@ -1637,7 +1659,10 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   function kickScribble(){ if(reduce){sc.k=sc.target;drawHero();return;} if(!sc.running){sc.running=true;sc.last=0;requestAnimationFrame(scLoop);} }
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&current<iw) kickScribble();});
 
-  let pw=1000, kp=1, iw=innerWidth, ih=innerHeight, maxX=0, mobile=false, origin=0, bandTop=0, XP=0, PL=0, DW=0;
+  let pw=1000, kp=1, iw=innerWidth, ih=innerHeight, maxX=0, mobile=false, origin=0, bandTop=0, XP=0, PL=0, DW=0, ZN=[];
+  // world position (px) <-> scroll distance, with the quicker stretches folded in
+  function x2r(x){let r=x;for(const z of ZN){if(x>z.a)r-=(Math.min(x,z.b)-z.a)*(1-1/z.s);}return r;}
+  function r2x(r){for(let i=ZN.length-1;i>=0;i--){const z=ZN[i],ra=x2r(z.a);if(r>ra){const rb=z.b===Infinity?Infinity:x2r(z.b);return r<rb?z.a+(r-ra)*z.s:z.b+(r-rb);}}return r;}
   const WORK_U=9405;   // the pause lands with "Real change begins" in view and Travels still just off screen
   const NAVH=52;
   function layout(){
@@ -1654,7 +1679,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     band.style.left=origin+"px"; if(!mobile) capsLayer.style.left=origin+"px";
     maxX=Math.max(0,(UNITS-1000)*kp);
     XP=Math.max(0,Math.min(maxX,origin+WORK_U*kp-iw*0.985)); DW=Math.round(ih*2.4); PL=Math.round(ih*2.4);
-    scroller.style.height=(maxX+DW+PL+ih)+"px";
+    // quicker stretches: the open road after Off the clock, and the Lantern, travel further per scroll so the ending never drags
+    {const ux=u=>origin+u*kp-iw*0.5; ZN=[{a:ux(14500),b:ux(15350),s:2.6},{a:ux(16250),b:Infinity,s:1.9}];}
+    scroller.style.height=(x2r(maxX)+DW+PL+ih)+"px";
     // the opening's line runs from the scribble to where the world's thread begins
     // line the scribble up with the centre of the sun (and the brushed name across it)
     const tall=iw/ih<1;
@@ -1677,10 +1704,10 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   // so the panel opens exactly when the world has arrived, never ahead of it
   function readScroll(){return Math.max(0, window.scrollY - scroller.offsetTop);}
   let curX=0;
-  function mapX(r){let x,wp,off=0,q=0; if(mobile||!PL||r<=XP){x=r;wp=0;q=0;}
+  function mapX(r){let x,wp,off=0,q=0; if(mobile||!PL||r<=XP){x=r2x(r);wp=0;q=0;}
     else if(r<XP+DW){x=XP;wp=0;q=(r-XP)/DW;}                 // a reading stop: the world waits, the highlighter reads the last line with you
     else if(r<XP+DW+PL){x=XP;wp=(r-XP-DW)/PL;q=1;}
-    else {x=r-DW-PL;wp=1;q=1;off=r-XP-DW-PL;}
+    else {x=r2x(r-DW-PL);wp=1;q=1;off=r-XP-DW-PL;}
     dwell(q,wp); setWork(wp,off); return Math.min(maxX,x);}
   /* ---------- The Work: drawn by scroll while the world waits ---------- */
   const WP=$("dwork"), wpath=$("dwpath"); let wL=1, wpLast=-1, wbuilt=false;
@@ -1735,8 +1762,8 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const dp=Math.max(0,Math.min(1,(p-0.06)/0.7)); wpath.style.strokeDashoffset=(wL*(1-dp)).toFixed(1);
     const drawn=wL*dp; wDots.forEach((c,k)=>c.classList.toggle("on",wDotL.length>k&&drawn>=wDotL[k]-1)); $("dspark").classList.toggle("lit",dp>0.3); }
   function goTo(u){
-    let tx=u<0?0:Math.min(maxX, Math.max(0, origin + u*kp - iw*0.04)); if(PL&&!mobile&&tx>XP) tx+=DW+PL;
-    window.scrollTo({top:scroller.offsetTop+tx, behavior:reduce?"auto":"smooth"});
+    let tx=u<0?0:Math.min(maxX, Math.max(0, origin + u*kp - iw*0.04)); tx=x2r(tx); if(PL&&!mobile&&tx>XP) tx+=DW+PL;
+    let bg=P.paper; CH.forEach(c=>{if(c.x<=u+1) bg=c.bg;}); jumpTo(scroller.offsetTop+tx,bg);
   }
   (function(){
     const btn=$("connect"), reply=$("reply"), q1=$("q1"), q2=$("q2"), mailRow=$("mailRow"), copyBtn=$("copyMail"), addr=$("addr");
@@ -1901,8 +1928,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     if(shape==="oval"){mk("ellipse",{...st,rx:90,ry:66},svg);mk("ellipse",{...st,rx:79,ry:55,"stroke-width":2},svg);}
     if(shape==="oct"){const o=[];for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;o.push((Math.cos(a)*84).toFixed(1)+","+(Math.sin(a)*84).toFixed(1));}mk("polygon",{...st,points:o.join(" ")},svg);}
     const fs=name.length>11?15:18;
-    mk("text",{y:shape==="home"?4:0,"text-anchor":"middle","font-size":fs,fill:col,"font-weight":"500"},svg).textContent=name;
-    const g=mk("text",{class:"greet",y:shape==="home"?38:28,"text-anchor":"middle","font-size":greet.length>12?17:22,fill:col},svg); g.textContent=greet;
+    const nt=mk("text",{y:shape==="home"?4:0,"text-anchor":"middle","font-size":fs,fill:col,"font-weight":"500"},svg); nt.textContent=name;
+    const room=shape==="circle"?118:shape==="home"?128:shape==="oct"?124:136; if(name.length*fs*0.72>room){nt.setAttribute("textLength",room);nt.setAttribute("lengthAdjust","spacingAndGlyphs");}
+    const g=mk("text",{class:"greet",y:shape==="home"?38:28,"text-anchor":"middle","font-size":greet.length>12?17:22,fill:col},svg); g.textContent=greet; {const room=shape==="circle"?104:shape==="home"?110:shape==="oct"?110:124, gs=greet.length>12?17:22; if(!/[؀-ۿ]/.test(greet)&&greet.length*gs*0.46>room){g.setAttribute("textLength",room);g.setAttribute("lengthAdjust","spacingAndGlyphs");}}
     if(/[؀-ۿ]/.test(greet)){g.setAttribute("font-family","Noto Nastaliq Urdu, serif");g.setAttribute("font-size",17);}
     stampBox.appendChild(d);
   });
@@ -2379,7 +2407,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
 @media (max-width:700px),(max-aspect-ratio:4/5){ .vnav,.vjump{display:block} .vtoc.show{display:block} }
 html:not(.heroready) .vnav{opacity:0}
 .vknots{position:fixed;left:0;right:0;top:0;height:4px;z-index:300;pointer-events:none}
-.vknots b{position:absolute;top:-2px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--nbg,#F3F3F3);box-shadow:0 0 0 1.5px var(--barc,#EE1C25);transition:background .3s,transform .3s}
+.vknots b{position:absolute;top:calc(env(safe-area-inset-top,0px) + 4px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--nbg,#F3F3F3);box-shadow:0 0 0 1.5px var(--barc,#EE1C25);transition:background .3s,transform .3s}
 .vknots b.on{background:var(--barc,#EE1C25)}
 .vknots{transition:opacity .5s} .vnav.pro .vknots{opacity:0}
 .vknots b.cur{transform:scale(1.35)}
@@ -2462,9 +2490,8 @@ html:not(.heroready) .vnav{opacity:0}
     {id:"work",rn:"✦",t:"The Work",u:"کام",r:["work"]},
     {id:"travels",rn:"VI",t:"Travels",u:"سیاحت",r:["travels"]},
     {id:"off-the-clock",rn:"VII",t:"Off the Clock",u:"شوق",r:["off","snaps"]},
-    {id:"words",rn:"VIII",t:"In Their Words",u:"آوازیں",r:["words"]},
-    {id:"thread",rn:"IX",t:"The Thread",u:"دھاگا",r:["thread"]},
-    {id:"lantern",rn:"X",t:"The Lantern",u:"فانوس",r:["lantern","spaces","close"]}
+    {id:"thread",rn:"VIII",t:"The Thread",u:"دھاگا",r:["thread"]},
+    {id:"lantern",rn:"IX",t:"The Lantern",u:"فانوس",r:["lantern","spaces","close"]}
   ];
   const secs=[...root.querySelectorAll(".vs")];
   const chOf=new Map(); secs.forEach(s=>{ const r=s.dataset.route||""; const c=CH.find(c=>c.r.includes(r)); if(c){chOf.set(s,c); if(!c.sec) c.sec=s;} });
@@ -2509,7 +2536,7 @@ html:not(.heroready) .vnav{opacity:0}
     const probe=(mode==="b")?vh-110:32; let s=secs[0]; for(const q of secs){ if(q.getBoundingClientRect().top<=probe) s=q; } colours(s);
     if(c!==cur){ const first=cur===null; cur=c; label(c); nav.classList.toggle("pro",i===0);
       kn.forEach((b,k)=>{b.classList.toggle("on",k<=i); b.classList.toggle("cur",k===i);});
-      if(!first&&i>0){ titleCard(c); hidden=false; [chip,pill].forEach(b=>b.classList.add("full")); clearTimeout(fullT); fullT=setTimeout(()=>[chip,pill].forEach(b=>b.classList.remove("full")),3300); }
+      if(!first&&i>0){ hidden=false; [chip,pill].forEach(b=>b.classList.add("full")); clearTimeout(fullT); fullT=setTimeout(()=>[chip,pill].forEach(b=>b.classList.remove("full")),3300); }
       try{ history.replaceState(null,"",c.id?"#"+c.id:location.pathname+location.search); }catch(e){} }
     const nx=chs[i+1]?chs[i+1].top:max+vh*0.3, p=Math.max(0,Math.min(1,(read-c.top)/Math.max(1,nx-c.top)));
     pill.querySelector(".pr").style.strokeDashoffset=(94.25*(1-p)).toFixed(1);
