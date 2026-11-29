@@ -511,17 +511,21 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 
 /* off the clock */
 .vhobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-/* story map, phone */
-.vmap .mstops{position:relative;z-index:3;list-style:none;margin:6px 0 40px -50px;padding:0}
-.mrow{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:grid;grid-template-columns:150px 1fr;align-items:center;min-height:68px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
+/* story map, phone: the thread runs down the centre; each drawing leans a little left or right and its name sits on that side */
+.vmap .mstops{position:relative;z-index:3;list-style:none;margin:10px -22px 40px -50px;padding:0}
+.mrow{--lean:-12px;appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:block;position:relative;height:80px;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
+.mrow.rt{--lean:12px}
 .mrow.lit{opacity:1}
-.mslot{display:block;width:150px;height:68px;margin-left:50px}
-.mrow .mlab{display:grid;gap:0;padding-left:0;margin-left:0}
-.vmap .mrow{grid-template-columns:200px 1fr}
-.mur{font-family:var(--f-urdu);font-weight:700;font-size:22px;line-height:1.7;direction:rtl;justify-self:start}
-.men{font-family:var(--f-text);font-style:italic;font-size:15px;line-height:1.2;display:flex;align-items:baseline;gap:10px;margin-left:-40px}
-.men b{font-family:var(--f-mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--sacc,#FCDF03);width:30px;text-align:right;flex:none}
-.mrow:active .mlab{transform:translateX(3px)}
+.mslot{position:absolute;top:0;left:calc(50% + var(--lean) - 75px);width:150px;height:80px}
+.mslot svg{display:block}
+.mlab{position:absolute;top:50%;transform:translateY(-50%);display:grid;gap:0;transition:transform .2s}
+.mrow.lf .mlab{right:calc(50% - var(--lean) + 42px);justify-items:end;text-align:right}
+.mrow.rt .mlab{left:calc(50% + var(--lean) + 42px);justify-items:start;text-align:left}
+.mur{font-family:var(--f-urdu);font-weight:700;font-size:22px;line-height:1.7;direction:rtl}
+.men{font-family:var(--f-text);font-style:italic;font-size:14.5px;line-height:1.2;display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.mrow.lf .men{flex-direction:row-reverse}
+.men b{font-family:var(--f-mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--sacc,#FCDF03)}
+.mrow.lf:active .mlab{transform:translate(-3px,-50%)}.mrow.rt:active .mlab{transform:translate(3px,-50%)}
 .mrow:focus-visible{outline:2px solid var(--sacc,#FCDF03);outline-offset:-2px}
 /* story map, desktop */
 .dmap{position:fixed;inset:0;z-index:4;background:#0A090B;color:#F3F3F3;--bg:#0A090B;--fg:#F3F3F3;--acc:#FCDF03;--sbg:#0A090B;--sacc:#FCDF03;visibility:hidden;will-change:transform;box-shadow:-40px 0 90px rgba(0,0,0,.3);display:grid;grid-template-rows:auto 1fr;padding:clamp(28px,7vh,72px) 5vw calc(70px + 3vh);box-sizing:border-box}
@@ -1412,7 +1416,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   const trm=(d,dx,dy,sx,sy)=>d.replace(/([MLCA])([^MLCA]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).map(Number);
     if(c==="A") return `A${Math.abs(n[0]*sx)},${Math.abs(n[1]*sy)} ${n[2]} ${n[3]} ${sx<0?1-n[4]:n[4]} ${(n[5]*sx+dx).toFixed(2)},${(n[6]*sy+dy).toFixed(2)}`;
     const o=[];for(let i=0;i<n.length;i+=2)o.push(`${(n[i]*sx+dx).toFixed(2)},${(n[i+1]*sy+dy).toFixed(2)}`);return c+o.join(" ");});
-  const SC=0.92, OFF=[38,50], ROWH=68;
+  const SC=1.18, OFF=[38,50], ROWH=80;
   window.__MAPDRAW={MO,trm,SC,OFF};
   // [phone chapter id, numeral, name, urdu, chapter colour, drawing]
   const STOPS=[["spark","I","Spark","چنگاری","#FCDF03","spark"],["edges","II","Edges of growth","سفر","#F3F3F3","edges"],["systems","III","Weight of systems","نظام","#F3F3F3","systems"],
@@ -1429,7 +1433,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   const phoneJump=id=>{ try{history.pushState(null,"","#"+id);}catch(e){} dispatchEvent(new PopStateEvent("popstate")); };
   const ol=document.getElementById("vmapstops");
   if(ol) STOPS.forEach(([id,rn,name,ur,col,k],i)=>{ const li=document.createElement("li");
-    li.innerHTML=`<button type="button" class="mrow" data-lit data-lit-at=".2" data-k="${k}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}"><span class="mslot" aria-hidden="true"><svg viewBox="0 0 150 ${ROWH}" width="150" height="${ROWH}">${extra(k,OFF[i%2],ROWH/2,i%2?-1:1)}</svg></span><span class="mlab"><span class="mur" lang="ur" style="color:${col}">${ur}</span><span class="men"><b>${rn}</b>${name}</span></span></button>`;
+    li.innerHTML=`<button type="button" class="mrow ${i%2?"rt":"lf"}" data-lit data-lit-at=".2" data-k="${k}" aria-label="Jump to ${rn==="✦"?"":"chapter "+rn+", "}${name}"><span class="mslot" aria-hidden="true"><svg viewBox="0 0 150 ${ROWH}" width="150" height="${ROWH}">${extra(k,75,ROWH/2,i%2?-1:1)}</svg></span><span class="mlab"><span class="mur" lang="ur" style="color:${col}">${ur}</span><span class="men"><b>${rn}</b>${name}</span></span></button>`;
     li.firstChild.addEventListener("click",()=>phoneJump(id)); ol.appendChild(li); });
 })();
 </script>
@@ -2117,11 +2121,11 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const n=s.name;
     if(n==="map"){const M=window.__MAPDRAW, rows=qa(".mrow"); if(M&&rows.length){
         const tmp=document.createElementNS("http://www.w3.org/2000/svg","path"); s.svg.appendChild(tmp);
-        const draw=rows.map((row,i)=>{const sl=R(row.querySelector(".mslot")), cx=sl.l+M.OFF[i%2], cy=sl.t+sl.h/2, sx=i%2?-M.SC:M.SC;
+        const draw=rows.map((row,i)=>{const sl=R(row.querySelector(".mslot")), cx=sl.cx, cy=sl.t+sl.h/2, sx=i%2?-M.SC:M.SC;
           tmp.setAttribute("d",M.trm(M.MO[row.dataset.k],cx,cy,sx,M.SC)); const Ltot=tmp.getTotalLength(), pts=[];
           for(let l=0;l<=Ltot;l+=1.6){const p=tmp.getPointAtLength(l);pts.push([p.x,p.y]);} const e=tmp.getPointAtLength(Ltot); pts.push([e.x,e.y]); return pts;});
         tmp.remove();
-        const a=draw[0][0]; G(a[1]-40); S([[X0+4,a[1]-16],[a[0]-6,a[1]]]);
+        const a=draw[0][0], top0=R(rows[0]).t; G(top0-34); S([[X0+30,top0-22],[a[0]-4,top0-6],[a[0],a[1]]]);
         // each drawing is traced point by point; between chapters the pen drops straight down to the next
         draw.forEach(pts=>L(pts));
         const z=draw[draw.length-1].slice(-1)[0]; S([[z[0]-14,z[1]+22],[X0+10,z[1]+40]]);} G(H-1);}
