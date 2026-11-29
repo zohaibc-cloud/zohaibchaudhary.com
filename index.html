@@ -129,6 +129,7 @@ body{font-family:var(--f-text);overflow-x:hidden}
 .plate .num{font-family:var(--f-mono);font-size:max(11px,calc(var(--ts) * .0105));letter-spacing:.16em;text-transform:uppercase;display:flex;gap:.9em;align-items:center}
 .plate .num b{font-weight:500;background:var(--fg);color:var(--bg);padding:.18em .6em}
 .plate .ur{font-family:var(--f-urdu);font-weight:700;color:var(--acc);font-size:calc(var(--ts) * .028);line-height:1.6;direction:rtl;justify-self:start}
+.plate .ur{margin:calc(var(--ts) * .013) 0 calc(var(--ts) * .007)}   /* Nastaliq rises and falls past its line: keep it clear of the label above and the headline below */
 .plate h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:calc(var(--ts) * .062);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
 .cap p{margin:0;font-size:calc(var(--ts) * .0235);line-height:1.42;text-wrap:pretty;max-width:34ch}
 .cap p.big{font-size:calc(var(--ts) * .031);line-height:1.26;max-width:26ch}
@@ -415,7 +416,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vplate{display:grid;gap:6px}
 .vnum{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:.8em;align-items:center}
 .vnum b{font-weight:500;background:var(--sfg);color:var(--sbg);padding:.2em .6em}
-.vur{font-family:var(--f-urdu);font-weight:700;color:var(--sacc);font-size:26px;line-height:1.7;direction:rtl;justify-self:start}
+.vur{font-family:var(--f-urdu);font-weight:700;color:var(--sacc);font-size:26px;line-height:1.7;direction:rtl;justify-self:start;margin:12px 0 6px}
 .vh{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(34px,10vw,56px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
 .vh .y{background:linear-gradient(transparent 60%,var(--yellow) 60%)} .vh .r{color:var(--red)} .vh .b{color:var(--blue)} .vh .ye{color:var(--yellow)}
 .vp{margin:0;font-family:var(--f-text);font-size:clamp(17px,4.7vw,22px);line-height:1.5;text-wrap:pretty;max-width:34ch}
@@ -521,7 +522,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .mlab{position:absolute;top:50%;transform:translateY(-50%);display:grid;gap:0;transition:transform .2s}
 .mrow.lf .mlab{right:calc(50% - var(--lean) + 42px);justify-items:end;text-align:right;max-width:calc(50% + var(--lean) - 48px)}
 .mrow.rt .mlab{left:calc(50% + var(--lean) + 42px);justify-items:start;text-align:left;max-width:calc(50% - var(--lean) - 48px)}
-.mur{font-family:var(--f-urdu);font-weight:700;font-size:28px;line-height:1.6;direction:rtl}
+.mur{font-family:var(--f-urdu);font-weight:700;font-size:28px;line-height:1.6;direction:rtl;margin-bottom:9px}
 .men{font-family:var(--f-text);font-style:italic;font-size:clamp(14.5px,4.1vw,17px);line-height:1.12;white-space:nowrap}
 .mtop{display:flex;align-items:center;gap:9px}
 .mrow.lf .mtop{flex-direction:row-reverse}
@@ -930,10 +931,10 @@ html:not(.heroready) .vhero > *:not(.vspill):not(.vcap),html:not(.heroready) #op
 
 /* phone opening: the card is sized and placed from the name, so on every phone the "b" rests about 30px onto the print's white strip, clear of the signature */
 @media (max-width:700px),(max-aspect-ratio:4/5){
-  .vhero{--nfs:clamp(44px,14.6vw,84px);--nb:calc(72px + env(safe-area-inset-bottom,0px))}
+  .vhero{--nfs:clamp(44px,14.6vw,84px);--nb:calc(62px + env(safe-area-inset-bottom,0px))}
   .vhero .vname{font-size:var(--nfs);bottom:var(--nb)!important;text-shadow:none}
-  .vhero .vfig{--fw:min(calc((100vw + 6px - 3.41*var(--nfs))/.685),calc((100svh - var(--vt,200px) - 18px - var(--nb) - .86*var(--nfs) - 8px)/.934))!important;top:auto!important;bottom:calc(var(--nb) + .86*var(--nfs) + 8px)!important;left:calc(16px + 3.41*var(--nfs) - 30px - .302*var(--fw))!important;right:auto!important}
-  .vhero .vswipe{bottom:calc(30px + env(safe-area-inset-bottom,0px))!important;transition:opacity .6s 2.3s ease-out}
+  .vhero .vfig{--fw:min(calc((100vw + 48px - 3.41*var(--nfs))/.685),calc((100svh - var(--vt,200px) - 4px - var(--nb) - .86*var(--nfs) - 8px)/.934))!important;top:auto!important;bottom:calc(var(--nb) + .86*var(--nfs) + 8px)!important;left:calc(16px + 3.41*var(--nfs) - 30px - .302*var(--fw))!important;right:auto!important}
+  .vhero .vswipe{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;transition:opacity .6s 2.3s ease-out}
   .vswipe i{display:none!important}
   .vhero-top{gap:16px}
   .vhero .vday{font-size:clamp(17px,4.6vw,22px)!important;opacity:.8}
@@ -949,6 +950,7 @@ html:not(.heroready) .vhero > *:not(.vspill):not(.vcap),html:not(.heroready) #op
   .vhero .vday{font-size:16px!important}
   .vhero .vswipe{bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}
 }
+@media (max-width:700px) and (max-height:759px){.vhero .vkick{display:none}}
 @media (max-width:700px) and (min-height:760px){.vhero-top{padding-top:calc(24px + env(safe-area-inset-top,0px) + (100svh - 760px) * .4)}}
 @media (prefers-reduced-motion:reduce){.vname span:last-child::after{transition:none}}
 /* a yellow marker sweeps under the surname once the opening has appeared */
