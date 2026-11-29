@@ -925,6 +925,29 @@ html:not(.heroready) .vhero > *:not(.vspill):not(.vcap),html:not(.heroready) #op
 
 @media (max-width:700px) and (max-height:720px){.vhero .vfig{--fw:min(96vw,40svh)!important}}
 
+/* phone opening: the card is sized and placed from the name, so on every phone the "b" rests about 30px onto the print's white strip, clear of the signature */
+@media (max-width:700px),(max-aspect-ratio:4/5){
+  .vhero{--nfs:clamp(44px,14.6vw,84px);--nb:calc(72px + env(safe-area-inset-bottom,0px))}
+  .vhero .vname{font-size:var(--nfs);bottom:var(--nb)!important;text-shadow:none}
+  .vhero .vfig{--fw:min(calc((100vw + 6px - 3.41*var(--nfs))/.685),calc((100svh - var(--vt,200px) - 18px - var(--nb) - .86*var(--nfs) - 8px)/.934))!important;top:auto!important;bottom:calc(var(--nb) + .86*var(--nfs) + 8px)!important;left:calc(16px + 3.41*var(--nfs) - 30px - .302*var(--fw))!important;right:auto!important}
+  .vhero .vswipe{bottom:calc(30px + env(safe-area-inset-bottom,0px))!important;transition:opacity .6s 2.3s ease-out}
+  .vswipe i{display:none!important}
+  .vhero-top{gap:16px}
+  .vhero .vday{font-size:clamp(17px,4.6vw,22px)!important;opacity:.8}
+  .vname span:last-child{background:none!important;position:relative;isolation:isolate}
+  .vname span:last-child::after{content:"";position:absolute;left:-.05em;right:-.03em;bottom:.1em;height:.3em;background:var(--yellow);border-radius:.12em .28em .2em .1em;transform:rotate(-1.2deg) scaleX(0);transform-origin:0 50%;z-index:-1;transition:transform .7s .6s cubic-bezier(.65,0,.25,1)}
+  html.heroready .vname span:last-child::after{transform:rotate(-1.2deg) scaleX(1)}
+  .vmap .vp{padding-bottom:28px}
+}
+@media (max-width:700px) and (max-height:600px){
+  .vhero{--nfs:46px;--nb:calc(64px + env(safe-area-inset-bottom,0px))}
+  .vhero .vkick{display:none}
+  .vhero .vvow{font-size:19px!important}
+  .vhero .vday{font-size:16px!important}
+  .vhero .vswipe{bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:700px) and (min-height:760px){.vhero-top{padding-top:calc(24px + env(safe-area-inset-top,0px) + (100svh - 760px) * .4)}}
+@media (prefers-reduced-motion:reduce){.vname span:last-child::after{transition:none}}
 /* a yellow marker sweeps under the surname once the opening has appeared */
 .vname span:last-child,.bigname span:last-child{background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 82%/0% 34%;transition:background-size 1s .5s cubic-bezier(.65,0,.25,1)}
 html.heroready .vname span:last-child,html.heroready .bigname span:last-child{background-size:100% 34%}
@@ -2300,11 +2323,12 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     // sits just below the word "begin" in "Swipe up to begin"
     const sw=hero.querySelector(".vswipe"), tn=[...sw.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim()), rg=document.createRange(); rg.selectNodeContents(tn);
     const nb=rg.getBoundingClientRect(), nr=nb.right-hr.left, nbot=nb.bottom-hr.top;
-    const R=Math.min(24, (H-nbot)*0.36, W*0.07);
-    const cx=Math.min(W-R*1.5, nr-R*0.9), cy=Math.min(H-R*1.3, nbot+R*1.25);
+    const R=Math.min(16, W*0.045), nmid=(nb.top+nb.bottom)/2-hr.top;
+    const cx=Math.min(W-R*1.6, nr+30), cy=nmid;
     {const vv=(top.querySelector(".vday")||top.querySelector(".vvow")).getBoundingClientRect(); hero.style.setProperty("--vt",(vv.bottom-hr.top).toFixed(0)+"px");}
     tg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-    const A=[[cx-R*.4,cy],[cx-R*1.4,cy+R*.6],[Math.max(X0+30,cx-R*3.4),Math.min(H-10,cy+R*.9)],[X0+8,H-10],[X0,H-3],[X0,H]];
+    // the tail runs right to left under the label (the way Urdu is written) and settles into the gutter
+    const A=[[cx-R*.4,cy+R*.3],[cx-R*.6,cy+R*.85],[Math.max(X0+40,cx-R*3),H-16],[X0+28,H-10],[X0+2,H-2],[X0,H]];
     G={W,H,R,cx,cy,A,sMid:null};
   }
   const heroEnd=()=>hero.offsetHeight-(VH||window.innerHeight)*0.62;
@@ -2324,12 +2348,12 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   const sm=t=>t*t*(3-2*t);
   function drawHero(){
     if(!G) return;
-    const kk=clamp(sc.k), N=220, pts=[], br=1+0.04*Math.sin(sc.t*0.9), cs=Math.cos(sc.t*0.12), sn=Math.sin(sc.t*0.12);
+    const kk=clamp(sc.k), N=220, pts=[], br=1, cs=1, sn=0;
     for(let i=0;i<=N;i++){
       const u=i/N;
       if(u>=0.5){pts.push(bez(0.5+(u-0.5)));continue;}
       // the tangle: loops that unravel into a straight start of the tail as you scroll
-      const t=u/0.5*Math.PI*10, r=G.R*br*(0.5+0.32*Math.sin(t*0.61+1)+0.18*Math.cos(t*1.7));
+      const t=u/0.5*Math.PI*2.25, r=G.R*br*(0.86+0.1*Math.sin(t*0.61+1)+0.04*Math.cos(t*1.7));
       const dx=Math.cos(t)*r*1.1+Math.sin(t*0.37)*G.R*0.25, dy=Math.sin(t*1.04)*r*0.95+Math.cos(t*0.29)*G.R*0.1;
       const loop=[G.cx+dx*cs-dy*sn, G.cy+dx*sn+dy*cs], T=[G.A[0][0]+(G.A[1][0]-G.A[0][0])*u/0.5, G.A[0][1]+(G.A[1][1]-G.A[0][1])*u/0.5];
       const m=sm(clamp((u-0.42)/0.08)), tang=[loop[0]+(T[0]-loop[0])*m, loop[1]+(T[1]-loop[1])*m];
@@ -2338,7 +2362,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     }
     // the tail is written by the pen as you scroll: it starts just past the tangle and reaches the gutter as the next chapter arrives
     const i0=Math.round(N*.5); // the pen rests where the tangle ends, before you scroll
-    const hp=heroProg(), cut=Math.max(2,Math.round(i0+(N-i0)*hp)), drawn=pts.slice(0,cut+1);
+    const hp=heroProg(), wr=sc.w==null?0:sc.w, cut=wr<1?Math.max(2,Math.round(i0*sm(wr))):Math.max(2,Math.round(i0+(N-i0)*hp)), drawn=pts.slice(0,cut+1);
     tgPath.setAttribute("d","M"+drawn.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L"));
     const a2=drawn[drawn.length-1], a1=drawn[Math.max(0,drawn.length-4)];
     G.tip={x:a2[0],y:a2[1],ang:Math.atan2(a2[1]-a1[1],a2[0]-a1[0])*180/Math.PI}; G.hp=hp;
@@ -2346,12 +2370,16 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   }
   function heroLoop(now){
     const dt=Math.min(40,now-(sc.last||now))/16.7; sc.last=now; sc.t+=dt/60;
+    // the pen writes the loop once, a moment after the opening appears (or at once if the visitor is already scrolling)
+    if(sc.w0==null&&document.documentElement.classList.contains("heroready")) sc.w0=now+1200;
+    sc.w=window.scrollY>8?1:(sc.w0==null?0:clamp((now-sc.w0)/1000));
     const target=clamp(window.scrollY/(G?G.H*0.55:600));
     sc.vel=(sc.vel+(target-sc.k)*0.06*dt)*Math.pow(0.86,dt); sc.k+=sc.vel*dt;
     drawHero();
-    if(window.__vmode && window.scrollY<(G?G.H*1.2:1200) && !document.hidden) requestAnimationFrame(heroLoop); else sc.run=false;
+    const settled=sc.w>=1&&Math.abs(sc.vel)<1e-4&&Math.abs(target-sc.k)<1e-3;   // once still, stop animating (saves battery); scrolling wakes it
+    if(window.__vmode && !settled && window.scrollY<(G?G.H*1.2:1200) && !document.hidden) requestAnimationFrame(heroLoop); else sc.run=false;
   }
-  function kickHero(){if(reduce){sc.k=clamp(window.scrollY/600);drawHero();return;} if(!sc.run){sc.run=true;sc.last=0;requestAnimationFrame(heroLoop);}}
+  function kickHero(){if(reduce){sc.w=1;sc.k=clamp(window.scrollY/600);drawHero();return;} if(!sc.run){sc.run=true;sc.last=0;requestAnimationFrame(heroLoop);}}
 
   /* ---------- scroll: draw the line, move the pen ---------- */
   const nib=$("vnib"), bar=document.getElementById("progress");
