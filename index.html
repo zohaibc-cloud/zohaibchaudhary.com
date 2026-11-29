@@ -406,7 +406,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
   #scroller,.chapters{display:none!important}
   .vstory{display:block;position:relative}
 }
-.vs{position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:84px max(22px,env(safe-area-inset-right,0px)) 76px max(50px,calc(28px + env(safe-area-inset-left,0px)));background:var(--sbg);color:var(--sfg);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden}
+.vs{position:relative;min-height:0;box-sizing:border-box;padding:80px max(22px,env(safe-area-inset-right,0px)) 60px max(50px,calc(28px + env(safe-area-inset-left,0px)));background:var(--sbg);color:var(--sfg);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden}
 .vs > *{position:relative;z-index:1}
 .vs > .vspill{position:absolute;inset:0;z-index:0;background:var(--sbg);pointer-events:none}
 .vs > .vline{position:absolute;z-index:2}
@@ -446,7 +446,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vframe.rv{transform:scale(.94)} .vframe.rv.in{transform:none}
 .vq.rv{transition-duration:.9s}
 /* opening */
-.vhero{padding:0;justify-content:flex-start}
+.vhero{padding:0;justify-content:flex-start;min-height:100vh;min-height:100svh}
 .vhero-top{position:relative;z-index:3;padding:calc(24px + env(safe-area-inset-top,0px)) 22px 0;display:grid;gap:12px}
 .vkick{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .vvow{font-size:clamp(21px,6vw,30px)!important;max-width:22ch}
@@ -498,7 +498,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vtally{display:flex;gap:26px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;align-items:baseline}
 .vtally b{font-family:var(--f-display);font-weight:800;font-size:46px;letter-spacing:-.03em;margin-right:6px;color:var(--sacc);font-variant-numeric:tabular-nums}
 .vstampwrap{position:relative}
-.vstamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px}
+.vstamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px}
 .vplane{display:none}
 .vstamp{opacity:0;transform:scale(1.7) rotate(var(--r));transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
 .vstamp.in{opacity:1;transform:scale(1) rotate(var(--r))}
@@ -511,6 +511,11 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 
 /* off the clock */
 .vhobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.vhobs.few .vhob.more{display:none}
+.vmore{align-self:flex-start;margin-left:2px;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sfg);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer}
+.vmore::after{content:" +"}
+.vmore[aria-expanded="true"]::after{content:" −"}
+.vpre{opacity:.78}
 .vhob{display:grid;justify-items:center;text-align:center;gap:5px}
 .vhob svg{width:72%;max-width:150px;height:auto;overflow:visible}
 .vhob svg path{fill:none;stroke:var(--sfg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.25,1)}
@@ -1262,8 +1267,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section data-route="snaps" class="vs vsnaps2" style="--sbg:#0A090B;--sfg:#F3F3F3;--sacc:#FCDF03">
     <span class="vnum rv"><b>✦</b>Snapshots</span>
-    <div class="vprints vrow rv" id="vrow1" aria-label="Snapshots, row one"></div>
-    <div class="vprints vrow rv" id="vrow2" aria-label="Snapshots, row two"></div>
+    <div class="vprints vrow rv" id="vrow1" aria-label="Snapshots"></div>
   </section>
 
   <!-- In Their Words: parked until real quotes arrive -->
@@ -1297,11 +1301,8 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <p class="vvow2 vsteps rv" id="vsteps">and the path ahead reveals itself step by step.</p>
   </section>
 
-  <section data-route="spaces" class="vs" style="--sbg:#F3F3F3;--sfg:#0A090B;--sacc:#EE1C25">
-    <p class="vsay vlong rv">I want to build spaces where fellow beings can grow, to ignite <span class="vspk">that little spark</span> that's hidden in all of us, for each to achieve its fullest potential,</p>
-  </section>
-
   <section data-route="close" class="vs vlamp vfinale" style="--sbg:#0A090B;--sfg:#F3F3F3;--sacc:#FCDF03">
+    <p class="vsay vlong vpre rv">I want to build spaces where fellow beings can grow, to ignite <span class="vspk">that little spark</span> that's hidden in all of us, for each to achieve its fullest potential,</p>
     <p class="vsay vlong rv">so that together we can craft a world that <span class="kw">listens more deeply</span> and <span class="kw">leads with more intention.</span></p>
     <div class="vglobewrap" data-lit data-lit-at=".2" aria-hidden="true"></div>
     <button class="vseal vcta rv" type="button" id="vconnect" aria-controls="vreply" aria-expanded="false" aria-label="Let's connect">
@@ -1605,7 +1606,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   const nav=$("chapters");
   const btns=CH.map(c=>{const b=document.createElement("button");b.type="button";b.textContent=c.n;b.addEventListener("click",()=>goTo(c.x));nav.appendChild(b);return b;});
   const wbtn=document.createElement("button"); wbtn.type="button"; wbtn.textContent="Work"; nav.insertBefore(wbtn,btns[6]);
-  wbtn.addEventListener("click",()=>jumpTo(scroller.offsetTop+XP+DW+PL*0.66,P.ink));
+  wbtn.addEventListener("click",()=>jumpTo(scroller.offsetTop+XR+DW+PL*0.66,P.ink));
   // a way to reach out from anywhere in the story, not only at the very end
   const cbtn=document.createElement("button"); cbtn.type="button"; cbtn.className="rconnect"; cbtn.textContent="Let's connect"; nav.appendChild(cbtn);
   cbtn.addEventListener("click",()=>{ jumpTo(document.documentElement.scrollHeight,P.ink); setTimeout(()=>{const c=$("connect"); if(c&&c.getAttribute("aria-expanded")!=="true") c.click();},reduce?50:900); });
@@ -1659,7 +1660,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   function kickScribble(){ if(reduce){sc.k=sc.target;drawHero();return;} if(!sc.running){sc.running=true;sc.last=0;requestAnimationFrame(scLoop);} }
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&current<iw) kickScribble();});
 
-  let pw=1000, kp=1, iw=innerWidth, ih=innerHeight, maxX=0, mobile=false, origin=0, bandTop=0, XP=0, PL=0, DW=0, ZN=[];
+  let pw=1000, kp=1, iw=innerWidth, ih=innerHeight, maxX=0, mobile=false, origin=0, bandTop=0, XP=0, PL=0, DW=0, ZN=[], XR=0;
   // world position (px) <-> scroll distance, with the quicker stretches folded in
   function x2r(x){let r=x;for(const z of ZN){if(x>z.a)r-=(Math.min(x,z.b)-z.a)*(1-1/z.s);}return r;}
   function r2x(r){for(let i=ZN.length-1;i>=0;i--){const z=ZN[i],ra=x2r(z.a);if(r>ra){const rb=z.b===Infinity?Infinity:x2r(z.b);return r<rb?z.a+(r-ra)*z.s:z.b+(r-rb);}}return r;}
@@ -1678,9 +1679,12 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     origin = iw - 1000*kp;                       // world unit 1000 sits at the opening's right edge
     band.style.left=origin+"px"; if(!mobile) capsLayer.style.left=origin+"px";
     maxX=Math.max(0,(UNITS-1000)*kp);
-    XP=Math.max(0,Math.min(maxX,origin+WORK_U*kp-iw*0.985)); DW=Math.round(ih*2.4); PL=Math.round(ih*2.4);
+    XP=Math.max(0,Math.min(maxX,origin+WORK_U*kp-iw*0.985)); DW=Math.round(ih*1.7); PL=Math.round(ih*1.8);
     // quicker stretches: the open road after Off the clock, and the Lantern, travel further per scroll so the ending never drags
-    {const ux=u=>origin+u*kp-iw*0.5; ZN=[{a:ux(14500),b:ux(15350),s:2.6},{a:ux(16250),b:Infinity,s:1.9}];}
+    // each stretch has its own pace: scenes with words keep a reading pace, wide drawings and open road pass quicker
+    {const ux=u=>Math.max(0,origin+u*kp-iw*0.5), PACE=[[0,1.15],[2000,1.5],[5000,1.2],[6500,1.3],[7880,1.3],[9420,1.4],[11120,1.3],[14500,2.6],[15350,1.3],[16250,1.9]];
+     ZN=PACE.map(([u,sp],k)=>({a:ux(u),b:k+1<PACE.length?ux(PACE[k+1][0]):Infinity,s:sp})).filter(z=>z.b>z.a);}
+    XR=x2r(XP);
     scroller.style.height=(x2r(maxX)+DW+PL+ih)+"px";
     // the opening's line runs from the scribble to where the world's thread begins
     // line the scribble up with the centre of the sun (and the brushed name across it)
@@ -1704,10 +1708,10 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   // so the panel opens exactly when the world has arrived, never ahead of it
   function readScroll(){return Math.max(0, window.scrollY - scroller.offsetTop);}
   let curX=0;
-  function mapX(r){let x,wp,off=0,q=0; if(mobile||!PL||r<=XP){x=r2x(r);wp=0;q=0;}
-    else if(r<XP+DW){x=XP;wp=0;q=(r-XP)/DW;}                 // a reading stop: the world waits, the highlighter reads the last line with you
-    else if(r<XP+DW+PL){x=XP;wp=(r-XP-DW)/PL;q=1;}
-    else {x=r2x(r-DW-PL);wp=1;q=1;off=r-XP-DW-PL;}
+  function mapX(r){let x,wp,off=0,q=0; if(mobile||!PL||r<=XR){x=r2x(r);wp=0;q=0;}
+    else if(r<XR+DW){x=XP;wp=0;q=(r-XR)/DW;}                 // a reading stop: the world waits, the highlighter reads the last line with you
+    else if(r<XR+DW+PL){x=XP;wp=(r-XR-DW)/PL;q=1;}
+    else {x=r2x(r-DW-PL);wp=1;q=1;off=x-XP;}
     dwell(q,wp); setWork(wp,off); return Math.min(maxX,x);}
   /* ---------- The Work: drawn by scroll while the world waits ---------- */
   const WP=$("dwork"), wpath=$("dwpath"); let wL=1, wpLast=-1, wbuilt=false;
@@ -1762,7 +1766,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const dp=Math.max(0,Math.min(1,(p-0.06)/0.7)); wpath.style.strokeDashoffset=(wL*(1-dp)).toFixed(1);
     const drawn=wL*dp; wDots.forEach((c,k)=>c.classList.toggle("on",wDotL.length>k&&drawn>=wDotL[k]-1)); $("dspark").classList.toggle("lit",dp>0.3); }
   function goTo(u){
-    let tx=u<0?0:Math.min(maxX, Math.max(0, origin + u*kp - iw*0.04)); tx=x2r(tx); if(PL&&!mobile&&tx>XP) tx+=DW+PL;
+    let tx=u<0?0:Math.min(maxX, Math.max(0, origin + u*kp - iw*0.04)); tx=x2r(tx); if(PL&&!mobile&&tx>XR) tx+=DW+PL;
     let bg=P.paper; CH.forEach(c=>{if(c.x<=u+1) bg=c.bg;}); jumpTo(scroller.offsetTop+tx,bg);
   }
   (function(){
@@ -1937,21 +1941,28 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
 
   /* ---------- off the clock ---------- */
   const hobBox=$("vhobs");
-  TT.HOB.forEach(([name,sub,ds],i)=>{
-    const d=document.createElement("div"); d.className="vhob rv h"+i;
+  // four lead the chapter (the bike, the pen, the planes, the water); the rest wait behind a tap
+  const HOB_FIRST=[0,6,7,10];
+  HOB_FIRST.concat(TT.HOB.map((_,i)=>i).filter(i=>!HOB_FIRST.includes(i))).map(i=>[TT.HOB[i],i]).forEach(([[name,sub,ds],i])=>{
+    const d=document.createElement("div"); d.className="vhob rv h"+i+(HOB_FIRST.includes(i)?"":" more");
     const svg=mk("svg",{viewBox:"-70 -58 140 116","aria-hidden":"true"},d);
     ds.forEach((dd,j)=>{const p=mk("path",{d:dd,pathLength:1},svg); if(j===2&&i===6)p.setAttribute("class","acc"); p.style.transitionDelay=(.15+j*.12)+"s";});
     const b=document.createElement("b"); b.textContent=name; d.appendChild(b);
     if(sub){const it=document.createElement("i"); it.innerHTML=sub.split("|").map(s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;")).join("<br>"); d.appendChild(it);}
     hobBox.appendChild(d);
   });
-  const rowA=$("vrow1"), rowB=$("vrow2");
-  /* phone rows slide past each other, so the three blue-shirt photos (jet, Jay, Bundeswehr) are split (one in the top row, two apart in the bottom row) so they never sit side by side */
-  [0,2,1,3,4,5].map(k=>TT.SNAP[k]).forEach(([src,l1,l2],i)=>{
+  if(TT.HOB.length>HOB_FIRST.length){ hobBox.classList.add("few");
+    const mb=document.createElement("button"); mb.type="button"; mb.className="vmore"; mb.setAttribute("aria-expanded","false");
+    mb.textContent=`And ${TT.HOB.length-HOB_FIRST.length} more`; hobBox.after(mb);
+    mb.addEventListener("click",()=>{ const open=hobBox.classList.toggle("few"); mb.setAttribute("aria-expanded",open?"false":"true"); mb.textContent=open?`And ${TT.HOB.length-HOB_FIRST.length} more`:"Fewer";
+      hobBox.querySelectorAll(".vhob.more").forEach(h=>h.classList.add("in")); requestAnimationFrame(()=>{ try{buildLines();}catch(e){} }); }); }
+  const rowA=$("vrow1");
+  /* one row, in the desktop order, so the three blue-shirt photos (jet, Jay, Bundeswehr) never sit side by side */
+  TT.SNAP.forEach(([src,l1,l2],i)=>{
     const f=document.createElement("figure"); f.className="vprint"; f.style.setProperty("--r",[-2,2.5,-2.5,2,-1.5,2.5,-2][i%7]+"deg");
     f.innerHTML=`<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption><b></b>${l2?"<i></i>":""}</figcaption>`;
     f.querySelector("img").dataset.later=src; f.querySelector("img").alt=l1; f.querySelector("b").textContent=l1; if(l2) f.querySelector("i").textContent=l2;
-    (i<3?rowA:rowB).appendChild(f);
+    rowA.appendChild(f);
   });
 
   /* ---------- headlines rise word by word ---------- */
@@ -2060,7 +2071,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
       const g0=R(q(".vstamps"));G(g0.t-10);let left=true;S([[W*.5,g0.t-8],[W-10,g0.t-6]]);left=false;
       for(let k=0;k<rows.length-1;k++){const y=(rows[k].b+rows[k+1].t)/2;S([[left?16:W-6,y-4],[left?W-10:10,y]]);left=!left;}
       const lb=rows[rows.length-1].b+10;S([[left?16:W-6,lb],[W*.5,lb+4],[X0,lb+14]]);G(H-1);}
-    if(n==="off"){const hb=qa(".vhob").map(R);const rows=[];hb.forEach(r=>{const row=rows.find(x=>Math.abs(x.t-r.t)<20);if(row){row.b=Math.max(row.b,r.b);}else rows.push({t:r.t,b:r.b});});rows.sort((a,b)=>a.t-b.t);
+    if(n==="off"){const hb=qa(".vhob").map(R).filter(r=>r.w>0);const rows=[];hb.forEach(r=>{const row=rows.find(x=>Math.abs(x.t-r.t)<20);if(row){row.b=Math.max(row.b,r.b);}else rows.push({t:r.t,b:r.b});});rows.sort((a,b)=>a.t-b.t);
       G(rows[0].t-10);let left=false;S([[W*.5,rows[0].t-12],[W-8,rows[0].t-8]]);
       for(let k=0;k<rows.length-1;k++){const y=(rows[k].b+rows[k+1].t)/2;S([[left?14:W-6,y-4],[left?W-8:12,y]]);left=!left;}
       const lb=rows[rows.length-1].b+12;S([[left?14:W-6,lb],[W*.5,lb+4],[X0,lb+16]]);G(H-1);}
