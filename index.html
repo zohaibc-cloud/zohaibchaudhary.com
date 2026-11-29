@@ -519,10 +519,10 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .mslot{position:absolute;top:0;left:calc(50% + var(--lean) - 75px);width:150px;height:92px}
 .mslot svg{display:block}
 .mlab{position:absolute;top:50%;transform:translateY(-50%);display:grid;gap:0;transition:transform .2s}
-.mrow.lf .mlab{right:calc(50% - var(--lean) + 46px);justify-items:end;text-align:right;max-width:calc(50% + var(--lean) - 52px)}
-.mrow.rt .mlab{left:calc(50% + var(--lean) + 46px);justify-items:start;text-align:left;max-width:calc(50% - var(--lean) - 52px)}
+.mrow.lf .mlab{right:calc(50% - var(--lean) + 42px);justify-items:end;text-align:right;max-width:calc(50% + var(--lean) - 48px)}
+.mrow.rt .mlab{left:calc(50% + var(--lean) + 42px);justify-items:start;text-align:left;max-width:calc(50% - var(--lean) - 48px)}
 .mur{font-family:var(--f-urdu);font-weight:700;font-size:28px;line-height:1.6;direction:rtl}
-.men{font-family:var(--f-text);font-style:italic;font-size:18px;line-height:1.12;white-space:nowrap}
+.men{font-family:var(--f-text);font-style:italic;font-size:clamp(14.5px,4.1vw,17px);line-height:1.12;white-space:nowrap}
 .mtop{display:flex;align-items:center;gap:9px}
 .mrow.lf .mtop{flex-direction:row-reverse}
 .mtop b{font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--sacc,#FCDF03);flex:none;transform:translateY(3px)}
@@ -1444,9 +1444,9 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   const SC=1.18, OFF=[38,50], ROWH=92;
   window.__MAPDRAW={MO,trm,SC,OFF};
   // [phone chapter id, numeral, name, urdu, chapter colour, drawing]
-  const STOPS=[["spark","I","Spark","چنگاری","#FCDF03","spark"],["edges","II","Edges of growth","سفر","#F3F3F3","edges"],["systems","III","Weight of systems","نظام","#F3F3F3","systems"],
-    ["family","IV","Family","گھر","#0A8FB6","family"],["drives","V","What drives me","تجسس","#EE1C25","drives"],["work","✦","The work","کام","#F3F3F3","work"],
-    ["travels","VI","Travels","سیاحت","#FCDF03","travels"],["off-the-clock","VII","Off the clock","شوق","#0A8FB6","off"],["thread","VIII","The thread","دھاگا","#F3F3F3","thread"],["lantern","IX","The lantern","فانوس","#F3F3F3","lantern"]];
+  const STOPS=[["spark","I","The Spark","چنگاری","#FCDF03","spark"],["edges","II","The Edges of Growth","سفر","#F3F3F3","edges"],["systems","III","The Weight of Systems","نظام","#F3F3F3","systems"],
+    ["family","IV","Anchored by Family","گھر","#0A8FB6","family"],["drives","V","What Drives Me","تجسس","#EE1C25","drives"],["work","✦","The Work","کام","#F3F3F3","work"],
+    ["travels","VI","Travels","سیاحت","#FCDF03","travels"],["off-the-clock","VII","Off the Clock","شوق","#0A8FB6","off"],["thread","VIII","The Thread","دھاگا","#F3F3F3","thread"],["lantern","IX","The Lantern","فانوس","#F3F3F3","lantern"]];
   // the few marks a single line can't make: the constellation's stars, the plane, the flame, the bulb's rays
   const tx=(d,dx,dy,sc)=>d.replace(/-?[\d.]+,-?[\d.]+/g,m=>{const[x,y]=m.split(",").map(Number);return `${(x*sc+dx).toFixed(1)},${(y*sc+dy).toFixed(1)}`;});
   const extra=(k,cx,cy,mx)=>{const Y="#FCDF03",P="#F3F3F3";
