@@ -513,16 +513,16 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vhobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
 /* story map, phone: the thread runs down the centre; each drawing leans a little left or right and its name sits on that side */
 .vmap .mstops{position:relative;z-index:3;list-style:none;margin:10px -22px 40px -50px;padding:0}
-.mrow{--lean:-12px;appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:block;position:relative;height:80px;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
-.mrow.rt{--lean:12px}
+.mrow{--lean:-8px;appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;margin:0;width:100%;display:block;position:relative;height:80px;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.3;transition:opacity .45s}
+.mrow.rt{--lean:8px}
 .mrow.lit{opacity:1}
 .mslot{position:absolute;top:0;left:calc(50% + var(--lean) - 75px);width:150px;height:80px}
 .mslot svg{display:block}
 .mlab{position:absolute;top:50%;transform:translateY(-50%);display:grid;gap:0;transition:transform .2s}
-.mrow.lf .mlab{right:calc(50% - var(--lean) + 42px);justify-items:end;text-align:right}
-.mrow.rt .mlab{left:calc(50% + var(--lean) + 42px);justify-items:start;text-align:left}
+.mrow.lf .mlab{right:calc(50% - var(--lean) + 46px);justify-items:end;text-align:right}
+.mrow.rt .mlab{left:calc(50% + var(--lean) + 46px);justify-items:start;text-align:left}
 .mur{font-family:var(--f-urdu);font-weight:700;font-size:22px;line-height:1.7;direction:rtl}
-.men{font-family:var(--f-text);font-style:italic;font-size:14.5px;line-height:1.2;display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.men{font-family:var(--f-text);font-style:italic;font-size:14px;line-height:1.2;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .mrow.lf .men{flex-direction:row-reverse}
 .men b{font-family:var(--f-mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--sacc,#FCDF03)}
 .mrow.lf:active .mlab{transform:translate(-3px,-50%)}.mrow.rt:active .mlab{transform:translate(3px,-50%)}
@@ -664,7 +664,7 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vsnaps2{min-height:0;padding-top:84px;padding-bottom:110px;gap:14px}
 .vsnaps2 .vrow{padding-top:6px;padding-bottom:10px}
 .vs[data-route=unlock]{min-height:0;padding-top:76px;padding-bottom:96px}
-.vkey{width:64px;height:auto;align-self:flex-end;margin:6px 18% 20px 0;overflow:visible}
+.vkey{width:64px;height:auto;align-self:flex-end;margin:6px 18% 20px 0;overflow:visible;will-change:transform;transform:translateZ(0)}
 .vkey .plate{fill:none;stroke:var(--ink);stroke-width:2.6}
 .vkey .hole{fill:var(--ink);transition:fill .4s}
 .vkey .rays path{stroke:var(--red);stroke-width:3;stroke-linecap:round;fill:none;opacity:0;transition:opacity .3s .25s}
@@ -2146,11 +2146,13 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
         const tmp=document.createElementNS("http://www.w3.org/2000/svg","path"); s.svg.appendChild(tmp);
         const draw=rows.map((row,i)=>{const sl=R(row.querySelector(".mslot")), cx=sl.cx, cy=sl.t+sl.h/2, sx=i%2?-M.SC:M.SC;
           tmp.setAttribute("d",M.trm(M.MO[row.dataset.k],cx,cy,sx,M.SC)); const Ltot=tmp.getTotalLength(), pts=[];
-          for(let l=0;l<=Ltot;l+=1.6){const p=tmp.getPointAtLength(l);pts.push([p.x,p.y]);} const e=tmp.getPointAtLength(Ltot); pts.push([e.x,e.y]); return pts;});
+          for(let l=0;l<=Ltot;l+=2.2){const p=tmp.getPointAtLength(l);pts.push([p.x,p.y]);} const e=tmp.getPointAtLength(Ltot); pts.push([e.x,e.y]); return pts;});
         tmp.remove();
         const a=draw[0][0], top0=R(rows[0]).t; G(top0-34); S([[X0+30,top0-22],[a[0]-4,top0-6],[a[0],a[1]]]);
-        // each drawing is traced point by point; between chapters the pen drops straight down to the next
-        draw.forEach(pts=>L(pts));
+        // each drawing is traced point by point; between chapters the pen swings round in a soft U-turn to the next, never a hard corner
+        draw.forEach((pts,i)=>{ if(i){const pe=draw[i-1][draw[i-1].length-1], ps=pts[0], di=(i-1)%2?-1:1, dj=-di, gap=Math.max(8,(ps[1]-pe[1])*.42);
+            S([[pe[0]+di*3,pe[1]+gap*.5],[ps[0]-dj*3,ps[1]-gap*.5],ps]);}
+          L(i?pts.slice(1):pts); });
         const z=draw[draw.length-1].slice(-1)[0]; S([[z[0]-14,z[1]+22],[X0+10,z[1]+40]]);} G(H-1);}
     if(n==="spark"){const b=R(q(".vbulb")),c=[b.cx,b.t+b.h*.36],rr=b.w*.62;
       G(b.t+b.h*.2);
@@ -2417,7 +2419,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
       let idx=0; const target=p*s.tot; {let lo=0,hi=s.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(s.cum[m]<target)lo=m+1;else hi=m;}idx=lo;}
       const smp=s.samp[Math.min(idx,s.samp.length-1)]||[0,X0,0];
       const off=(s.L-smp[0]).toFixed(1); if(s._off!==off){s.path.style.strokeDashoffset=off;s.path2.style.strokeDashoffset=off;s._off=off;} const vis=p>0.001?"visible":"hidden"; if(s._vis!==vis){s.path.style.visibility=vis;s.path2.style.visibility=vis;s._vis=vis;}
-      s.marks&&s.marks.forEach(m=>{const on=p>0&&idx>=m.ix; if(m._on!==on){m.el.classList.toggle("lit",on);m._on=on;}});
+      s.marks&&s.marks.forEach(m=>{const on=m._on?(p>0&&idx>=m.ix-16):(p>0&&idx>=m.ix+2); if(m._on!==on){m.el.classList.toggle("lit",on);m._on=on;}});
       if(p>0&&p<1){const pv=s.samp[Math.max(0,idx-2)];const ang=Math.atan2(smp[2]-pv[2],smp[1]-pv[1])*180/Math.PI;nibAt={x:smp[1],y:r.top+smp[2],ang,s};}
     });
     if(nibAt&&!reduce){
