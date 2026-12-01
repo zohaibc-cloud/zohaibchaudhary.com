@@ -1812,11 +1812,13 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     if(iw/ih<1){hero.P1=[sx+iw*.08,sy];hero.P2=[iw*.92,ey];}
     for(const lw of lampWords){lw.w.style.transform="none";lw.ox=lw.w.offsetLeft;}
     for(const c of revealCaps) c.last=-1;
-    wbuilt=false; kbuilt=false; target=current=readScroll(); render();
+    wbuilt=false; kbuilt=false; scrollerTop=scroller.offsetTop; target=current=readScroll(); render();
   }
   // the glide smooths the raw scroll; the world position and the interlude are both read from that smoothed value,
   // so the panel opens exactly when the world has arrived, never ahead of it
-  function readScroll(){return Math.max(0, window.scrollY - scroller.offsetTop);}
+  // the story's offset only changes on layout, so it is measured there; reading it on every scroll forced a full layout
+  let scrollerTop=null;
+  function readScroll(){if(scrollerTop==null) scrollerTop=scroller.offsetTop; return Math.max(0, window.scrollY - scrollerTop);}
   let curX=0;
   function mapX(r){let x,wp,off=0,q=0,mq=1; if(MP){ if(r<MP){mq=r/MP;r=0;} else r-=MP; }
     if(mobile||!PL||r<=XR){x=r2x(r);wp=0;q=0;}
@@ -1877,9 +1879,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   let wOff=0;
   function setWork(p,off){ if(!WP) return; off=off||0; if(!wbuilt&&p>0) buildWork(); if(Math.abs(p-wpLast)<0.001&&Math.abs(off-wOff)<0.5) return; wpLast=p; wOff=off;
     const open=p>0.03&&off<innerWidth+4, riding=off>0; if(open&&!WP.classList.contains("open")){ wbuilt=false; buildWork(); }
-    WP.classList.toggle("ride",p>=1); WP.classList.toggle("open",open); WP.setAttribute("aria-hidden",open?"false":"true");
+    WP.classList.toggle("ride",p>=1); WP.classList.toggle("open",open); if(WP._ah!==open){WP._ah=open; WP.setAttribute("aria-hidden",open?"false":"true");}
     if(open) WP.classList.remove("shut"); else if(p<0.03) setTimeout(()=>{ if(!WP.classList.contains("open")) WP.classList.add("shut"); },900); else WP.classList.add("shut");
-    WP.style.transform=riding?`translate3d(${(-off).toFixed(1)}px,0,0)`:"";
+    setS(WP,"transform",riding?`translate3d(${(-off).toFixed(1)}px,0,0)`:"");
     WP.classList.toggle("s1",p>=0.1); WP.classList.toggle("s2",p>=0.28); WP.classList.toggle("s3",p>=0.5); WP.classList.toggle("s4",p>=0.6);
     const dp=Math.max(0,Math.min(1,(p-0.06)/0.7)); wpath.style.strokeDashoffset=(wL*(1-dp)).toFixed(1);
     const drawn=wL*dp; wDots.forEach((c,k)=>c.classList.toggle("on",wDotL.length>k&&drawn>=wDotL[k]-1)); $("dspark").classList.toggle("lit",dp>0.3); }
@@ -1914,18 +1916,20 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   let lastC=null;
   function setPalette(c){document.documentElement.classList.toggle("bgblue",c.bg===P.blue);for(const el of [stage,root]){el.style.setProperty("--bg",c.bg);el.style.setProperty("--fg",c.fg);el.style.setProperty("--acc",c.acc);} if(window.__setChrome) window.__setChrome(c.bg,c.fg,c.acc);}
 
+  // write a style only when its value changes: Safari repaints on every write, even an identical one
+  const setS=(el,k,v)=>{const c=el.__s||(el.__s={}); if(c[k]===v) return; c[k]=v; el.style[k]=v;};
   function render(){
     const x=curX=mapX(current), prog=maxX?x/maxX:1;
     const scr=u=>origin + u*kp - x;          // world unit -> screen px
     const tr=`translate3d(${-x}px,0,0)`;
     band.style.transform=tr; opening.style.transform=tr;
     if(!mobile) capsLayer.style.transform=tr;
-    figure.style.translate="0 0";
-    hintEls.forEach(h=>h.style.opacity=Math.max(0,1-x/(iw*0.12)).toFixed(2));
+    setS(figure,"translate","0 0");
+    hintEls.forEach(h=>setS(h,"opacity",Math.max(0,1-x/(iw*0.12)).toFixed(2)));
     sc.target=Math.min(1,Math.max(0,x/(iw*0.8))); if(x<iw*1.05){kickScribble();drawHero();}
     if(x<iw*1.2){const lk=Math.min(1,Math.max(0,x/(iw*0.5)));
       vowWords.forEach((w,j)=>{const t=Math.min(1,Math.max(0,lk*1.4-j*0.03));w.style.translate=`0 ${(-t*(16+j*2)).toFixed(1)}px`;w.style.opacity=(1-t*0.85).toFixed(2);});}
-    progressBar.style.transform=`scaleX(${prog.toFixed(4)})`;
+    setS(progressBar,"transform",`scaleX(${prog.toFixed(4)})`);
 
     let tip=(iw*0.6 - origin + x)/kp + prog*(iw*0.4/kp + 260);
     if(reduce) tip=1e6;
@@ -1945,11 +1949,11 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     let ci=0; CH.forEach((c,i)=>{if(c.x<=tip) ci=i;});
     const t=reduce?1:clamp((tip-CH[ci].x)/320);
     const prevC=CH[Math.max(0,ci-1)], curC=CH[ci];
-    if(ci===0||t>=1){bgBase.style.background=curC.bg;bgNext.style.clipPath="circle(0px at 0 0)";}
+    if(ci===0||t>=1){setS(bgBase,"background",curC.bg);setS(bgNext,"clipPath","circle(0px at 0 0)");}
     else{
-      bgBase.style.background=prevC.bg; bgNext.style.background=curC.bg;
+      setS(bgBase,"background",prevC.bg); setS(bgNext,"background",curC.bg);
       const R=Math.hypot(Math.max(nibX,iw-nibX),Math.max(nibY,ih-nibY))*1.05*ease(t);
-      bgNext.style.clipPath=`circle(${R.toFixed(1)}px at ${nibX.toFixed(1)}px ${nibY.toFixed(1)}px)`;
+      setS(bgNext,"clipPath",`circle(${R.toFixed(1)}px at ${nibX.toFixed(1)}px ${nibY.toFixed(1)}px)`);
     }
     const useC=(ci>0&&t<0.45)?prevC:curC;
     if(DK&&DK.classList.contains("open")&&!(WP&&WP.classList.contains("open"))){ if(lastC!=="key"){setPalette({bg:P.paper,fg:P.ink,acc:P.red});lastC="key";} } else if(WP&&WP.classList.contains("open")&&wOff<1){ if(lastC!=="work"){setPalette({bg:P.ink,fg:P.paper,acc:P.yellow});lastC="work";} } else if(WP&&WP.classList.contains("open")){ if(lastC!==CH[6]){setPalette(CH[6]);lastC=CH[6];} bgBase.style.background=CH[6].bg; bgNext.style.clipPath="circle(0px at 0 0)"; } else if(useC!==lastC){setPalette(useC);lastC=useC;}
@@ -1975,14 +1979,14 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     if(!tally.started && tallyX<iw*0.8){tally.started=true;tally.t0=performance.now();requestAnimationFrame(runTally);}
     if(tally.started && tallyX>iw*1.02){tally.started=false;cPlaces.textContent="0";cConts.textContent="0";}
     const lampOn=clamp((tip-15500)/250)*(1-clamp((tip-19900)/200));
-    lightpool.style.opacity=(reduce?0:lampOn).toFixed(2);
-    lightpool.style.transform=`translate3d(${nibX.toFixed(1)}px,${nibY.toFixed(1)}px,0)`;
+    setS(lightpool,"opacity",(reduce?0:lampOn).toFixed(2));
+    if(lampOn>0) setS(lightpool,"transform",`translate3d(${nibX.toFixed(1)}px,${nibY.toFixed(1)}px,0)`);
     for(const lw of lampWords){
       let lit=1;
       if(!mobile&&!reduce){lit=clamp((nibX + 80 - (scr(lw.capX)+lw.ox))/220);}
       const w=lw.w.style; const lv=lit.toFixed(3); if(lw._v===lv) continue; lw._v=lv;
       w.opacity=(0.14+0.86*lit).toFixed(3);
-      if(lw.kind==="doubt") w.filter=`blur(${((1-lit)*9).toFixed(1)}px)`;
+      if(lw.kind==="doubt") w.filter=lit>=1?"none":`blur(${((1-lit)*9).toFixed(1)}px)`;   // "none", not blur(0): Safari keeps paying for a zero blur
       if(lw.kind==="courage") w.fontWeight=String(Math.round(150+700*lit));
       if(lw.kind==="steps") w.transform=mobile?"none":`translateY(${(-lw.i*0.38 + (1-lit)*0.9).toFixed(3)}em)`;
     }
@@ -1996,10 +2000,10 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     }
     const centre=(x + iw*0.5 - origin)/kp;
     let on=-1;caps.forEach((c,i)=>{if(c.x<=centre+60) on=i;});
-    caps.forEach((c,i)=>c.e.classList.toggle("on",i===on));
+    if(render._on!==on){render._on=on; caps.forEach((c,i)=>c.e.classList.toggle("on",i===on));}
     let ch=0;CH.forEach((c,i)=>{if(c.x<=centre) ch=i;});
     const won=WP&&WP.classList.contains("open")&&wOff<innerWidth*0.5;
-    btns.forEach((b,i)=>b.setAttribute("aria-current",!won&&i===ch?"true":"false")); wbtn.setAttribute("aria-current",won?"true":"false");
+    const ak=ch+"/"+won; if(render._ak!==ak){render._ak=ak; btns.forEach((b,i)=>b.setAttribute("aria-current",!won&&i===ch?"true":"false")); wbtn.setAttribute("aria-current",won?"true":"false");}
   }
 
   let target=0, current=0, running=false;
@@ -2124,10 +2128,11 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     s.wave=i%2?"M0,0 H400 V38 C330,12 262,14 196,32 C126,50 56,46 0,18 Z":"M0,0 H400 V14 C352,44 286,52 214,34 C150,18 78,14 0,40 Z";
     mk("path",{d:s.wave,fill:s.prevBg},cap);
     // the line keeps the previous chapter's colour across this wave, and changes exactly where the background does
-    const defs=mk("defs",{},s.svg), msk=mk("mask",{id:"vwm"+i,maskUnits:"userSpaceOnUse"},defs);
-    s.mRect=mk("rect",{x:-60,y:-60,width:2000,height:20000,fill:"#fff"},msk); s.mWave=mk("path",{d:s.wave,fill:"#000"},msk);
+    // two plain clip-paths (the wave, and everything but the wave): no masks, which iPhones re-render on every frame of drawing
+    const defs=mk("defs",{},s.svg), out=mk("clipPath",{id:"vwm"+i},defs);
+    s.mWave=mk("path",{"clip-rule":"evenodd"},out);
     const clp=mk("clipPath",{id:"vwc"+i},defs); s.cWave=mk("path",{d:s.wave},clp);
-    s.path.setAttribute("mask",`url(#vwm${i})`); s.path2=mk("path",{"clip-path":`url(#vwc${i})`,class:"vprev"},s.svg);
+    s.path.setAttribute("clip-path",`url(#vwm${i})`); s.path2=mk("path",{"clip-path":`url(#vwc${i})`,class:"vprev"},s.svg);
     s.sec.insertBefore(cap,s.spill.nextSibling);});
   const X0=24; let VH=0;
   const LAND=[[[8,-80],[10,-85],[13,-88],[15,-93],[17,-100],[20,-105],[23,-110],[28,-112],[31,-114],[24,-110],[32,-117],[35,-121],[40,-124],[46,-124],[49,-125],[54,-130],[58,-137],[60,-146],[59,-152],[57,-157],[60,-165],[66,-166],[71,-156],[70,-140],[69,-128],[70,-115],[68,-100],[66,-88],[60,-94],[55,-83],[52,-79],[58,-77],[62,-75],[60,-65],[55,-60],[52,-56],[47,-53],[46,-60],[44,-66],[42,-70],[40,-74],[35,-76],[32,-80],[27,-80],[25,-80.5],[29,-83],[30,-88],[29,-94],[26,-97],[22,-98],[19,-96],[18,-94],[21,-90],[21,-87],[18,-88],[16,-88],[15,-84],[11,-84],[9,-79]],[[60,-44],[65,-40],[70,-22],[76,-19],[82,-30],[81,-60],[76,-70],[70,-54],[64,-51],[60,-44]],[[12,-72],[11,-64],[9,-61],[5,-52],[2,-50],[-2,-44],[-5,-36],[-8,-35],[-13,-39],[-18,-39],[-23,-42],[-25,-48],[-29,-49],[-34,-53],[-36,-57],[-39,-62],[-42,-64],[-46,-67],[-50,-69],[-53,-69],[-55,-67],[-54,-72],[-50,-75],[-45,-74],[-40,-73],[-33,-72],[-27,-71],[-18,-70],[-14,-76],[-6,-81],[-2,-80],[1,-79],[7,-77],[9,-76],[11,-73]],[[35,-6],[37,-1],[37,10],[33,11],[32,20],[31,25],[31,32],[28,33],[22,37],[15,39],[12,43],[11,51],[5,48],[0,42],[-5,39],[-10,40],[-15,40],[-20,35],[-25,33],[-30,31],[-34,26],[-35,20],[-33,18],[-29,16],[-22,14],[-17,12],[-12,14],[-6,12],[-1,9],[4,9],[4,6],[6,1],[5,-4],[6,-10],[10,-14],[14,-17],[21,-17],[26,-15],[30,-10],[33,-8],[35,-6]],[[36,-6],[37,-9],[43,-9],[43,-2],[46,-1],[48,-5],[49,0],[51,2],[53,5],[54,9],[57,8],[55,11],[54,14],[55,19],[59,23],[60,29],[65,25],[66,22],[63,18],[59,18],[58,12],[59,10],[58,6],[62,5],[66,13],[69,16],[71,26],[69,33],[66,40],[68,44],[69,55],[70,60],[73,70],[73,80],[60,100],[22,100],[16,95],[21,92],[22,89],[16,82],[13,80],[8,77],[16,73],[21,72],[24,67],[25,62],[25,57],[22,59],[17,52],[13,45],[15,42],[20,39],[25,37],[29,35],[31,34],[34,36],[36,36],[36,30],[37,27],[40,27],[41,26],[38,24],[37,22],[40,20],[42,19],[45,14],[45,13],[44,13],[42,16],[40,18],[38,16],[40,15],[42,12],[44,12],[44,9],[43,7],[43,3],[41,2],[39,0],[37,-2],[36,-6]],[[50,-5],[51,1],[53,0],[55,-2],[58,-3],[58,-6],[56,-6],[54,-3],[52,-5],[50,-5]]];
@@ -2287,9 +2292,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   window.__handOver=handOver;
   rows.forEach(r=>["touchstart","pointerdown","wheel"].forEach(ev=>r.addEventListener(ev,()=>handOver(r),{passive:true})));
   // snapshot rows: the top row glides left and the bottom row glides right as you read down, and both rewind on the way back up
-  function driveRows(vh,tipY){ if(!rows.length) return; const sec=rows[0].closest(".vs"), sb=sec.getBoundingClientRect(); if(sb.bottom<-vh*0.2||sb.top>vh*1.05) rows.forEach(r=>{delete r.dataset.touched;});
-    const rt=rows[0].getBoundingClientRect().top, a=vh*0.9-rt, b=sb.bottom-tipY; let q=a<=0?0:b<=0?1:a/(a+b); q=q*q*(3-2*q);
-    rows.forEach((r,k)=>{ if(r.dataset.touched) return; const lc=r.lastElementChild, max=Math.max(0,lc.offsetLeft+lc.offsetWidth+22-r.clientWidth), v=Math.round((k?1-q:q)*max); if(r._v===v) return; r._v=v; if(!r.classList.contains("auto")){r.scrollLeft=0;r.classList.add("auto");} r.style.setProperty("--gx",(-v)+"px"); }); }
+  function driveRows(vh,tipY,sb,rt){ if(!rows.length||!sb) return; if(sb.bottom<-vh*0.2||sb.top>vh*1.05) rows.forEach(r=>{delete r.dataset.touched;});
+    const a=vh*0.9-rt, b=sb.bottom-tipY; let q=a<=0?0:b<=0?1:a/(a+b); q=q*q*(3-2*q);
+    rows.forEach((r,k)=>{ if(r.dataset.touched) return; const max=HZ.rmax[k]||0, v=Math.round((k?1-q:q)*max); if(r._v===v) return; r._v=v; if(!r.classList.contains("auto")){r.scrollLeft=0;r.classList.add("auto");} r.style.setProperty("--gx",(-v)+"px"); }); }
   // walk the path ourselves in one pass (getPointAtLength re-walks the whole path on every call: seconds on a phone)
   function flatSample(d,N,Ltrue){
     const X=[],Y=[],C=[]; let cx=0,cy=0,acc=0;
@@ -2309,7 +2314,12 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     secs.forEach(s=>{
       s.H=s.sec.offsetHeight; const W=s.sec.clientWidth; s.svg.setAttribute("viewBox",`0 0 ${W} ${s.H}`);
       s.path.setAttribute("d",route(s)); s.L=s.path.getTotalLength(); s.path.style.strokeDasharray=s.L+" "+s.L;
-      { const tf=`translate(0,-1) scale(${(W/400).toFixed(4)},1)`; s.mWave.setAttribute("transform",tf); s.cWave.setAttribute("transform",tf);
+      { const tf=`translate(0,-1) scale(${(W/400).toFixed(4)},1)`, k=W/400;
+        // the outside of the wave, baked to this width: a big frame with the wave cut out of it
+        const wv=s.wave.replace(/([MHVCZ])([^MHVCZ]*)/g,(m0,c,a)=>{const n=(a.match(/-?\d*\.?\d+/g)||[]).map(Number);
+          if(c==="H") return "H"+(n[0]*k).toFixed(2); if(c==="V") return "V"+(n[0]-1); if(c==="Z") return "Z";
+          return c+n.map((v,j)=>j%2?(v-1):(v*k).toFixed(2)).join(",");});
+        s.mWave.setAttribute("d","M-60,-60 H"+(W+60)+" V"+(s.H+60)+" H-60 Z "+wv); s.cWave.setAttribute("transform",tf);
         const prevEl=s.i?secs[s.i-1].path:null, prevCol=prevEl?getComputedStyle(prevEl).stroke:getComputedStyle(root.querySelector(".vhero")).getPropertyValue("--sfg").trim();
         s.path2.setAttribute("d",s.path.getAttribute("d")); s.path2.style.strokeDasharray=s.L+" "+s.L; s.path2.style.stroke=prevCol; s._off=null; s._vis=null; }
       // sample: progress follows vertical reach plus a share of sideways travel, so loops draw while you scroll
@@ -2340,17 +2350,20 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const A=[[cx-R*.4,cy+R*.3],[cx-R*.6,cy+R*.85],[Math.max(X0+40,cx-R*3),H-16],[X0+28,H-10],[X0+2,H-2],[X0,H]];
     G={W,H,R,cx,cy,A,sMid:null};
   }
-  const heroEnd=()=>hero.offsetHeight-(VH||window.innerHeight)*0.62;
+  // sizes that only change on resize are measured once there, never mid-frame (a layout read after a style write stalls the phone)
+  const HZ={top:0,h:0,dist:0,rmax:[],si:-1,ri:-1};
+  function measureStatic(){ const y=window.scrollY, hb=hero.getBoundingClientRect(); HZ.top=hb.top+y; HZ.h=hero.offsetHeight;
+    if(strip){const cards=strip.querySelectorAll(".vprint"); HZ.dist=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:0; HZ.si=secs.findIndex(q=>q.sec===strip.closest(".vs"));}
+    HZ.rmax=rows.map(r=>{const lc=r.lastElementChild; return Math.max(0,lc.offsetLeft+lc.offsetWidth+22-r.clientWidth);});
+    HZ.ri=rows.length?secs.findIndex(q=>q.sec===rows[0].closest(".vs")):-1; HZ.max=document.documentElement.scrollHeight; }
+  const heroEnd=()=>(HZ.h||hero.offsetHeight)-(VH||window.innerHeight)*0.62;
   function heroProg(){return reduce?1:clamp(window.scrollY/Math.max(1,heroEnd()));}
   function heroNib(){
     if(!G||!G.tip||reduce) return;
     const n=document.getElementById("vnib"); if(!n) return;
     n.style.setProperty("--nibc","#0A090B"); n.style.setProperty("--nibbg","#F3F3F3"); n.classList.remove("asplane");
-    n.style.transform=`translate(${(G.tip.x-12).toFixed(1)}px,${(G.tip.y+hero.getBoundingClientRect().top-40).toFixed(1)}px) rotate(${(G.tip.ang*0.25-28).toFixed(1)}deg)`;
-    // while the thread runs behind the portrait the pen tucks away with it
-    const f=hero.querySelector(".vfig").getBoundingClientRect(), hr=hero.getBoundingClientRect(), x=G.tip.x, y=G.tip.y+hr.top;
-    const behind=false;
-    n.style.opacity=behind?0:1;
+    n.style.transform=`translate(${(G.tip.x-12).toFixed(1)}px,${(G.tip.y+HZ.top-window.scrollY-40).toFixed(1)}px) rotate(${(G.tip.ang*0.25-28).toFixed(1)}deg)`;
+    n.style.opacity=1;
   }
   const bez=(u)=>{const A=G.A.slice(1),n=A.length-1,f=Math.min(n-1e-6,Math.max(0,(u-0.5)/0.5*n)),i=Math.floor(f),t=f-i,p0=A[Math.max(0,i-1)],p1=A[i],p2=A[i+1],p3=A[Math.min(n,i+2)],t2=t*t,t3=t2*t;
     return [0,1].map(k=>0.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3));};
@@ -2409,6 +2422,8 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const jumpSnap=Math.abs(window.scrollY-(lastScrollY==null?window.scrollY:lastScrollY))>vh*1.5; lastScrollY=window.scrollY;
     // read everything first, then write only what changed: keeps scrolling smooth on phones
     const rects=secs.map(s=>s.sec.getBoundingClientRect()), heroBottom=hero.getBoundingClientRect().bottom;
+    const stripR=strip?strip.getBoundingClientRect():null, rowT=rows.length?rows[0].getBoundingClientRect().top:0;
+    const portT=port?port.getBoundingClientRect().top:0, lampT=lamp?lamp.getBoundingClientRect().top:0, docH=document.documentElement.scrollHeight, sy=window.scrollY;
     secs.forEach(s=>{const r=rects[s.i], on=r.bottom>-40&&r.top<vh+40; if(s._on!==on){s.sec.classList.toggle("onscreen",on);s._on=on;}});
     { let top=null; for(const s of secs){const r=rects[s.i]; if(r.top<=2&&r.bottom>2){top=s;break;}} const key=top?top.i:-1;
       if(key!==chromeKey){ chromeKey=key; const st=(top?top.sec:hero).style; window.__setChrome(st.getPropertyValue("--sbg").trim(),st.getPropertyValue("--sfg").trim(),st.getPropertyValue("--sacc").trim()); } }
@@ -2442,26 +2457,27 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
       nib.style.transform=plane?`translate(${(nibAt.x-12).toFixed(1)}px,${(nibAt.y-22).toFixed(1)}px) rotate(${nibAt.ang.toFixed(1)}deg)`:`translate(${(nibAt.x-12).toFixed(1)}px,${(nibAt.y-40).toFixed(1)}px) rotate(${(nibAt.ang*0.25-28).toFixed(1)}deg)`;
       let over=false;
       nib.style.opacity=over?0:1;
-    } else if(!reduce&&G&&heroProg()<1&&window.scrollY<hero.offsetHeight){heroNib();} else nib.style.opacity=0;
+    } else if(!reduce&&G&&heroProg()<1&&sy<HZ.h){heroNib();} else nib.style.opacity=0;
     // edges prints: as you read past them the strip glides so the Ivey shot lines up with the text, the cap peeking at the left edge and Toronto two-thirds in
-    if(strip&&strip.dataset.touched){const sb2=strip.closest(".vs").getBoundingClientRect(); if(sb2.bottom<-vh*0.2||sb2.top>vh*1.05) delete strip.dataset.touched;}
-    if(strip&&!strip.dataset.touched&&!reduce){
-      const sr=strip.getBoundingClientRect(), eb=strip.closest(".vs").getBoundingClientRect().bottom;
+    const sb2=HZ.si>=0?rects[HZ.si]:null;
+    if(strip&&strip.dataset.touched&&sb2){if(sb2.bottom<-vh*0.2||sb2.top>vh*1.05) delete strip.dataset.touched;}
+    if(strip&&!strip.dataset.touched&&!reduce&&sb2){
+      const sr=stripR, eb=sb2.bottom;
       const a=vh*0.8-sr.top, b=eb-tipY; let q=a<=0?0:b<=0?1:a/(a+b); q=q*q*(3-2*q);
-      const cards=strip.querySelectorAll(".vprint"); const dist=cards[1].offsetLeft-cards[0].offsetLeft;
+      const dist=HZ.dist;
       const gv=Math.round(q*dist*2)/2; if(strip._v!==gv){ strip._v=gv; if(!strip.classList.contains("auto")){strip.scrollLeft=0;strip.classList.add("auto");} strip.style.setProperty("--gx",(-gv)+"px"); }
     }
-    driveRows(vh,tipY);
+    driveRows(vh,tipY,HZ.ri>=0?rects[HZ.ri]:null,rowT);
     if(needMore&&!ticking){ticking=true;requestAnimationFrame(frame);}   // keep gliding until the pen has caught up
     // the lantern starts to glow as its chapter rises into view, not when the pen reaches it
     // the sailing photo turns to colour as soon as it starts to come on screen
-    if(port){const pt=port.getBoundingClientRect().top, on=pt<vh*1.02; if(port._on!==on){port.classList.toggle("lit",on);port._on=on;}}
-    if(lamp){const lt=lamp.getBoundingClientRect().top, on=lt<vh*0.95; if(lamp._on!==on){lamp.classList.toggle("lit",on);lamp._on=on;}}
+    if(port){const pt=portT, on=pt<vh*1.02; if(port._on!==on){port.classList.toggle("lit",on);port._on=on;}}
+    if(lamp){const lt=lampT, on=lt<vh*0.95; if(lamp._on!==on){lamp.classList.toggle("lit",on);lamp._on=on;}}
     // one rule for reveals in both directions: shown once 20% of it is above the fold line, hidden again when it drops back below
     const nowT=performance.now(); if(!reduce&&nowT-(frame.sw||0)>110){frame.sw=nowT; sweep(vh);} clearTimeout(frame.tw); if(!reduce) frame.tw=setTimeout(()=>sweep(window.innerHeight),180);
-    const max=document.documentElement.scrollHeight-vh;
-    if(bar) bar.style.transform=`scaleX(${(max>0?window.scrollY/max:1).toFixed(4)})`;
-    if(window.scrollY<(G?G.H*1.2:1200)) kickHero();
+    const max=docH-vh;
+    if(bar){const bx=(max>0?sy/max:1).toFixed(4); if(bar._x!==bx){bar._x=bx; bar.style.transform=`scaleX(${bx})`;}}
+    if(sy<(G?G.H*1.2:1200)) kickHero();
   }
   addEventListener("scroll",()=>{if(!window.__vmode)return; if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
   // iPhone Safari fires "resize" every time its toolbar slides in or out while you scroll.
@@ -2470,9 +2486,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   function layout(force){
     window.__vmode=MQ.matches; if(!window.__vmode) return;
     const w=document.documentElement.clientWidth, h=document.documentElement.clientHeight, hh=hero.offsetHeight+"/"+root.offsetHeight;
-    if(force!==true && w===lastW && hh===lastH){ frame(); return; }
+    if(force!==true && w===lastW && hh===lastH){ measureStatic(); frame(); return; }
     lastW=w; lastH=hh; VH=h;
-    buildLines(); buildHero(); drawHero(); frame(); if(!reduce) sweep(VH);
+    buildLines(); buildHero(); measureStatic(); drawHero(); frame(); if(!reduce) sweep(VH);
   }
   addEventListener("resize",()=>layout(false));
   // pictures and fonts that arrive late change section heights; when the story's height really changes, re-measure so reveals and the line stay in step
