@@ -489,6 +489,8 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 @keyframes bsway2{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.vbk,.vkhero img{animation:none}.vkhero{transform:none;opacity:1}.vcut{display:none}}
 .vsky.vsky-lm{--w:min(60vw,330px);height:calc(var(--w) * .497);max-height:none;margin:14px 0 26px;-webkit-mask-size:var(--w) auto;mask-size:var(--w) auto;-webkit-mask-position:center bottom;mask-position:center bottom}
+.vsky.vsky-lm.vsky-mtl{--w:min(70vw,380px)}
+.vsky.vsky-lm.vsky-lhr{--w:min(72vw,390px);height:calc(var(--w) * .475)}
 .vsky.vsky-to{margin-top:14px;margin-bottom:26px;-webkit-mask-position:center bottom;mask-position:center bottom}
 .vsky{height:42vw;max-height:230px;background:var(--sfg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left bottom;mask-position:left bottom;-webkit-mask-size:contain;mask-size:contain;margin-left:-28px}
 .vprints,.vgallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 22px 20px 4px;margin-right:-22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -1018,16 +1020,16 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
       <svg id="world" viewBox="0 0 19900 600" preserveAspectRatio="xMinYMin meet" role="img" aria-label="A single ink line that lights a bulb, crosses Lahore, knots in Montreal, rounds the CN Tower, beats like a heart, spreads into a web, runs along a family table, frames a photo, lights a lantern and climbs a staircase into the distance.">
         <defs>
           <radialGradient id="glow"><stop offset="0" stop-color="#FCDF03" stop-opacity=".95"/><stop offset=".5" stop-color="#FCDF03" stop-opacity=".4"/><stop offset="1" stop-color="#FCDF03" stop-opacity="0"/></radialGradient>
-          <mask id="m-lahore" maskUnits="userSpaceOnUse" x="2284" y="192" width="548" height="408"><image id="im-sky_lahore" data-href="img/sky_lahore.webp" x="2284" y="192" width="548" height="408"/></mask>
-          <mask id="m-montreal" maskUnits="userSpaceOnUse" x="3196" y="192" width="548" height="408"><image id="im-sky_montreal" data-href="img/sky_montreal.webp" x="3196" y="192" width="548" height="408"/></mask>
+          <mask id="m-lahore" maskUnits="userSpaceOnUse" x="2232" y="141" width="652" height="459"><image id="im-sky_lahore" data-href="img/sky_lahore.webp" x="2232" y="141" width="652" height="459"/></mask>
+          <mask id="m-montreal" maskUnits="userSpaceOnUse" x="3150" y="141" width="617" height="459"><image id="im-sky_montreal" data-href="img/sky_montreal.webp" x="3150" y="141" width="617" height="459"/></mask>
           <mask id="m-toronto" maskUnits="userSpaceOnUse" x="3860" y="260" width="1117" height="340"><image id="im-sky_toronto" data-href="img/sky_toronto.webp" x="3860" y="260" width="1117" height="340"/></mask>
         </defs>
 
         <circle id="glow1" cx="1162" cy="220" r="200" fill="url(#glow)" opacity="0"/>
         <image class="rev pop" data-a="1000" data-b="1180" data-s="0.4" id="im-bulb" data-href="img/spark_bulb.webp" x="1097" y="128" width="130" height="260"/>
 
-                        <rect class="rev fill-stone" data-a="2050" data-b="2450" x="2284" y="192" width="548" height="408" mask="url(#m-lahore)"/>
-        <rect class="rev fill-blue" data-a="3050" data-b="3350" x="3196" y="192" width="548" height="408" mask="url(#m-montreal)"/>
+                        <rect class="rev fill-stone" data-a="2050" data-b="2450" x="2232" y="141" width="652" height="459" mask="url(#m-lahore)"/>
+        <rect class="rev fill-blue" data-a="3050" data-b="3350" x="3150" y="141" width="617" height="459" mask="url(#m-montreal)"/>
         <rect class="rev fill-navy" data-a="3600" data-b="4000" x="3860" y="260" width="1117" height="340" mask="url(#m-toronto)"/>
 
         <g class="rev" data-a="3450" data-b="3700"><g transform="rotate(4 3700 150)">
@@ -1089,7 +1091,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
             </svg>
     </div>
 
-    <div class="blayer" id="basant" aria-hidden="true" style="opacity:0"><div class="bk " style="left:2390px;top:470px;--d:3.6s;--r:2.2deg"><svg width="1" height="1"><path d="M0,0 Q66,-147 120,-420"/></svg><img src="img/kite_r.webp" alt="" style="left:85.0px;top:-440.4px;width:70px"></div><div class="bk " style="left:2470px;top:480px;--d:2.9s;--r:3deg"><svg width="1" height="1"><path d="M0,0 Q38,-102 70,-290"/></svg><img src="img/kite_b.webp" alt="" style="left:45.0px;top:-304.6px;width:50px"></div><div class="bk " style="left:2880px;top:500px;--d:4.2s;--r:1.8deg"><svg width="1" height="1"><path d="M0,0 Q44,-162 80,-462"/></svg><img src="img/kite_k.webp" alt="" style="left:49.0px;top:-480.1px;width:62px"></div><div class="bk " style="left:2790px;top:480px;--d:3.2s;--r:2.6deg"><svg width="1" height="1"><path d="M0,0 Q50,-126 90,-360"/></svg><img src="img/kite_r.webp" alt="" style="left:70.0px;top:-371.7px;width:40px"></div><div class="bk bcut" id="bcut" style="left:2850px;top:96px"><img src="img/kite_b.webp" alt="" style="left:-28px;top:-15.5px;width:56px"></div><div class="bhero" id="bhero"><img src="img/kite_y.webp" alt="" style="left:-75px;top:-160px;width:150px"></div></div>
+    <div class="blayer" id="basant" aria-hidden="true" style="opacity:0"><div class="bk " style="left:2390px;top:470px;--d:3.6s;--r:2.2deg"><svg width="1" height="1"><path d="M0,0 Q66,-147 120,-420"/></svg><img src="img/kite_r.webp" alt="" style="left:85.0px;top:-440.4px;width:70px"></div><div class="bk " style="left:2470px;top:480px;--d:2.9s;--r:3deg"><svg width="1" height="1"><path d="M0,0 Q38,-102 70,-290"/></svg><img src="img/kite_b.webp" alt="" style="left:45.0px;top:-304.6px;width:50px"></div><div class="bk " style="left:2740px;top:500px;--d:4.2s;--r:1.8deg"><svg width="1" height="1"><path d="M0,0 Q44,-162 80,-462"/></svg><img src="img/kite_k.webp" alt="" style="left:49.0px;top:-480.1px;width:62px"></div><div class="bk " style="left:2620px;top:480px;--d:3.2s;--r:2.6deg"><svg width="1" height="1"><path d="M0,0 Q50,-126 90,-360"/></svg><img src="img/kite_r.webp" alt="" style="left:70.0px;top:-371.7px;width:40px"></div><div class="bk bcut" id="bcut" style="left:2868px;top:80px"><img src="img/kite_b.webp" alt="" style="left:-28px;top:-15.5px;width:56px"></div><div class="bhero" id="bhero"><img src="img/kite_y.webp" alt="" style="left:-75px;top:-160px;width:150px"></div></div>
     <div class="penlayer" id="nib" aria-hidden="true"><svg viewBox="-60 -60 120 120"><g class="nib"><path d="M0,0 L-8,-27 Q0,-38 8,-27 Z"/><path class="slit" d="M0,-2 L0,-19"/></g></svg></div>
     <div class="penlayer" id="plane" aria-hidden="true" style="opacity:0"><svg viewBox="-60 -60 120 120"><g class="plane"><path d="M36,0 Q33,-4.5 24,-4.5 L6,-4.5 L-9,-33 L-17,-33 L-7,-4.5 L-24,-4.5 L-31,-14 L-36,-14 L-32,-3 L-32,3 L-36,14 L-31,14 L-24,4.5 L-7,4.5 L-17,33 L-9,33 L6,4.5 L24,4.5 Q33,4.5 36,0 Z"/><path d="M-3,-17 l7,0 0,4 -7,0 z M-3,13 l7,0 0,4 -7,0 z" style="fill:var(--fg)"/></g></svg></div>
     <div class="layer caps" id="caps">
@@ -1250,10 +1252,10 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="vplate rv"><span class="vnum"><b>II</b>The Edges of Growth</span><span class="vur" lang="ur">سفر</span><h2 class="vh"><span class="y">Resilience.</span> <span class="r">Movement.</span> <span class="b">Belonging.</span></h2></div>
     <div class="vart rv vhandsun"><div class="vkites"><span class="vbk " style="left:6%;top:100%;--d:3.6s;--r:2.4deg"><svg width="1" height="1"><path d="M0,0 Q22,-88 40,-250"/></svg><img src="img/kite_r.webp" alt="" loading="lazy" style="left:22.0px;top:-260.5px;width:36px"></span><span class="vbk " style="left:20%;top:100%;--d:2.9s;--r:3deg"><svg width="1" height="1"><path d="M0,0 Q-4,-98 -8,-280"/></svg><img src="img/kite_b.webp" alt="" loading="lazy" style="left:-21.0px;top:-287.6px;width:26px"></span><span class="vbk " style="left:94%;top:100%;--d:4.2s;--r:2deg"><svg width="1" height="1"><path d="M0,0 Q-12,-105 -22,-300"/></svg><img src="img/kite_k.webp" alt="" loading="lazy" style="left:-37.0px;top:-308.8px;width:30px"></span><span class="vbk vcut" style="left:72%;top:14%"><img src="img/kite_b.webp" alt="" loading="lazy" style="left:-12px;top:-7px;width:24px"></span><div class="vkhero"><img src="img/kite_y.webp" alt="A yellow patang kite flying" loading="lazy"><span class="vdot"></span></div></div></div>
     <span class="vplace rv">Lahore</span>
-    <div class="vsky rv vsky-lm" data-sky="im-sky_lahore" style="background:#A4442A"></div>
+    <div class="vsky rv vsky-lm vsky-lhr" data-sky="im-sky_lahore" style="background:#A4442A"></div>
     <p class="vp rv">My story runs from Lahore to Montreal to Toronto, and beyond.</p>
     <span class="vplace rv">Montréal</span>
-    <div class="vsky rv vsky-lm" data-sky="im-sky_montreal" style="background:var(--blue)"></div>
+    <div class="vsky rv vsky-lm vsky-mtl" data-sky="im-sky_montreal" style="background:var(--blue)"></div>
     <p class="vb rv">Urdu became French, then English, then the whole world.</p>
     <p class="vp rv"><span class="mark">Cultures collided.</span> I adapted.</p>
     <span class="vplace rv">Toronto</span>
@@ -1546,11 +1548,13 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
 
   S([START,[1050,345],[1100,392],[1140,404],[1158,392]]);
   L([[1162,382],[1167,394]]);
-  S([[1196,430],[1260,470],[1420,530],[1650,545],[1880,530],[2060,515],[2250,480],[2400,420],[2540,350],[2640,250],[2735,190]]);
-  S([[2800,236],[2920,300],[3060,300],[3150,260]]);
+  S([[1196,430],[1260,470],[1420,530],[1650,545],[1880,560],[2080,590],[2226,597]]);
+  L([[2886,597]]);
+  S([[2930,540],[2966,420],[2990,330]]);
+  S([[3040,372],[3100,340],[3150,280]]);
   const knot=[];for(let i=1;i<=70;i++){const t=i/70*Math.PI*6,r=40+18*Math.sin(t*1.3);knot.push([3235+Math.cos(t+Math.PI)*r*1.15+t*2,280+Math.sin(t+Math.PI)*r*.85]);}
   S(knot);
-  S([[3330,300],[3440,306],[3545,370]]);
+  S([[3330,272],[3440,276],[3560,350]]);
   S([[3620,420],[3800,350],[3980,300],[4150,274],[4208,262],[4226,248],[4244,262],[4310,300],[4480,372],[4680,398],[4880,402],[5010,430],[5070,468]]);
   L([[5110,470],[5124,452],[5138,470],[5170,470],[5182,355],[5198,560],[5212,470],[5320,470],[5334,454],[5348,470],[5378,470],[5390,345],[5406,575],[5420,470],[5520,470]]);
   S([[5600,370],[5700,510],[5800,360],[5900,540],[6000,380],[6100,520],[6200,400],[6320,540],[6440,510],[6560,520],[6700,490],[6950,470]]);
@@ -1964,13 +1968,13 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const flying=tip>9500&&tip<11125&&!reduce;
     {const on=tip>2050&&tip<3900; if(basant._on!==on){basant._on=on; basant.style.opacity=on?1:0;}
       if(on){setS(basant,"transform",`translate3d(${(origin-x).toFixed(1)}px,${bandTop.toFixed(1)}px,0) scale(${kp.toFixed(4)})`);
-        const ride=tip<2735&&!reduce, hx=ride?p.x:2735, hy=ride?p.y:190, hr=ride?ang*.1:0;
+        const ride=tip<2990&&!reduce, hx=ride?p.x:2990, hy=ride?p.y:330, hr=ride?ang*.1:0;
         setS(bhero,"transform",`translate3d(${hx.toFixed(1)}px,${hy.toFixed(1)}px,0) rotate(${hr.toFixed(1)}deg)`);
-        setS(bhero,"opacity",reduce?"1":clamp((tip-2380)/50).toFixed(2));
-        const c=reduce?0:ease(clamp((tip-2700)/650));
+        setS(bhero,"opacity",reduce?"1":clamp((tip-2900)/30).toFixed(2));
+        const c=reduce?0:ease(clamp((tip-2990)/600));
         setS(bcut,"transform",`translate3d(${(c*460).toFixed(1)}px,${(-c*70+Math.sin(c*9)*16).toFixed(1)}px,0) rotate(${(c*560).toFixed(0)}deg)`);
-        setS(bcut,"opacity",(1-clamp((tip-3150)/220)).toFixed(2));}}
-    const kfly=tip>2400&&tip<2735&&!reduce;
+        setS(bcut,"opacity",(1-clamp((tip-3400)/220)).toFixed(2));}}
+    const kfly=tip>2900&&tip<2990&&!reduce;
     {const pc=document.getElementById("im-photo-c"); if(pc){const on=reduce||Ln>=PORT_KNOT; if(pc._on!==on){pc.classList.toggle("lit",on);pc._on=on;}}}
     {const hide=flying||kfly; if(nib._f!==hide){nib._f=hide; nib.style.opacity=hide?0:1;} if(plane._f!==flying){plane._f=flying; plane.style.opacity=flying?1:0;}}
     if(flying) plane.style.transform=`translate3d(${nibX.toFixed(1)}px,${nibY.toFixed(1)}px,0) rotate(${ang.toFixed(1)}deg) scale(${(1.35*kp).toFixed(4)})`;
