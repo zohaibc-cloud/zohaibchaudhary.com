@@ -475,7 +475,8 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 .vhandsun.in .vredsun{transform:scale(1)}
 .vhandwrap{position:absolute;right:0;top:-6vw;width:48vw;max-width:280px;aspect-ratio:919/844}
 .vhandwrap img{width:100%;height:100%;display:block}
-.vdot{position:absolute;left:51.25%;top:66.9%;width:23%;max-width:none;z-index:0;aspect-ratio:1;border-radius:50%;background:var(--yellow);transform:translate(-50%,-50%)}
+.vdot{position:absolute;left:52.94%;top:73.72%;width:0;height:0;pointer-events:none}
+.vhandwrap img.vkite{position:absolute;left:52.94%;top:73.72%;width:48.82%;height:auto;z-index:0;transform-origin:48.19% 30.2%;transform:translate(-48.19%,-30.2%) rotate(-10deg)}
 .vsky{height:30vw;max-height:170px;background:var(--sfg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left bottom;mask-position:left bottom;-webkit-mask-size:contain;mask-size:contain;margin-left:-28px}
 .vprints,.vgallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 22px 20px 4px;margin-right:-22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .vprints::-webkit-scrollbar,.vgallery::-webkit-scrollbar{display:none}
@@ -1000,10 +1001,10 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
         </defs>
 
         <circle id="glow1" cx="1162" cy="220" r="200" fill="url(#glow)" opacity="0"/>
-        <image class="rev pop" data-a="1000" data-b="1180" data-s="0.4" id="im-bulb" data-href="img/bulb.webp" x="1070" y="128" width="181" height="232"/>
+        <image class="rev pop" data-a="1000" data-b="1180" data-s="0.4" id="im-bulb" data-href="img/spark.webp" x="1005" y="150" width="200" height="160"/>
 
         <circle class="rev pop fill-red" data-a="2150" data-b="2500" data-s="0.2" cx="2720" cy="250" r="250"/>
-        <circle class="rev pop fill-yellow" data-a="2500" data-b="2700" data-s="0" cx="2729" cy="169" r="39"/>
+        <g transform="translate(2735,190) rotate(-10) translate(-80,-61)"><image class="rev pop" data-a="2500" data-b="2700" data-s="0" id="im-kite" data-href="img/kite.webp" x="0" y="0" width="166" height="202"/></g>
         <image class="rev" data-a="2300" data-b="2560" id="im-hand" data-href="img/hand.webp" x="2555" y="-40" width="340" height="312"/>
         <rect class="rev fill-fg" data-a="2050" data-b="2450" x="2330" y="260" width="457" height="340" mask="url(#m-lahore)"/>
         <rect class="rev fill-fg" data-a="3050" data-b="3350" x="3300" y="260" width="341" height="340" mask="url(#m-montreal)"/>
@@ -1219,14 +1220,14 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section data-route="spark" class="vs" style="--sbg:#FCDF03;--sfg:#0A090B;--sacc:#EE1C25">
     <div class="vplate rv"><span class="vnum"><b>I</b>The Spark</span><span class="vur" lang="ur">چنگاری</span><h2 class="vh">Every one of us is born with a spark.</h2></div>
-    <div class="vart rv vbulb" data-lit><span class="vglow"></span><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-bulb" alt="A light bulb, lit"></div>
+    <div class="vart rv vbulb" data-lit><span class="vglow"></span><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-bulb" alt="A clay diya, lit"></div>
     <p class="vb rv">It isn't ambition or a number on a scorecard. It's curiosity, imagination and resilience.</p>
     <p class="vp rv">That little spark is hidden in all of us.</p>
   </section>
 
   <section data-route="edges" class="vs" style="--sbg:#F3F3F3;--sfg:#0A090B;--sacc:#EE1C25">
     <div class="vplate rv"><span class="vnum"><b>II</b>The Edges of Growth</span><span class="vur" lang="ur">سفر</span><h2 class="vh"><span class="y">Resilience.</span> <span class="r">Movement.</span> <span class="b">Belonging.</span></h2></div>
-    <div class="vart rv vhandsun"><span class="vredsun"></span><div class="vhandwrap"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-hand" alt=""><span class="vdot"></span></div></div>
+    <div class="vart rv vhandsun"><span class="vredsun"></span><div class="vhandwrap"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-hand" alt=""><img class="vkite" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-kite" alt="A yellow patang kite"><span class="vdot"></span></div></div>
     <span class="vplace rv">Lahore</span>
     <div class="vsky rv" data-sky="im-sky_lahore"></div>
     <p class="vp rv">My story runs from Lahore to Montreal to Toronto, and beyond.</p>
@@ -1523,7 +1524,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   function L(pts){pts=pts.map(p=>[raw?RM(p[0]):SHX(p[0]),p[1]]);for(const p of pts)d+=" L"+f(p);cur=pts[pts.length-1];}
 
   S([START,[1050,345],[1100,380],[1140,385],[1162,362]]);
-  L([[1164,300],[1152,268],[1160,252],[1168,268],[1176,252],[1184,268],[1172,300]]);
+  L([[1161,300],[1162,262],[1166,300]]);
   S([[1190,330],[1260,470],[1420,530],[1650,545],[1880,530],[2060,515],[2260,515],[2420,470],[2540,360],[2640,250],[2735,190]]);
   S([[2800,236],[2920,300],[3060,300],[3150,260]]);
   const knot=[];for(let i=1;i<=70;i++){const t=i/70*Math.PI*6,r=40+18*Math.sin(t*1.3);knot.push([3235+Math.cos(t+Math.PI)*r*1.15+t*2,280+Math.sin(t+Math.PI)*r*.85]);}
@@ -2164,11 +2165,11 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
             S([[pe[0]+di*3,pe[1]+gap*.5],[ps[0]-dj*3,ps[1]-gap*.5],ps]);}
           L(i?pts.slice(1):pts); });
         const z=draw[draw.length-1].slice(-1)[0]; S([[z[0]-14,z[1]+22],[X0+10,z[1]+40]]);} G(H-1);}
-    if(n==="spark"){const b=R(q(".vbulb")),c=[b.cx,b.t+b.h*.36],rr=b.w*.62;
+    if(n==="spark"){const b=R(q(".vbulb")),c=[b.l+b.w*.8,b.t+b.h*.46],rr=b.h*.62,wx=b.l+b.w*.81,wy=b.t+b.h*.7;
       G(b.t+b.h*.2);
       const hd=R(q(".vh")).b+16,ty=Math.max(c[1]-rr*.98,hd);
-      S([[b.l-rr*.25,Math.max(c[1]-rr*.55,ty+22)],[c[0]-rr*.4,ty],[c[0]+rr*.55,Math.max(c[1]-rr*.85,ty+8)],[c[0]+rr*.98,c[1]],[c[0]+rr*.6,c[1]+rr*.78],[c[0]+b.w*.12,b.t+b.h*.86]]);
-      L([[c[0]+b.w*.04,b.t+b.h*.74],[c[0]-b.w*.04,b.t+b.h*.64],[c[0],b.t+b.h*.6],[c[0]+b.w*.04,b.t+b.h*.64],[c[0]-b.w*.04,b.t+b.h*.74],[c[0]-b.w*.12,b.t+b.h*.86]]);
+      S([[b.l-rr*.25,Math.max(c[1]-rr*.55,ty+22)],[c[0]-rr*.4,ty],[c[0]+rr*.55,Math.max(c[1]-rr*.85,ty+8)],[c[0]+rr*.98,c[1]],[c[0]+rr*.6,c[1]+rr*.78],[wx+5,b.t+b.h*.95]]);
+      L([[wx,wy],[wx-4,b.t+b.h*.95]]);
       S([[b.l-6,b.b+4],[X0,b.b+16]]);}
     if(n==="edges"){const hs=R(q(".vhandsun")),dot=R(q(".vdot"));
       G(hs.t+hs.h*.2); S([[W*.42,hs.t+hs.h*.55],[dot.cx-14,dot.cy+18],[dot.cx,dot.cy],[dot.cx+12,dot.cy+16],[W*.5,hs.b-6],[X0,hs.b+14]]);
