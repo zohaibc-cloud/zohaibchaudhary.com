@@ -114,7 +114,7 @@ body{font-family:var(--f-text);overflow-x:hidden}
 .art.acc{stroke:var(--acc)} .art.red{stroke:var(--red)} .art.yellow{stroke:var(--yellow)}
 .art.dot{stroke:none;fill:var(--fg);opacity:0}
 .art.dot.acc{fill:var(--acc)}
-.fill-fg{fill:var(--fg)} .fill-stone{fill:#A4442A} .fill-yellow{fill:var(--yellow)} .fill-red{fill:var(--red)}
+.fill-fg{fill:var(--fg)} .fill-stone{fill:#A4442A} .fill-blue{fill:var(--blue)} .fill-yellow{fill:var(--yellow)} .fill-red{fill:var(--red)}
 .rev{opacity:0}
 .pop{transform-box:fill-box;transform-origin:center}
 .node-label{font-family:var(--f-mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;fill:var(--fg);opacity:0}
@@ -1017,7 +1017,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
         <defs>
           <radialGradient id="glow"><stop offset="0" stop-color="#FCDF03" stop-opacity=".95"/><stop offset=".5" stop-color="#FCDF03" stop-opacity=".4"/><stop offset="1" stop-color="#FCDF03" stop-opacity="0"/></radialGradient>
           <mask id="m-lahore" maskUnits="userSpaceOnUse" x="2330" y="260" width="457" height="340"><image id="im-sky_lahore" data-href="img/sky_lahore.webp" x="2330" y="260" width="457" height="340"/></mask>
-          <mask id="m-montreal" maskUnits="userSpaceOnUse" x="3300" y="260" width="341" height="340"><image id="im-sky_montreal" data-href="img/sky_montreal.webp" x="3300" y="260" width="341" height="340"/></mask>
+          <mask id="m-montreal" maskUnits="userSpaceOnUse" x="3280" y="260" width="457" height="340"><image id="im-sky_montreal" data-href="img/sky_montreal.webp" x="3280" y="260" width="457" height="340"/></mask>
           <mask id="m-toronto" maskUnits="userSpaceOnUse" x="3860" y="260" width="1117" height="340"><image id="im-sky_toronto" data-href="img/sky_toronto.webp" x="3860" y="260" width="1117" height="340"/></mask>
         </defs>
 
@@ -1025,7 +1025,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
         <image class="rev pop" data-a="1000" data-b="1180" data-s="0.4" id="im-bulb" data-href="img/spark_bulb.webp" x="1097" y="128" width="130" height="260"/>
 
                         <rect class="rev fill-stone" data-a="2050" data-b="2450" x="2330" y="260" width="457" height="340" mask="url(#m-lahore)"/>
-        <rect class="rev fill-fg" data-a="3050" data-b="3350" x="3300" y="260" width="341" height="340" mask="url(#m-montreal)"/>
+        <rect class="rev fill-blue" data-a="3050" data-b="3350" x="3280" y="260" width="457" height="340" mask="url(#m-montreal)"/>
         <rect class="rev fill-fg" data-a="3600" data-b="4000" x="3860" y="260" width="1117" height="340" mask="url(#m-toronto)"/>
 
         <g class="rev" data-a="3450" data-b="3700"><g transform="rotate(4 3700 150)">
@@ -1251,7 +1251,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="vsky rv" data-sky="im-sky_lahore" style="background:#A4442A"></div>
     <p class="vp rv">My story runs from Lahore to Montreal to Toronto, and beyond.</p>
     <span class="vplace rv">Montréal</span>
-    <div class="vsky rv" data-sky="im-sky_montreal"></div>
+    <div class="vsky rv" data-sky="im-sky_montreal" style="background:var(--blue)"></div>
     <p class="vb rv">Urdu became French, then English, then the whole world.</p>
     <p class="vp rv"><span class="mark">Cultures collided.</span> I adapted.</p>
     <span class="vplace rv">Toronto</span>
