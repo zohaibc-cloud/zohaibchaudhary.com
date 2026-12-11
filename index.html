@@ -464,9 +464,12 @@ html:not(.heroready) .vday,html:not(.heroready) .intro .day{animation:none;opaci
 @keyframes nudgev{50%{transform:translateY(5px)}}
 
 /* spark */
-.vbulb{align-self:center;width:30vw;max-width:150px;position:relative}
+.vbulb{align-self:center;width:34vw;max-width:160px;position:relative;margin:26px 0 38px}
+.vbulb .vbfil{position:absolute;left:0;top:0;width:100%;opacity:0;z-index:1}
+.vbulb.lit .vbfil{animation:flick .38s .25s linear forwards}
+@media (prefers-reduced-motion:reduce){.vbulb.lit .vbfil{animation:none;opacity:1}}
 .vbulb img{width:100%;display:block;position:relative}
-.vglow{position:absolute;left:50%;top:42%;width:240%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;background:radial-gradient(circle,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 40%,rgba(255,255,255,0) 70%);transition:transform 1.6s .3s cubic-bezier(.2,.7,.1,1),opacity 1.2s .3s}
+.vglow{position:absolute;left:48%;top:32%;width:240%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;background:radial-gradient(circle,rgba(255,246,200,.85) 0%,rgba(255,232,115,.4) 40%,rgba(255,232,115,0) 70%);transition:transform 1.6s .3s cubic-bezier(.2,.7,.1,1),opacity 1.2s .3s}
 .vbulb.lit .vglow{transform:translate(-50%,-50%) scale(1);opacity:1}
 
 /* edges */
@@ -944,6 +947,11 @@ html:not(.heroready) .vhero > *:not(.vspill):not(.vcap),html:not(.heroready) #op
 @keyframes bsway{from{transform:rotate(calc(var(--r) * -1))}to{transform:rotate(var(--r))}}
 @keyframes bsway2{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.blayer .bk,.bhero img{animation:none}}
+#im-bulbfil{opacity:0}#im-bulbfil.lit{animation:flick .38s .12s linear forwards}
+@keyframes flick{0%{opacity:0}16%{opacity:.6}29%{opacity:.1}50%{opacity:.9}63%{opacity:.3}100%{opacity:1}}
+#ember{opacity:0;fill:var(--red);transform-box:fill-box;transform-origin:center}#ember.lit{animation:ember .6s .5s ease-out forwards}
+@keyframes ember{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(26px,-34px) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){#im-bulbfil.lit{animation:none;opacity:1}#ember.lit{animation:none}}
 .penlayer{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;will-change:transform;z-index:2}
 .penlayer svg{width:100%;height:100%;overflow:visible;display:block}
 
@@ -1019,14 +1027,14 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="layer band" id="band">
       <svg id="world" viewBox="0 0 19900 600" preserveAspectRatio="xMinYMin meet" role="img" aria-label="A single ink line that lights a bulb, crosses Lahore, knots in Montreal, rounds the CN Tower, beats like a heart, spreads into a web, runs along a family table, frames a photo, lights a lantern and climbs a staircase into the distance.">
         <defs>
-          <radialGradient id="glow"><stop offset="0" stop-color="#FCDF03" stop-opacity=".95"/><stop offset=".5" stop-color="#FCDF03" stop-opacity=".4"/><stop offset="1" stop-color="#FCDF03" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowc"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".85"/><stop offset=".4" stop-color="#FFE873" stop-opacity=".4"/><stop offset="1" stop-color="#FFE873" stop-opacity="0"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#FCDF03" stop-opacity=".95"/><stop offset=".5" stop-color="#FCDF03" stop-opacity=".4"/><stop offset="1" stop-color="#FCDF03" stop-opacity="0"/></radialGradient>
           <mask id="m-lahore" maskUnits="userSpaceOnUse" x="2232" y="141" width="652" height="459"><image id="im-sky_lahore" data-href="img/sky_lahore.webp" x="2232" y="141" width="652" height="459"/></mask>
           <mask id="m-montreal" maskUnits="userSpaceOnUse" x="3150" y="141" width="617" height="459"><image id="im-sky_montreal" data-href="img/sky_montreal.webp" x="3150" y="141" width="617" height="459"/></mask>
           <mask id="m-toronto" maskUnits="userSpaceOnUse" x="3860" y="260" width="1117" height="340"><image id="im-sky_toronto" data-href="img/sky_toronto.webp" x="3860" y="260" width="1117" height="340"/></mask>
         </defs>
 
-        <circle id="glow1" cx="1162" cy="220" r="200" fill="url(#glow)" opacity="0"/>
-        <image class="rev pop" data-a="1000" data-b="1180" data-s="0.4" id="im-bulb" data-href="img/spark_bulb.webp" x="1097" y="128" width="130" height="260"/>
+        <circle id="glow1" cx="1153" cy="210" r="190" fill="url(#glowc)" opacity="0"/>
+        <g class="rev pop" data-a="1000" data-b="1180" data-s="0.4"><image id="im-bulb" data-href="img/spark_bulb_off.webp" x="1076" y="108" width="160" height="318"/><image id="im-bulbfil" data-href="img/spark_bulb_fil.webp" x="1076" y="108" width="160" height="318"/><path id="ember" d="M1200,203 l1.6,4.4 4.4,1.6 -4.4,1.6 -1.6,4.4 -1.6,-4.4 -4.4,-1.6 4.4,-1.6 Z"/></g>
 
                         <rect class="rev fill-stone" data-a="2050" data-b="2450" x="2232" y="141" width="652" height="459" mask="url(#m-lahore)"/>
         <rect class="rev fill-blue" data-a="3050" data-b="3350" x="3150" y="141" width="617" height="459" mask="url(#m-montreal)"/>
@@ -1243,7 +1251,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section data-route="spark" class="vs" style="--sbg:#FCDF03;--sfg:#0A090B;--sacc:#EE1C25">
     <div class="vplate rv"><span class="vnum"><b>I</b>The Spark</span><span class="vur" lang="ur">چنگاری</span><h2 class="vh">Every one of us is born with a spark.</h2></div>
-    <div class="vart rv vbulb" data-lit><span class="vglow"></span><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-bulb" alt="A vintage filament bulb whose glowing filament spells spark"></div>
+    <div class="vart rv vbulb" data-lit><span class="vglow"></span><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-bulb" alt="A vintage filament bulb whose glowing filament spells spark"><img class="vbfil" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-bulbfil" alt=""></div>
     <p class="vb rv">It isn't ambition or a number on a scorecard. It's curiosity, imagination and resilience.</p>
     <p class="vp rv">That little spark is hidden in all of us.</p>
   </section>
@@ -1503,7 +1511,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   const hintEls=[...document.querySelectorAll(".hint")], heroLine=document.getElementById("heroline");
   const opening=$("opening"), figure=$("figure"), heroPath=$("heroPath"), scribble=$("scribble");
   const lightpool=$("lightpool"), flame=$("flame"), plane=$("plane"), contrailReveal=$("contrailReveal");
-  const basant=$("basant"), bhero=$("bhero"), bcut=$("bcut"), bgBase=$("bgBase"), bgNext=$("bgNext"), glow1=$("glow1"), glow2=$("glow2"), progressBar=$("progress");
+  const bulbfil=$("im-bulbfil"), ember=$("ember"), basant=$("basant"), bhero=$("bhero"), bcut=$("bcut"), bgBase=$("bgBase"), bgNext=$("bgNext"), glow1=$("glow1"), glow2=$("glow2"), progressBar=$("progress");
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
   const START=[1000,330];   // where the world's thread picks up the opening line
@@ -1546,9 +1554,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   function S(pts){pts=pts.map(p=>[raw?RM(p[0]):SHX(p[0]),p[1]]);pts=cur?[cur,...pts]:pts;if(!cur)d="M"+f(pts[0]);d+=smooth(pts);cur=pts[pts.length-1];}
   function L(pts){pts=pts.map(p=>[raw?RM(p[0]):SHX(p[0]),p[1]]);for(const p of pts)d+=" L"+f(p);cur=pts[pts.length-1];}
 
-  S([START,[1050,345],[1100,392],[1140,404],[1158,392]]);
-  L([[1162,382],[1167,394]]);
-  S([[1196,430],[1260,470],[1420,530],[1650,545],[1880,560],[2080,590],[2226,597]]);
+  S([START,[1050,380],[1110,440],[1150,438],[1161,426]]);
+  L([[1164,412],[1168,426]]);
+  S([[1188,452],[1262,486],[1420,530],[1650,545],[1880,560],[2080,590],[2226,597]]);
   L([[2886,597]]);
   S([[2930,540],[2966,420],[2990,330]]);
   S([[3040,372],[3100,340],[3150,280]]);
@@ -1585,7 +1593,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   const ray=(cx,cy,an,r1,r2)=>{const c=Math.cos(an*Math.PI/180),s=Math.sin(an*Math.PI/180);return `M${(cx+c*r1).toFixed(0)},${(cy+s*r1).toFixed(0)} L${(cx+c*r2).toFixed(0)},${(cy+s*r2).toFixed(0)}`;};
   let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
-  for(let i=0;i<9;i++) art(ray(1162,220,100+i*20,150,205),1170,1270);
+  for(let i=0;i<9;i++) art(ray(1153,210,206+i*16,100,i%2?130:146),1170,1270);
   art("M2280,600 L4990,600",2100,4300,"soft");
   for(let i=0,n=0;n<36&&i<400;i++){const x=3050+rnd()*700,y=40+rnd()*420;if(x<3840&&y<330)continue;n++;dot(x,y,1.8+rnd()*1.6,x-300,"soft");}
   for(const y of [400,430,510,540,570]) art(`M5060,${y} L5520,${y}`,5000,5450,"soft");
@@ -2000,7 +2008,8 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     const gk=[clamp((tip-1170)/120).toFixed(2),clamp((tip-15480)/120).toFixed(2),clamp((tip-15500)/400).toFixed(3),clamp((tip-1170)/500).toFixed(3)].join();
     if(render._gk!==gk){render._gk=gk;
     glow1.setAttribute("opacity",clamp((tip-1170)/120).toFixed(2));
-    glow1.setAttribute("r",(200+clamp((tip-1170)/500)*160).toFixed(0));
+    {const on=tip>1166; if(bulbfil._l!==on){bulbfil._l=on; bulbfil.classList.toggle("lit",on); ember.classList.toggle("lit",on);}}
+    glow1.setAttribute("r",(150+clamp((tip-1170)/500)*90).toFixed(0));
     const g2=clamp((tip-15480)/120), g2big=clamp((tip-15500)/400);
     glow2.setAttribute("opacity",g2.toFixed(2));
     glow2.setAttribute("r",(200+ease(g2big)*180).toFixed(0));
@@ -2199,11 +2208,11 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
             S([[pe[0]+di*3,pe[1]+gap*.5],[ps[0]-dj*3,ps[1]-gap*.5],ps]);}
           L(i?pts.slice(1):pts); });
         const z=draw[draw.length-1].slice(-1)[0]; S([[z[0]-14,z[1]+22],[X0+10,z[1]+40]]);} G(H-1);}
-    if(n==="spark"){const b=R(q(".vbulb")),c=[b.cx,b.t+b.h*.36],rr=b.w*.62;
+    if(n==="spark"){const b=R(q(".vbulb")),c=[b.l+b.w*.48,b.t+b.h*.33],rr=b.w*.7,bx=b.l+b.w*.552,by=b.t+b.h*.952;
       G(b.t+b.h*.2);
       const hd=R(q(".vh")).b+16,ty=Math.max(c[1]-rr*.98,hd);
-      S([[b.l-rr*.25,Math.max(c[1]-rr*.55,ty+22)],[c[0]-rr*.4,ty],[c[0]+rr*.55,Math.max(c[1]-rr*.85,ty+8)],[c[0]+rr*.98,c[1]],[c[0]+rr*.6,c[1]+rr*.78],[c[0]+b.w*.1,b.t+b.h*1.02]]);
-      L([[c[0],b.t+b.h*.965],[c[0]-b.w*.1,b.t+b.h*1.02]]);
+      S([[b.l-rr*.25,Math.max(c[1]-rr*.55,ty+22)],[c[0]-rr*.4,ty],[c[0]+rr*.55,Math.max(c[1]-rr*.85,ty+8)],[c[0]+rr*.98,c[1]],[c[0]+rr*.75,c[1]+rr*.9],[bx+b.w*.14,b.t+b.h*1.05]]);
+      L([[bx,by],[bx-b.w*.14,b.t+b.h*1.05]]);
       S([[b.l-6,b.b+4],[X0,b.b+16]]);}
     if(n==="edges"){const hs=R(q(".vhandsun")),dot=R(q(".vdot"));
       G(hs.t+hs.h*.2); S([[W*.42,hs.t+hs.h*.55],[dot.cx-14,dot.cy+18],[dot.cx,dot.cy],[dot.cx+12,dot.cy+16],[W*.5,hs.b-6],[X0,hs.b+14]]);
