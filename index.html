@@ -69,7 +69,7 @@ body{font-family:var(--f-text);overflow-x:hidden}
 #scroller{position:relative;height:1000vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg);transition:color .4s ease}
 .bg{position:absolute;inset:0}
-#bgNext{clip-path:circle(0px at 50% 50%)}
+#bgNext{-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
 .layer{position:absolute;will-change:transform}
 
 /* ---------- opening spread ---------- */
@@ -1100,6 +1100,102 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 .vband span{padding:.02em .18em .12em}
 
 .vhandwrap img{position:relative;z-index:1}
+
+/* ===== batch 1 scenes (desktop): behind the ink, in world units ===== */
+.slayer{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none;will-change:transform;transition:opacity .4s}
+.sclip{position:absolute;top:0;width:5200px;height:600px;overflow:hidden}
+.sclip > *{position:absolute}
+.sridge{fill:rgba(255,255,255,.075)}
+.sstars,.sgears,.sicons,.sfam,.sdrv{left:0;top:0;width:5200px;height:600px;transition:opacity .5s}
+.sstars i{position:absolute;width:var(--ss);height:var(--ss);border-radius:50%;background:#FFF3B4;box-shadow:0 0 6px 1px rgba(255,236,150,.75);animation:twk var(--tw) ease-in-out var(--td) infinite alternate}
+@keyframes twk{from{opacity:.12;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.sgear{position:absolute;will-change:transform}
+.sgear svg{display:block;width:100%;height:100%}
+.sgear path{fill:#18181C;stroke:#26262C;stroke-width:2}
+.scrack{left:0;top:0;overflow:visible}
+.scrack path{fill:none;stroke:#F3F3F3;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.sic{position:absolute;width:24px;height:24px;color:#F3F3F3;fill:#F3F3F3;opacity:0;transform:translateY(8px);transition:opacity .5s var(--dl),transform .7s cubic-bezier(.3,1.4,.5,1) var(--dl),filter .5s}
+.sic svg{display:block;width:100%;height:100%;overflow:visible}
+.sicons.on .sic{opacity:1;transform:none}
+.sicons.shake .sic{animation:sshake .32s ease-in-out infinite alternate}
+.sicons.shake .sic:nth-child(2n){animation-delay:-.16s}
+@keyframes sshake{from{transform:translate(-1.5px,.5px) rotate(-5deg)}to{transform:translate(1.5px,-.5px) rotate(5deg)}}
+.sicons.tog .sic{transform:translateX(var(--tx));color:#FCDF03;fill:#FCDF03;filter:drop-shadow(0 0 6px rgba(252,223,3,.7))}
+.shouse{position:absolute;width:150px;height:104px}
+.shouse svg{display:block;width:100%;height:100%;overflow:visible}
+.shouse .hb{fill:#0B7A9B}.shouse .hr,.shouse .hc{fill:#086A88}
+.shouse .w{fill:#076380;transition:fill .5s,filter .5s}
+.shouse[data-n="1"] .w1,.shouse[data-n="2"] .w1,.shouse[data-n="2"] .w4,.shouse[data-n="3"] .w1,.shouse[data-n="3"] .w4,.shouse[data-n="3"] .w2,
+.shouse[data-n="4"] .w,.shouse[data-n="5"] .w{fill:#FCDF03;filter:drop-shadow(0 0 5px rgba(252,223,3,.8))}
+.shouse[data-n="4"] .w5{fill:#076380;filter:none}
+.smoke{position:absolute;left:104px;top:-4px;width:14px;height:14px}
+.smoke i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:rgba(243,243,243,.5);animation:puff 4.2s ease-out infinite}
+.smoke i:nth-child(2){animation-delay:-1.4s}.smoke i:nth-child(3){animation-delay:-2.8s}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.8}100%{transform:translate(22px,-70px) scale(2.2);opacity:0}}
+.ssteam{position:absolute;width:24px;height:56px}
+.ssteam svg{display:block;width:100%;height:100%;overflow:visible}
+.ssteam path{fill:none;stroke:#F3F3F3;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:steam 3.4s ease-out infinite}
+.ssteam path.s2{animation-delay:-1.7s}
+.ssteam:nth-child(odd) path{animation-duration:3.9s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleY(.7)}30%{opacity:.75}100%{opacity:0;transform:translateY(-22px) scaleY(1.1)}}
+.slamp{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,180,.5),rgba(255,240,180,.18) 55%,transparent);animation:lampb 4.5s ease-in-out infinite alternate}
+@keyframes lampb{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
+.sbub{position:absolute;display:block;animation:rise var(--bd) ease-in-out var(--bl) infinite}
+.sbub svg{display:block;width:100%;height:auto;overflow:visible;animation:bob var(--bo) ease-in-out infinite alternate}
+.sbub text{font-family:var(--f-display);font-weight:800;font-size:15px}
+@keyframes rise{0%{transform:translateY(34px);opacity:0}18%{opacity:1}78%{opacity:1}100%{transform:translateY(-48px);opacity:0}}
+@keyframes bob{from{transform:translateX(-5px) rotate(-4deg)}to{transform:translateX(5px) rotate(4deg)}}
+/* the key's light spill (desktop) */
+.dkbeam{position:absolute;left:calc(85vw - var(--ts) * .0425 - 22vw);top:calc(47vh + var(--ts) * .07);width:44vw;height:48vh;pointer-events:none;opacity:0;transform:scaleY(.2);transform-origin:50% 0;transition:opacity 1.2s .2s,transform 1.4s .2s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(rgba(252,223,3,.5),rgba(252,223,3,.12) 60%,transparent);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)}
+.dkhole.lit ~ .dkbeam{opacity:1;transform:none}
+.dkbeam i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FCDF03;opacity:.7;animation:mote 6s ease-in-out infinite}
+@keyframes mote{0%{transform:translate(0,30px);opacity:0}30%{opacity:.8}100%{transform:translate(14px,-60px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sstars i,.smoke i,.ssteam path,.slamp,.sbub,.sbub svg,.sicons.shake .sic,.dkbeam i{animation:none}.ssteam path{opacity:.6}}
+
+/* ===== batch 1 scenes (phone) ===== */
+.vs > .vscene{position:absolute;z-index:0;pointer-events:none}
+.vs > .vbleed{position:absolute;left:0;right:0;top:24px;height:84px;z-index:0;pointer-events:none}
+.vgears{right:-40px;bottom:-60px;width:250px;height:250px}
+.vgears svg{position:absolute;overflow:visible}
+.vgears path{fill:#1A1A1F;stroke:#27272D;stroke-width:2}
+.vgears .g1{left:0;top:40px;width:200px;height:200px;animation:spin 40s linear infinite}
+.vgears .g2{left:150px;top:0;width:110px;height:110px;animation:spin 24s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vcrk2{left:0;top:0;width:100%;height:100%}
+.vcrk2 path{fill:none;stroke:#0A090B;stroke-opacity:.55;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s .6s cubic-bezier(.4,0,.2,1)}
+.vcrk2.in path{stroke-dashoffset:0}
+.vfields .vic{display:inline-block;width:.62em;height:.62em;margin-right:.18em;vertical-align:.02em;color:#0A090B;fill:#0A090B}
+.vfields .vic svg{display:block;width:100%;height:100%;overflow:visible}
+.vfields .vic [fill="#0A090B"],.vtic [fill="#0A090B"]{fill:#F3F3F3}
+.vfields li.in .vic{animation:sshake .3s ease-in-out 2.2s 6 alternate}
+.vtic{display:flex;gap:12px;margin-top:6px}
+.vtic b{width:30px;height:30px;color:#FCDF03;fill:#FCDF03;opacity:0;transition:transform 1s cubic-bezier(.3,1.3,.5,1),opacity .6s}
+.vtic b:nth-child(1){transform:translateX(-60px) rotate(-20deg)}.vtic b:nth-child(2){transform:translateY(40px) rotate(14deg)}
+.vtic b:nth-child(3){transform:translateY(-36px) rotate(-12deg)}.vtic b:nth-child(4){transform:translateX(60px) rotate(20deg)}
+.vtic.in b{opacity:1;transform:none;filter:drop-shadow(0 0 6px rgba(252,223,3,.6))}
+.vtic svg{display:block;width:100%;height:100%;overflow:visible}
+.vhouse{right:14px;bottom:0;width:150px;height:104px}
+.vhouse svg{display:block;width:100%;height:100%;overflow:visible}
+.vhouse .hb{fill:#0B7A9B}.vhouse .hr,.vhouse .hc{fill:#086A88}
+.vhouse .w{fill:#076380;transition:fill .5s,filter .5s}
+.vhouse.in .w{fill:#FCDF03;filter:drop-shadow(0 0 5px rgba(252,223,3,.8))}
+.vhouse.in .w1{transition-delay:.3s}.vhouse.in .w4{transition-delay:.8s}.vhouse.in .w2{transition-delay:1.3s}.vhouse.in .w3{transition-delay:1.8s}.vhouse.in .w5{transition-delay:2.3s}.vhouse.in .w6{transition-delay:2.8s}
+.vhouse .smoke{left:104px;top:-4px}
+.vchai{display:flex;gap:26px;justify-content:center;margin-top:8px;height:74px;align-items:flex-end}
+.vchai span{position:relative;width:38px;height:28px}
+.vchai svg.cup{position:absolute;left:0;bottom:0;width:38px;height:28px;overflow:visible}
+.vchai svg.cup path{fill:none;stroke:var(--sfg);stroke-width:2;stroke-linejoin:round}
+.vchai .ssteam{left:7px;bottom:26px;top:auto;width:20px;height:46px}
+.vbubbles{right:6px;top:52%;width:96px;height:46%}
+.vbubbles .sbub{top:auto;bottom:0;width:44px!important}
+.vbubbles .sbub:nth-child(1){left:6px}.vbubbles .sbub:nth-child(2){left:52px}.vbubbles .sbub:nth-child(3){left:24px}.vbubbles .sbub:nth-child(4){left:60px}
+.vbeam{height:0;margin:0}
+.vbeam::before{content:"";position:absolute;right:calc(18% - 60px);top:-60px;width:184px;height:240px;opacity:0;transform:scaleY(.2);transform-origin:50% 0;transition:opacity 1.2s .3s,transform 1.4s .3s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(rgba(252,223,3,.5),rgba(252,223,3,.1) 65%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.vkey.lit + .vbeam::before{opacity:1;transform:none}
+.vkey{z-index:2}
+@media (prefers-reduced-motion:reduce){.vgears svg,.vfields li.in .vic{animation:none}}
 </style>
 
 <div class="progress" id="progress"></div>
@@ -1127,6 +1223,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
       <div class="hint">Scroll to begin the story <i></i></div>
     </section>
 
+    <div class="slayer" id="scenes" aria-hidden="true" style="opacity:0"><div class="sclip" style="left:4500px"><svg class="sridge" viewBox="0 0 5100 120" preserveAspectRatio="none" style="left:0;top:480px;width:5100px;height:120px"><path d="M0,120 C300,112 520,84 820,80 C1120,76 1300,64 1560,70 C1820,76 1990,40 2240,36 C2480,32 2620,52 2900,58 C3180,64 3360,40 3600,44 C3880,48 4060,70 4320,72 C4600,74 4820,96 5100,104 V120 Z"/></svg><div class="sstars" id="sstars"><i style="left:2877px;top:33px;--ss:2.2px;--tw:3.3s;--td:-2.9s"></i><i style="left:1466px;top:17px;--ss:2.1px;--tw:2.9s;--td:-1.2s"></i><i style="left:280px;top:66px;--ss:3.4px;--tw:2.7s;--td:-2.8s"></i><i style="left:2628px;top:10px;--ss:1.8px;--tw:3.5s;--td:-0.5s"></i><i style="left:2617px;top:212px;--ss:3.3px;--tw:2.1s;--td:-0.3s"></i><i style="left:478px;top:36px;--ss:2.4px;--tw:3.1s;--td:-0.9s"></i><i style="left:2742px;top:184px;--ss:2.7px;--tw:2.6s;--td:-1.2s"></i><i style="left:2621px;top:221px;--ss:2.6px;--tw:2.1s;--td:-2.1s"></i><i style="left:2688px;top:189px;--ss:1.6px;--tw:3.5s;--td:-1.6s"></i><i style="left:2785px;top:177px;--ss:2.9px;--tw:3.1s;--td:-2.0s"></i><i style="left:439px;top:76px;--ss:2.3px;--tw:1.7s;--td:-2.0s"></i><i style="left:503px;top:89px;--ss:2.2px;--tw:2.2s;--td:-2.5s"></i><i style="left:2729px;top:235px;--ss:2.9px;--tw:2.2s;--td:-0.9s"></i><i style="left:2829px;top:100px;--ss:2.3px;--tw:2.4s;--td:-0.9s"></i><i style="left:2944px;top:142px;--ss:1.8px;--tw:2.4s;--td:-2.8s"></i><i style="left:473px;top:22px;--ss:2.8px;--tw:3.4s;--td:-1.8s"></i><i style="left:529px;top:191px;--ss:2.1px;--tw:2.7s;--td:-0.0s"></i><i style="left:2576px;top:131px;--ss:2.1px;--tw:2.5s;--td:-1.7s"></i><i style="left:391px;top:119px;--ss:2.8px;--tw:2.5s;--td:-1.3s"></i><i style="left:234px;top:218px;--ss:2.0px;--tw:2.5s;--td:-2.7s"></i><i style="left:535px;top:135px;--ss:3.0px;--tw:1.9s;--td:-0.3s"></i><i style="left:1561px;top:287px;--ss:2.5px;--tw:2.9s;--td:-1.0s"></i><i style="left:2828px;top:85px;--ss:3.1px;--tw:3.1s;--td:-2.0s"></i><i style="left:2938px;top:262px;--ss:2.0px;--tw:2.0s;--td:-0.1s"></i><i style="left:2027px;top:53px;--ss:2.0px;--tw:2.6s;--td:-2.5s"></i><i style="left:2536px;top:163px;--ss:1.7px;--tw:2.4s;--td:-1.9s"></i><i style="left:202px;top:103px;--ss:1.9px;--tw:3.0s;--td:-1.5s"></i><i style="left:258px;top:279px;--ss:2.0px;--tw:2.9s;--td:-0.0s"></i><i style="left:2836px;top:251px;--ss:3.0px;--tw:3.1s;--td:-0.3s"></i><i style="left:2834px;top:285px;--ss:2.4px;--tw:2.0s;--td:-2.9s"></i><i style="left:457px;top:150px;--ss:2.5px;--tw:1.7s;--td:-0.7s"></i><i style="left:408px;top:230px;--ss:3.1px;--tw:2.5s;--td:-2.4s"></i><i style="left:413px;top:192px;--ss:2.8px;--tw:3.6s;--td:-1.8s"></i><i style="left:2779px;top:29px;--ss:3.3px;--tw:3.4s;--td:-1.8s"></i><i style="left:2622px;top:64px;--ss:2.9px;--tw:2.6s;--td:-2.5s"></i><i style="left:491px;top:134px;--ss:2.6px;--tw:3.4s;--td:-2.2s"></i><i style="left:2785px;top:81px;--ss:2.5px;--tw:2.1s;--td:-0.7s"></i><i style="left:2746px;top:57px;--ss:2.7px;--tw:3.1s;--td:-1.6s"></i><i style="left:1337px;top:296px;--ss:2.7px;--tw:2.1s;--td:-0.2s"></i><i style="left:1565px;top:132px;--ss:2.1px;--tw:2.1s;--td:-1.0s"></i><i style="left:371px;top:179px;--ss:2.6px;--tw:1.9s;--td:-0.7s"></i><i style="left:440px;top:62px;--ss:2.8px;--tw:3.0s;--td:-0.2s"></i><i style="left:2871px;top:80px;--ss:2.3px;--tw:2.7s;--td:-1.2s"></i><i style="left:418px;top:142px;--ss:2.0px;--tw:2.4s;--td:-2.7s"></i><i style="left:420px;top:70px;--ss:2.7px;--tw:3.0s;--td:-2.6s"></i><i style="left:2843px;top:265px;--ss:3.0px;--tw:2.4s;--td:-0.0s"></i><i style="left:2701px;top:213px;--ss:2.2px;--tw:3.1s;--td:-2.6s"></i><i style="left:2035px;top:296px;--ss:3.3px;--tw:2.4s;--td:-2.2s"></i><i style="left:2651px;top:95px;--ss:2.6px;--tw:2.8s;--td:-0.7s"></i><i style="left:521px;top:170px;--ss:2.0px;--tw:2.5s;--td:-0.1s"></i><i style="left:2738px;top:35px;--ss:2.2px;--tw:3.0s;--td:-1.2s"></i><i style="left:211px;top:233px;--ss:1.9px;--tw:2.5s;--td:-0.4s"></i><i style="left:1483px;top:11px;--ss:2.7px;--tw:1.7s;--td:-1.2s"></i><i style="left:426px;top:266px;--ss:2.6px;--tw:1.7s;--td:-1.9s"></i><i style="left:2912px;top:167px;--ss:1.8px;--tw:2.5s;--td:-0.2s"></i><i style="left:2704px;top:178px;--ss:2.3px;--tw:2.0s;--td:-1.0s"></i><i style="left:1125px;top:271px;--ss:3.0px;--tw:2.4s;--td:-2.3s"></i><i style="left:2588px;top:259px;--ss:3.1px;--tw:2.1s;--td:-0.2s"></i><i style="left:2897px;top:69px;--ss:1.6px;--tw:2.7s;--td:-3.0s"></i><i style="left:2540px;top:266px;--ss:2.2px;--tw:2.9s;--td:-2.3s"></i><i style="left:2794px;top:293px;--ss:2.8px;--tw:3.1s;--td:-2.8s"></i><i style="left:2632px;top:265px;--ss:2.0px;--tw:1.6s;--td:-0.5s"></i><i style="left:274px;top:223px;--ss:1.8px;--tw:2.9s;--td:-1.7s"></i><i style="left:1197px;top:280px;--ss:2.0px;--tw:3.0s;--td:-2.3s"></i><i style="left:2607px;top:260px;--ss:1.9px;--tw:2.8s;--td:-2.2s"></i><i style="left:2632px;top:86px;--ss:1.8px;--tw:3.2s;--td:-2.9s"></i><i style="left:2562px;top:40px;--ss:1.8px;--tw:1.7s;--td:-0.9s"></i><i style="left:2817px;top:259px;--ss:2.8px;--tw:3.5s;--td:-1.2s"></i><i style="left:2586px;top:74px;--ss:2.9px;--tw:1.8s;--td:-2.1s"></i><i style="left:271px;top:64px;--ss:2.7px;--tw:1.8s;--td:-2.3s"></i></div><div class="sgears" id="sgears"><div class="sgear" data-k="0.2533" style="left:1110px;top:490px;width:300px;height:300px"><svg viewBox="-150 -150 300 300"><path d="M125.4,-12.1 L149.8,-8.4 L149.8,8.4 L125.4,12.1 L122.0,31.5 L143.6,43.4 L137.9,59.1 L113.7,54.2 L103.8,71.4 L120.1,89.9 L109.3,102.7 L88.3,89.9 L73.2,102.6 L82.1,125.5 L67.6,133.9 L52.3,114.7 L33.7,121.4 L34.3,146.0 L17.8,148.9 L9.9,125.6 L-9.9,125.6 L-17.8,148.9 L-34.3,146.0 L-33.7,121.4 L-52.3,114.7 L-67.6,133.9 L-82.1,125.5 L-73.2,102.6 L-88.3,89.9 L-109.3,102.7 L-120.1,89.9 L-103.8,71.4 L-113.7,54.2 L-137.9,59.1 L-143.6,43.4 L-122.0,31.5 L-125.4,12.1 L-149.8,8.4 L-149.8,-8.4 L-125.4,-12.1 L-122.0,-31.5 L-143.6,-43.4 L-137.9,-59.1 L-113.7,-54.2 L-103.8,-71.4 L-120.1,-89.9 L-109.3,-102.7 L-88.3,-89.9 L-73.2,-102.6 L-82.1,-125.5 L-67.6,-133.9 L-52.3,-114.7 L-33.7,-121.4 L-34.3,-146.0 L-17.8,-148.9 L-9.9,-125.6 L9.9,-125.6 L17.8,-148.9 L34.3,-146.0 L33.7,-121.4 L52.3,-114.7 L67.6,-133.9 L82.1,-125.5 L73.2,-102.6 L88.3,-89.9 L109.3,-102.7 L120.1,-89.9 L103.8,-71.4 L113.7,-54.2 L137.9,-59.1 L143.6,-43.4 L122.0,-31.5Z M30.0,0 a30.0,30.0 0 1,0 -60.0,0 a30.0,30.0 0 1,0 60.0,0Z M104.9,0.0 a26.9,26.9 0 1,0 -53.8,0 a26.9,26.9 0 1,0 53.8,0Z M51.0,74.2 a26.9,26.9 0 1,0 -53.8,0 a26.9,26.9 0 1,0 53.8,0Z M-36.2,45.8 a26.9,26.9 0 1,0 -53.8,0 a26.9,26.9 0 1,0 53.8,0Z M-36.2,-45.8 a26.9,26.9 0 1,0 -53.8,0 a26.9,26.9 0 1,0 53.8,0Z M51.0,-74.2 a26.9,26.9 0 1,0 -53.8,0 a26.9,26.9 0 1,0 53.8,0Z" fill-rule="evenodd"/></svg></div><div class="sgear" data-k="-0.4419" style="left:1406px;top:462px;width:172px;height:172px"><svg viewBox="-86 -86 172 172"><path d="M71.4,-11.3 L85.6,-7.8 L85.6,7.8 L71.4,11.3 L66.1,29.1 L76.3,39.7 L67.8,52.9 L53.9,48.1 L39.9,60.2 L42.7,74.6 L28.4,81.2 L19.4,69.6 L1.0,72.2 L-4.4,85.9 L-20.0,83.7 L-21.3,69.0 L-38.2,61.3 L-50.2,69.9 L-62.0,59.6 L-55.3,46.5 L-65.3,30.9 L-80.0,31.7 L-84.4,16.6 L-71.6,9.3 L-71.6,-9.3 L-84.4,-16.6 L-80.0,-31.7 L-65.3,-30.9 L-55.3,-46.5 L-62.0,-59.6 L-50.2,-69.9 L-38.2,-61.3 L-21.3,-69.0 L-20.0,-83.7 L-4.4,-85.9 L1.0,-72.2 L19.4,-69.6 L28.4,-81.2 L42.7,-74.6 L39.9,-60.2 L53.9,-48.1 L67.8,-52.9 L76.3,-39.7 L66.1,-29.1Z M17.2,0 a17.2,17.2 0 1,0 -34.4,0 a17.2,17.2 0 1,0 34.4,0Z M60.1,0.0 a15.4,15.4 0 1,0 -30.8,0 a15.4,15.4 0 1,0 30.8,0Z M29.2,42.5 a15.4,15.4 0 1,0 -30.8,0 a15.4,15.4 0 1,0 30.8,0Z M-20.8,26.3 a15.4,15.4 0 1,0 -30.8,0 a15.4,15.4 0 1,0 30.8,0Z M-20.8,-26.3 a15.4,15.4 0 1,0 -30.8,0 a15.4,15.4 0 1,0 30.8,0Z M29.2,-42.5 a15.4,15.4 0 1,0 -30.8,0 a15.4,15.4 0 1,0 30.8,0Z" fill-rule="evenodd"/></svg></div><div class="sgear" data-k="0.3167" style="left:1548px;top:530px;width:240px;height:240px"><svg viewBox="-120 -120 240 240"><path d="M100.1,-11.6 L119.7,-8.0 L119.7,8.0 L100.1,11.6 L96.2,30.1 L112.6,41.4 L106.1,56.0 L86.8,51.3 L75.6,66.7 L86.1,83.6 L74.1,94.4 L58.4,82.2 L42.0,91.7 L44.6,111.4 L29.4,116.4 L19.9,98.8 L1.1,100.8 L-4.5,119.9 L-20.5,118.2 L-22.0,98.4 L-40.0,92.5 L-52.9,107.7 L-66.8,99.7 L-60.1,80.9 L-74.2,68.2 L-92.1,76.9 L-101.6,63.9 L-87.8,49.5 L-95.5,32.2 L-115.4,32.8 L-118.8,17.0 L-100.4,9.5 L-100.4,-9.5 L-118.8,-17.0 L-115.4,-32.8 L-95.5,-32.2 L-87.8,-49.5 L-101.6,-63.9 L-92.1,-76.9 L-74.2,-68.2 L-60.1,-80.9 L-66.8,-99.7 L-52.9,-107.7 L-40.0,-92.5 L-22.0,-98.4 L-20.5,-118.2 L-4.5,-119.9 L1.1,-100.8 L19.9,-98.8 L29.4,-116.4 L44.6,-111.4 L42.0,-91.7 L58.4,-82.2 L74.1,-94.4 L86.1,-83.6 L75.6,-66.7 L86.8,-51.3 L106.1,-56.0 L112.6,-41.4 L96.2,-30.1Z M24.0,0 a24.0,24.0 0 1,0 -48.0,0 a24.0,24.0 0 1,0 48.0,0Z M83.9,0.0 a21.5,21.5 0 1,0 -43.0,0 a21.5,21.5 0 1,0 43.0,0Z M40.8,59.3 a21.5,21.5 0 1,0 -43.0,0 a21.5,21.5 0 1,0 43.0,0Z M-29.0,36.7 a21.5,21.5 0 1,0 -43.0,0 a21.5,21.5 0 1,0 43.0,0Z M-29.0,-36.7 a21.5,21.5 0 1,0 -43.0,0 a21.5,21.5 0 1,0 43.0,0Z M40.8,-59.3 a21.5,21.5 0 1,0 -43.0,0 a21.5,21.5 0 1,0 43.0,0Z" fill-rule="evenodd"/></svg></div><div class="sgear" data-k="-0.6333" style="left:1770px;top:470px;width:120px;height:120px"><svg viewBox="-60 -60 120 120"><path d="M49.2,-10.8 L59.5,-7.5 L59.5,7.5 L49.2,10.8 L42.4,27.2 L47.4,36.8 L36.8,47.4 L27.2,42.4 L10.8,49.2 L7.5,59.5 L-7.5,59.5 L-10.8,49.2 L-27.2,42.4 L-36.8,47.4 L-47.4,36.8 L-42.4,27.2 L-49.2,10.8 L-59.5,7.5 L-59.5,-7.5 L-49.2,-10.8 L-42.4,-27.2 L-47.4,-36.8 L-36.8,-47.4 L-27.2,-42.4 L-10.8,-49.2 L-7.5,-59.5 L7.5,-59.5 L10.8,-49.2 L27.2,-42.4 L36.8,-47.4 L47.4,-36.8 L42.4,-27.2Z M12.0,0 a12.0,12.0 0 1,0 -24.0,0 a12.0,12.0 0 1,0 24.0,0Z M42.0,0.0 a10.8,10.8 0 1,0 -21.5,0 a10.8,10.8 0 1,0 21.5,0Z M20.4,29.7 a10.8,10.8 0 1,0 -21.5,0 a10.8,10.8 0 1,0 21.5,0Z M-14.5,18.3 a10.8,10.8 0 1,0 -21.5,0 a10.8,10.8 0 1,0 21.5,0Z M-14.5,-18.3 a10.8,10.8 0 1,0 -21.5,0 a10.8,10.8 0 1,0 21.5,0Z M20.4,-29.7 a10.8,10.8 0 1,0 -21.5,0 a10.8,10.8 0 1,0 21.5,0Z" fill-rule="evenodd"/></svg></div></div><svg class="scrack" id="scrack" viewBox="0 0 2200 600" style="width:2200px;height:600px"><path id="scrackp" d="M1045,395 L1086,402 L1110,422 L1156,397 L1186,401 L1223,402 L1264,426 L1288,435 L1332,433 L1369,418 L1405,444 L1433,440 L1473,429 L1506,443 L1539,451 L1584,420 L1620,430 L1649,449 L1683,426 L1727,436 L1752,466 L1790,472 L1831,449 L1855,481 L1892,474 L1934,478 L1970,470 M1264,426 L1268,436 L1286,449 L1301,465 L1311,478 L1322,494 M1506,443 L1520,452 L1530,472 L1545,485 L1570,497 L1576,507 M1727,436 L1736,453 L1743,469 L1754,469 L1754,481 L1764,497" pathLength="1"/></svg><div class="sicons" id="sicons"><b class="sic" style="left:1076px;top:303px;--tx:38px;--dl:0.00s"><svg viewBox="-13 -13 26 26"><rect x="-11" y="-6" width="22" height="15" rx="2.5"/><path d="M-4,-6 v-3.5 h8 v3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="-11" y="0" width="22" height="1.8" fill="#0A090B" opacity=".35"/></svg></b><b class="sic" style="left:1296px;top:295px;--tx:12px;--dl:0.08s"><svg viewBox="-13 -13 26 26"><rect x="-10" y="-10" width="20" height="20" rx="4"/><path d="M-2.6,-6.5h5.2v4h4v5.2h-4v4h-5.2v-4h-4v-5.2h4z" fill="#EE1C25"/></svg></b><b class="sic" style="left:1506px;top:305px;--tx:-13px;--dl:0.16s"><svg viewBox="-13 -13 26 26"><path d="M0,-4 Q-6,-9 -12,-8 V8 Q-6,7 0,11 Q6,7 12,8 V-8 Q6,-9 0,-4Z"/><path d="M0,-4 V11" stroke="#0A090B" stroke-opacity=".35" stroke-width="1.2"/></svg></b><b class="sic" style="left:1706px;top:315px;--tx:-37px;--dl:0.24s"><svg viewBox="-13 -13 26 26"><circle r="10.5"/><circle r="7.2" fill="none" stroke="#0A090B" stroke-opacity=".3" stroke-width="1.3"/><path d="M2.6,-3.8 Q0,-5.6 -2.4,-4.4 Q-4.4,-2.4 -1.4,-0.8 L1.6,0.6 Q4.4,2.4 2,4.6 Q-0.6,5.8 -3,4 M0,-6.6 V6.8" fill="none" stroke="#0A090B" stroke-opacity=".55" stroke-width="1.3"/></svg></b></div><div class="sfam" id="sfam"><i class="slamp" style="left:2550px;top:75px"></i><div class="shouse" id="shouse" style="left:2140px;top:382px"><svg viewBox="0 0 150 104"><path class="hb" d="M10,104 V48 L75,6 L140,48 V104 Z"/><path class="hr" d="M2,52 L75,2 L148,52 L142,58 L75,12 L8,58 Z"/><rect class="hc" x="104" y="10" width="13" height="26"/><rect class="w w1" x="30" y="56" width="18" height="16" rx="1.5"/><rect class="w w2" x="102" y="56" width="18" height="16" rx="1.5"/><rect class="w w3" x="30" y="80" width="18" height="16" rx="1.5"/><rect class="w w4" x="66" y="74" width="18" height="30" rx="1.5"/><rect class="w w5" x="102" y="80" width="18" height="16" rx="1.5"/><circle class="w w6" cx="75" cy="36" r="7"/></svg><span class="smoke"><i></i><i></i><i></i></span></div><span class="ssteam" style="left:2578px;top:378px"><svg viewBox="0 0 24 56"><path d="M8,56 q-6,-9 0,-18 q6,-9 0,-18 q-6,-9 0,-18"/><path d="M16,56 q-6,-9 0,-18 q6,-9 0,-18" class="s2"/></svg></span><span class="ssteam" style="left:2688px;top:378px"><svg viewBox="0 0 24 56"><path d="M8,56 q-6,-9 0,-18 q6,-9 0,-18 q-6,-9 0,-18"/><path d="M16,56 q-6,-9 0,-18 q6,-9 0,-18" class="s2"/></svg></span><span class="ssteam" style="left:2798px;top:378px"><svg viewBox="0 0 24 56"><path d="M8,56 q-6,-9 0,-18 q6,-9 0,-18 q-6,-9 0,-18"/><path d="M16,56 q-6,-9 0,-18 q6,-9 0,-18" class="s2"/></svg></span></div><div class="sdrv" id="sdrv"><b class="sbub" style="left:3976px;top:458px;width:58px;--bd:7.2s;--bl:-0.5s;--bo:2.6s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H16 L9,33 L19,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#F3F3F3" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">?</text></svg></b><b class="sbub" style="left:4054px;top:466px;width:54px;--bd:9.6s;--bl:-1.0s;--bo:2.2s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H26 L30,33 L21,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#FCDF03" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">…</text></svg></b><b class="sbub" style="left:4108px;top:462px;width:52px;--bd:8.2s;--bl:-9.7s;--bo:2.5s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H16 L9,33 L19,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#0A090B" stroke="#0A090B" stroke-width="0"/><text x="20" y="18.5" text-anchor="middle" fill="#F3F3F3">★</text></svg></b><b class="sbub" style="left:4196px;top:468px;width:65px;--bd:7.2s;--bl:-4.9s;--bo:2.9s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H26 L30,33 L21,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#F3F3F3" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">!</text></svg></b><b class="sbub" style="left:4263px;top:468px;width:60px;--bd:9.8s;--bl:-9.5s;--bo:2.3s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H16 L9,33 L19,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#FCDF03" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">♥</text></svg></b><b class="sbub" style="left:4323px;top:454px;width:53px;--bd:8.5s;--bl:-6.0s;--bo:2.9s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H26 L30,33 L21,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#0A090B" stroke="#0A090B" stroke-width="0"/><text x="20" y="18.5" text-anchor="middle" fill="#F3F3F3">?</text></svg></b><b class="sbub" style="left:4410px;top:452px;width:62px;--bd:10.2s;--bl:-3.0s;--bo:2.9s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H16 L9,33 L19,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#F3F3F3" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">…</text></svg></b></div></div></div>
     <div class="layer band" id="band">
       <svg id="world" viewBox="0 0 19900 600" preserveAspectRatio="xMinYMin meet" role="img" aria-label="A single ink line that lights a bulb, crosses Lahore, knots in Montreal, rounds the CN Tower, beats like a heart, spreads into a web, runs along a family table, frames a photo, lights a lantern and climbs a staircase into the distance.">
         <defs>
@@ -1383,6 +1480,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section class="vs" data-route="systems" style="--sbg:#0A090B;--sfg:#F3F3F3;--sacc:#FCDF03;--lc:#EE1C25">
     <div class="vplate rv"><span class="vnum"><b>III</b>The Weight of Systems</span><span class="vur" lang="ur">نظام</span><h2 class="vh">I once chased medicine to heal people.</h2></div>
+    <div class="vscene vgears" aria-hidden="true"><svg class="g1" viewBox="-100 -100 200 200"><path d="M83.5,-9.1 L99.8,-6.3 L99.8,6.3 L83.5,9.1 L80.6,23.6 L94.6,32.4 L89.8,44.0 L73.7,40.3 L65.5,52.6 L75.0,66.1 L66.1,75.0 L52.6,65.5 L40.3,73.7 L44.0,89.8 L32.4,94.6 L23.6,80.6 L9.1,83.5 L6.3,99.8 L-6.3,99.8 L-9.1,83.5 L-23.6,80.6 L-32.4,94.6 L-44.0,89.8 L-40.3,73.7 L-52.6,65.5 L-66.1,75.0 L-75.0,66.1 L-65.5,52.6 L-73.7,40.3 L-89.8,44.0 L-94.6,32.4 L-80.6,23.6 L-83.5,9.1 L-99.8,6.3 L-99.8,-6.3 L-83.5,-9.1 L-80.6,-23.6 L-94.6,-32.4 L-89.8,-44.0 L-73.7,-40.3 L-65.5,-52.6 L-75.0,-66.1 L-66.1,-75.0 L-52.6,-65.5 L-40.3,-73.7 L-44.0,-89.8 L-32.4,-94.6 L-23.6,-80.6 L-9.1,-83.5 L-6.3,-99.8 L6.3,-99.8 L9.1,-83.5 L23.6,-80.6 L32.4,-94.6 L44.0,-89.8 L40.3,-73.7 L52.6,-65.5 L66.1,-75.0 L75.0,-66.1 L65.5,-52.6 L73.7,-40.3 L89.8,-44.0 L94.6,-32.4 L80.6,-23.6Z M20.0,0 a20.0,20.0 0 1,0 -40.0,0 a20.0,20.0 0 1,0 40.0,0Z M69.9,0.0 a17.9,17.9 0 1,0 -35.8,0 a17.9,17.9 0 1,0 35.8,0Z M34.0,49.5 a17.9,17.9 0 1,0 -35.8,0 a17.9,17.9 0 1,0 35.8,0Z M-24.1,30.6 a17.9,17.9 0 1,0 -35.8,0 a17.9,17.9 0 1,0 35.8,0Z M-24.1,-30.6 a17.9,17.9 0 1,0 -35.8,0 a17.9,17.9 0 1,0 35.8,0Z M34.0,-49.5 a17.9,17.9 0 1,0 -35.8,0 a17.9,17.9 0 1,0 35.8,0Z" fill-rule="evenodd"/></svg><svg class="g2" viewBox="-55 -55 110 110"><path d="M45.5,-7.9 L54.7,-5.5 L54.7,5.5 L45.5,7.9 L41.5,20.3 L47.5,27.7 L41.0,36.6 L32.2,33.2 L21.6,40.8 L22.2,50.3 L11.7,53.7 L6.5,45.7 L-6.5,45.7 L-11.7,53.7 L-22.2,50.3 L-21.6,40.8 L-32.2,33.2 L-41.0,36.6 L-47.5,27.7 L-41.5,20.3 L-45.5,7.9 L-54.7,5.5 L-54.7,-5.5 L-45.5,-7.9 L-41.5,-20.3 L-47.5,-27.7 L-41.0,-36.6 L-32.2,-33.2 L-21.6,-40.8 L-22.2,-50.3 L-11.7,-53.7 L-6.5,-45.7 L6.5,-45.7 L11.7,-53.7 L22.2,-50.3 L21.6,-40.8 L32.2,-33.2 L41.0,-36.6 L47.5,-27.7 L41.5,-20.3Z M11.0,0 a11.0,11.0 0 1,0 -22.0,0 a11.0,11.0 0 1,0 22.0,0Z M38.5,0.0 a9.9,9.9 0 1,0 -19.7,0 a9.9,9.9 0 1,0 19.7,0Z M18.7,27.2 a9.9,9.9 0 1,0 -19.7,0 a9.9,9.9 0 1,0 19.7,0Z M-13.3,16.8 a9.9,9.9 0 1,0 -19.7,0 a9.9,9.9 0 1,0 19.7,0Z M-13.3,-16.8 a9.9,9.9 0 1,0 -19.7,0 a9.9,9.9 0 1,0 19.7,0Z M18.7,-27.2 a9.9,9.9 0 1,0 -19.7,0 a9.9,9.9 0 1,0 19.7,0Z" fill-rule="evenodd"/></svg></div>
     <svg class="vart rv vbeat" viewBox="0 0 320 90" aria-hidden="true"><path d="M0,55 L70,55 L80,45 L90,55 L110,55 L118,8 L128,86 L136,55 L190,55 L198,47 L206,55 L224,55 L232,4 L242,88 L250,55 L320,55" pathLength="1"/></svg>
   </section>
 
@@ -1393,11 +1491,12 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   </section>
 
   <section class="vs" data-route="cracks" style="--sbg:#F3F3F3;--sfg:#0A090B;--sacc:#EE1C25;--lc:#EE1C25">
+    <svg class="vscene vcrk2 rv" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-5,120 L40,132 L62,118 L96,150 L120,140 L150,176 L176,168 L210,210 L236,204 L262,248 L300,238 L330,282 L360,276 L405,300 M150,176 L134,214 L142,236 M262,248 L290,262 L300,290" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
     <ul class="vfields" aria-label="In business, healthcare, education and finance">
-      <li class="rv"><i>In</i> business,</li>
-      <li class="rv">healthcare,</li>
-      <li class="rv">education</li>
-      <li class="rv"><i>and</i> finance,</li>
+      <li class="rv"><span class="vic" aria-hidden="true"><svg viewBox="-13 -13 26 26"><rect x="-11" y="-6" width="22" height="15" rx="2.5"/><path d="M-4,-6 v-3.5 h8 v3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="-11" y="0" width="22" height="1.8" fill="#0A090B" opacity=".35"/></svg></span><i>In</i> business,</li>
+      <li class="rv"><span class="vic" aria-hidden="true"><svg viewBox="-13 -13 26 26"><rect x="-10" y="-10" width="20" height="20" rx="4"/><path d="M-2.6,-6.5h5.2v4h4v5.2h-4v4h-5.2v-4h-4v-5.2h4z" fill="#EE1C25"/></svg></span>healthcare,</li>
+      <li class="rv"><span class="vic" aria-hidden="true"><svg viewBox="-13 -13 26 26"><path d="M0,-4 Q-6,-9 -12,-8 V8 Q-6,7 0,11 Q6,7 12,8 V-8 Q6,-9 0,-4Z"/><path d="M0,-4 V11" stroke="#0A090B" stroke-opacity=".35" stroke-width="1.2"/></svg></span>education</li>
+      <li class="rv"><span class="vic" aria-hidden="true"><svg viewBox="-13 -13 26 26"><circle r="10.5"/><circle r="7.2" fill="none" stroke="#0A090B" stroke-opacity=".3" stroke-width="1.3"/><path d="M2.6,-3.8 Q0,-5.6 -2.4,-4.4 Q-4.4,-2.4 -1.4,-0.8 L1.6,0.6 Q4.4,2.4 2,4.6 Q-0.6,5.8 -3,4 M0,-6.6 V6.8" fill="none" stroke="#0A090B" stroke-opacity=".55" stroke-width="1.3"/></svg></span><i>and</i> finance,</li>
     </ul>
     <p class="vsay vcrk rv">I kept finding <span class="vcrack">cracks</span> <span class="hl">no one person could fix alone.</span></p>
   </section>
@@ -1406,10 +1505,12 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <p class="vsay rv">Systems don't fix themselves.</p>
     <p class="vb rv">We have to reimagine them,</p>
     <p class="vtog rv">together.</p>
+    <div class="vtic rv" aria-hidden="true"><b><svg viewBox="-13 -13 26 26"><rect x="-11" y="-6" width="22" height="15" rx="2.5"/><path d="M-4,-6 v-3.5 h8 v3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="-11" y="0" width="22" height="1.8" fill="#0A090B" opacity=".35"/></svg></b><b><svg viewBox="-13 -13 26 26"><rect x="-10" y="-10" width="20" height="20" rx="4"/><path d="M-2.6,-6.5h5.2v4h4v5.2h-4v4h-5.2v-4h-4v-5.2h4z" fill="#EE1C25"/></svg></b><b><svg viewBox="-13 -13 26 26"><path d="M0,-4 Q-6,-9 -12,-8 V8 Q-6,7 0,11 Q6,7 12,8 V-8 Q6,-9 0,-4Z"/><path d="M0,-4 V11" stroke="#0A090B" stroke-opacity=".35" stroke-width="1.2"/></svg></b><b><svg viewBox="-13 -13 26 26"><circle r="10.5"/><circle r="7.2" fill="none" stroke="#0A090B" stroke-opacity=".3" stroke-width="1.3"/><path d="M2.6,-3.8 Q0,-5.6 -2.4,-4.4 Q-4.4,-2.4 -1.4,-0.8 L1.6,0.6 Q4.4,2.4 2,4.6 Q-0.6,5.8 -3,4 M0,-6.6 V6.8" fill="none" stroke="#0A090B" stroke-opacity=".55" stroke-width="1.3"/></svg></b></div>
   </section>
 
   <section data-route="home" class="vs" style="--sbg:#0A8FB6;--sfg:#F3F3F3;--sacc:#FCDF03">
     <div class="vplate rv"><span class="vnum"><b>IV</b>Anchored by Family</span><span class="vur" lang="ur">گھر</span><h2 class="vh"><span class="ye">Family.</span> Faith. Future.</h2></div>
+    <div class="vscene vhouse rv"><svg viewBox="0 0 150 104"><path class="hb" d="M10,104 V48 L75,6 L140,48 V104 Z"/><path class="hr" d="M2,52 L75,2 L148,52 L142,58 L75,12 L8,58 Z"/><rect class="hc" x="104" y="10" width="13" height="26"/><rect class="w w1" x="30" y="56" width="18" height="16" rx="1.5"/><rect class="w w2" x="102" y="56" width="18" height="16" rx="1.5"/><rect class="w w3" x="30" y="80" width="18" height="16" rx="1.5"/><rect class="w w4" x="66" y="74" width="18" height="30" rx="1.5"/><rect class="w w5" x="102" y="80" width="18" height="16" rx="1.5"/><circle class="w w6" cx="75" cy="36" r="7"/></svg><span class="smoke"><i></i><i></i><i></i></span></div>
     <p class="vp rv">The greatest work happens at home. Leadership starts at the dinner table, in the quiet moments, long before anyone gives you a title.</p>
   </section>
 
@@ -1421,6 +1522,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section data-route="family" class="vs" style="--sbg:#0A8FB6;--sfg:#F3F3F3;--sacc:#FCDF03">
     <p class="vb rv">That's where the real legacy is built.</p>
+    <div class="vchai rv" aria-hidden="true"><span><svg class="cup" viewBox="0 0 38 28"><path d="M3,2 L7,27 L27,27 L31,2 Z M31,8 q8,0 6,9 q-1.5,5 -8,5"/></svg><span class="ssteam"><svg viewBox="0 0 24 56"><path d="M8,56 q-6,-9 0,-18 q6,-9 0,-18 q-6,-9 0,-18"/><path d="M16,56 q-6,-9 0,-18 q6,-9 0,-18" class="s2"/></svg></span></span><span><svg class="cup" viewBox="0 0 38 28"><path d="M3,2 L7,27 L27,27 L31,2 Z M31,8 q8,0 6,9 q-1.5,5 -8,5"/></svg><span class="ssteam"><svg viewBox="0 0 24 56"><path d="M8,56 q-6,-9 0,-18 q6,-9 0,-18 q-6,-9 0,-18"/><path d="M16,56 q-6,-9 0,-18 q6,-9 0,-18" class="s2"/></svg></span></span><span><svg class="cup" viewBox="0 0 38 28"><path d="M3,2 L7,27 L27,27 L31,2 Z M31,8 q8,0 6,9 q-1.5,5 -8,5"/></svg><span class="ssteam"><svg viewBox="0 0 24 56"><path d="M8,56 q-6,-9 0,-18 q6,-9 0,-18 q-6,-9 0,-18"/><path d="M16,56 q-6,-9 0,-18 q6,-9 0,-18" class="s2"/></svg></span></span></div>
     <blockquote class="vquote rv">“Wherever you stand, be the soul of that place.”<cite>Rumi</cite></blockquote>
   </section>
 
@@ -1428,6 +1530,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
     <div class="vplate rv"><span class="vnum"><b>V</b>What Drives Me</span><span class="vur" lang="ur">تجسس</span><h2 class="vh">Curiosity and connection.</h2></div>
     <div class="vframe vport rv"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-photo" alt="Zohaib at the helm of a sailboat, smiling in a cap and sunglasses"><img class="vcol" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="im-photo-c" alt="" aria-hidden="true"></div>
     <p class="vp rv">I'm curious about people,</p>
+    <div class="vscene vbubbles" aria-hidden="true"><b class="sbub" style="width:29px;--bd:7.2s;--bl:-0.5s;--bo:2.6s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H16 L9,33 L19,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#F3F3F3" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">?</text></svg></b><b class="sbub" style="width:34px;--bd:9.6s;--bl:-1.0s;--bo:2.2s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H26 L30,33 L21,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#FCDF03" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">…</text></svg></b><b class="sbub" style="width:32px;--bd:8.2s;--bl:-9.7s;--bo:2.5s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H16 L9,33 L19,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#0A090B" stroke="#0A090B" stroke-width="0"/><text x="20" y="18.5" text-anchor="middle" fill="#F3F3F3">★</text></svg></b><b class="sbub" style="width:28px;--bd:7.2s;--bl:-4.9s;--bo:2.9s"><svg viewBox="0 0 40 34"><path d="M6,2 H34 Q38,2 38,6 V21 Q38,25 34,25 H26 L30,33 L21,25 H6 Q2,25 2,21 V6 Q2,2 6,2Z" fill="#F3F3F3" stroke="#0A090B" stroke-width="1.6"/><text x="20" y="18.5" text-anchor="middle" fill="#0A090B">!</text></svg></b></div>
     <ul class="vcur" aria-label="how they think, what they hope for and what holds them back">
       <li class="rv c1">how they <b class="vthink">think,</b></li>
       <li class="rv c2">what they <b class="vhope">hope</b> for</li>
@@ -1439,6 +1542,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   <section data-route="unlock" class="vs" style="--sbg:#F3F3F3;--sfg:#0A090B;--sacc:#EE1C25">
     <p class="vsay rv">Real change begins in the conversations most people rush past,</p>
     <svg class="vkey" data-lit data-lit-at=".5" viewBox="0 0 80 120" aria-hidden="true"><rect class="plate" x="3" y="3" width="74" height="114" rx="30"/><path class="hole" d="M40,30 a14,14 0 1 1 -0.01,0 Z M33,52 L47,52 L52,90 L28,90 Z"/><g class="rays"><path d="M40,-14 v-10"/><path d="M76,2 l8,-8"/><path d="M4,2 l-8,-8"/></g></svg>
+    <div class="vbeam" aria-hidden="true"></div>
     <p class="vb rv">in the questions that <span class="vunlock">unlock</span> what's been buried.</p>
   </section>
 
@@ -1539,6 +1643,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
   <svg class="dkline" id="dkline" aria-hidden="true"><path id="dkpath"/></svg>
   <p class="dksay st t1">Real change begins in the conversations most people rush past,</p>
   <svg class="vkey dkhole" id="dkhole" viewBox="0 0 80 120" aria-hidden="true"><rect class="plate" x="3" y="3" width="74" height="114" rx="30"/><path class="hole" d="M40,30 a14,14 0 1 1 -0.01,0 Z M33,52 L47,52 L52,90 L28,90 Z"/><g class="rays"><path d="M40,-14 v-10"/><path d="M76,2 l8,-8"/><path d="M4,2 l-8,-8"/></g></svg>
+  <div class="dkbeam" aria-hidden="true"><i style="left:47%;top:57%;animation-delay:-0.4s"></i><i style="left:68%;top:26%;animation-delay:-4.6s"></i><i style="left:55%;top:37%;animation-delay:-0.5s"></i><i style="left:40%;top:56%;animation-delay:-0.9s"></i><i style="left:46%;top:65%;animation-delay:-2.8s"></i><i style="left:31%;top:39%;animation-delay:-1.7s"></i><i style="left:64%;top:25%;animation-delay:-1.4s"></i><i style="left:41%;top:71%;animation-delay:-3.5s"></i><i style="left:62%;top:33%;animation-delay:-0.7s"></i></div>
   <p class="dkb st t3">in the questions that <span class="vunlock">unlock</span> what's been buried.</p>
 </section>
 <section class="dwork shut" id="dwork" aria-label="The Work" aria-hidden="true">
@@ -1615,7 +1720,7 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   const hintEls=[...document.querySelectorAll(".hint")], heroLine=document.getElementById("heroline");
   const opening=$("opening"), figure=$("figure"), heroPath=$("heroPath"), scribble=$("scribble");
   const lightpool=$("lightpool"), flame=$("flame"), plane=$("plane"), contrailReveal=$("contrailReveal");
-  const bulbfil=$("im-bulbfil"), ember=$("ember"), basant=$("basant"), bhero=$("bhero"), bcut=$("bcut"), bcutstr=$("bcutstr"), cab=$("cab"), beacon=$("beacon"), tboat=$("tboat"), wins=$("wins"), tsky=$("tsky"), rink=$("rink"), bgBase=$("bgBase"), bgNext=$("bgNext"), glow1=$("glow1"), glow2=$("glow2"), progressBar=$("progress");
+  const bulbfil=$("im-bulbfil"), ember=$("ember"), basant=$("basant"), bhero=$("bhero"), bcut=$("bcut"), bcutstr=$("bcutstr"), cab=$("cab"), beacon=$("beacon"), tboat=$("tboat"), wins=$("wins"), tsky=$("tsky"), rink=$("rink"), scenes=$("scenes"), sstars=$("sstars"), sgears=$("sgears"), scrackp=$("scrackp"), scrack=$("scrack"), sicons=$("sicons"), shouse=$("shouse"), sfam=$("sfam"), sdrv=$("sdrv"), sgearL=[...document.querySelectorAll(".sgear")], bgBase=$("bgBase"), bgNext=$("bgNext"), glow1=$("glow1"), glow2=$("glow2"), progressBar=$("progress");
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
   const START=[1000,330];   // where the world's thread picks up the opening line
@@ -1706,11 +1811,13 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     for(const [,j] of near) art(`M${n[0]},${n[1]} L${nodes[j][0]},${nodes[j][1]}`,Math.min(n[0],nodes[j][0])-80,Math.max(n[0],nodes[j][0]),"soft");});
   nodes.forEach((n,i)=>dot(n[0],n[1],i%4===1?8:5,n[0]-60,i%4===1?"acc":""));
   label(5600,314,"Business",5560); label(5820,306,"Healthcare",5780); label(6030,316,"Education",5980); label(6230,326,"Finance",6160);
+  art("M4990,600 L6600,600",4900,5600,"soft");
   art("M6600,600 L7860,600",6500,7300,"soft");
+  art("M7860,600 L9420,600",7800,8600,"soft");
   art("M7000,470 L6990,600 M7400,470 L7410,600 M7020,520 L7380,520",6950,7400);
   for(const x of [7090,7200,7310]){
     art(`M${x-16},470 L${x-19},442 L${x+19},442 L${x+16},470 M${x+19},449 q11,0 9,11 q-2,7 -10,7`,x-160,x-60);
-    art(`M${x-5},430 q-7,-9 0,-18 q7,-9 0,-18 M${x+6},430 q-7,-9 0,-18 q7,-9 0,-18`,x-90,x+10,"soft");}
+  }
   art("M7200,40 L7200,190",6980,7120,"soft");
   art("M7170,195 L7230,195 L7230,255 L7170,255 Z",7040,7160,"yellow");
   art("M7200,182.6 L7242.4,225 L7200,267.4 L7157.6,225 Z",7080,7200,"red");
@@ -2090,6 +2197,19 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
         {const mo=reduce?"1":clamp((tip-3080)/160).toFixed(2), to=reduce?"1":clamp((tip-3640)/220).toFixed(2); setS(cab,"opacity",mo); for(const e of [tboat,beacon,wins,tsky,rink]) setS(e,"opacity",to);}
         {const n=reduce?4:Math.max(0,Math.min(4,Math.floor((tip-3980)/110))); if(wins._n!==n){wins._n=n; wins.dataset.n=n;}}
         {const sn=c>0.002; if(bcut._s!==sn){bcut._s=sn; bcut.classList.toggle("snapped",sn); bcutstr.classList.toggle("snapped",sn);}}}}
+    {const on=tip>4500&&tip<9650; if(scenes._on!==on){scenes._on=on; scenes.style.opacity=on?1:0;}
+      if(on){setS(scenes,"transform",`translate3d(${(origin-x).toFixed(1)}px,${bandTop.toFixed(1)}px,0) scale(${kp.toFixed(4)})`);
+        const T=reduce?6300:tip;
+        setS(sstars,"opacity",(clamp((T-4950)/260)*(1-clamp((T-7350)/380))).toFixed(2));
+        const go=clamp((T-5200)/260)*(1-clamp((T-6470)/110)); setS(sgears,"opacity",go.toFixed(2));
+        if(go>0) for(const g of sgearL){ g._k=g._k||+g.dataset.k; setS(g,"transform",`rotate(${(T*g._k).toFixed(1)}deg)`); }
+        const cp=reduce?0:clamp((T-6110)/190), hp=reduce?1:clamp((T-6360)/110);
+        setS(scrackp,"strokeDashoffset",(1-cp).toFixed(3)); setS(scrack,"opacity",(.8*(1-hp)*clamp((6480-T)/40)).toFixed(2));
+        {const st=T<5560?"":(hp>=1?"on tog":(cp>0?"on shake":"on")); if(sicons._st!==st){sicons._st=st; sicons.className="sicons "+st;}
+         setS(sicons,"opacity",(1-clamp((T-6480)/90)).toFixed(2));}
+        setS(sfam,"opacity",(clamp((T-6520)/160)*(1-clamp((T-7880)/140))).toFixed(2));
+        {const n=reduce?5:Math.max(0,Math.min(5,Math.floor((T-6560)/70))); if(shouse._n!==n){shouse._n=n; shouse.dataset.n=n;}}
+        setS(sdrv,"opacity",(clamp((T-8380)/200)*(1-clamp((T-9400)/120))).toFixed(2));}}
     const kfly=tip>2900&&tip<2990&&!reduce;
     {const pc=document.getElementById("im-photo-c"); if(pc){const on=reduce||Ln>=PORT_KNOT; if(pc._on!==on){pc.classList.toggle("lit",on);pc._on=on;}}}
     {const hide=flying||kfly; if(nib._f!==hide){nib._f=hide; nib.style.opacity=hide?0:1;} if(plane._f!==flying){plane._f=flying; plane.style.opacity=flying?1:0;}}
@@ -2100,11 +2220,12 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     let ci=0; CH.forEach((c,i)=>{if(c.x<=tip) ci=i;});
     const t=reduce?1:clamp((tip-CH[ci].x)/320);
     const prevC=CH[Math.max(0,ci-1)], curC=CH[ci];
-    if(ci===0||t>=1){setS(bgBase,"background",curC.bg);setS(bgNext,"clipPath","circle(0px at 0 0)");}
+    if(ci===0||t>=1){setS(bgBase,"background",curC.bg);setS(bgNext,"maskImage","linear-gradient(transparent,transparent)");setS(bgNext,"webkitMaskImage","linear-gradient(transparent,transparent)");}
     else{
       setS(bgBase,"background",prevC.bg); setS(bgNext,"background",curC.bg);
-      const R=Math.hypot(Math.max(nibX,iw-nibX),Math.max(nibY,ih-nibY))*1.05*ease(t);
-      setS(bgNext,"clipPath",`circle(${R.toFixed(1)}px at ${nibX.toFixed(1)}px ${nibY.toFixed(1)}px)`);
+      const F=Math.max(160,iw*.16), R=(Math.hypot(Math.max(nibX,iw-nibX),Math.max(nibY,ih-nibY))*1.05+F)*ease(t);
+      const mg=`radial-gradient(circle at ${nibX.toFixed(1)}px ${nibY.toFixed(1)}px,#000 ${Math.max(0,R-F).toFixed(1)}px,transparent ${R.toFixed(1)}px)`;
+      setS(bgNext,"maskImage",mg); setS(bgNext,"webkitMaskImage",mg);
     }
     const useC=(ci>0&&t<0.45)?prevC:curC;
     if(DK&&DK.classList.contains("open")&&!(WP&&WP.classList.contains("open"))){ if(lastC!=="key"){setPalette({bg:P.paper,fg:P.ink,acc:P.red});lastC="key";} } else if(WP&&WP.classList.contains("open")&&wOff<1){ if(lastC!=="work"){setPalette({bg:P.ink,fg:P.paper,acc:P.yellow});lastC="work";} } else if(WP&&WP.classList.contains("open")){ if(lastC!==CH[6]){setPalette(CH[6]);lastC=CH[6];} bgBase.style.background=CH[6].bg; bgNext.style.clipPath="circle(0px at 0 0)"; } else if(useC!==lastC){setPalette(useC);lastC=useC;}
@@ -2285,7 +2406,8 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
     s.mWave=mk("path",{"clip-rule":"evenodd"},out);
     const clp=mk("clipPath",{id:"vwc"+i},defs); s.cWave=mk("path",{d:s.wave},clp);
     s.path.setAttribute("clip-path",`url(#vwm${i})`); s.path2=mk("path",{"clip-path":`url(#vwc${i})`,class:"vprev"},s.svg);
-    s.sec.insertBefore(cap,s.spill.nextSibling);});
+    s.sec.insertBefore(cap,s.spill.nextSibling);
+    {const bl=document.createElement("div"); bl.className="vbleed"; bl.style.background=`linear-gradient(${s.prevBg},${s.prevBg}00)`; s.sec.insertBefore(bl,cap);}});
   const X0=24; let VH=0;
   const LAND=[[[8,-80],[10,-85],[13,-88],[15,-93],[17,-100],[20,-105],[23,-110],[28,-112],[31,-114],[24,-110],[32,-117],[35,-121],[40,-124],[46,-124],[49,-125],[54,-130],[58,-137],[60,-146],[59,-152],[57,-157],[60,-165],[66,-166],[71,-156],[70,-140],[69,-128],[70,-115],[68,-100],[66,-88],[60,-94],[55,-83],[52,-79],[58,-77],[62,-75],[60,-65],[55,-60],[52,-56],[47,-53],[46,-60],[44,-66],[42,-70],[40,-74],[35,-76],[32,-80],[27,-80],[25,-80.5],[29,-83],[30,-88],[29,-94],[26,-97],[22,-98],[19,-96],[18,-94],[21,-90],[21,-87],[18,-88],[16,-88],[15,-84],[11,-84],[9,-79]],[[60,-44],[65,-40],[70,-22],[76,-19],[82,-30],[81,-60],[76,-70],[70,-54],[64,-51],[60,-44]],[[12,-72],[11,-64],[9,-61],[5,-52],[2,-50],[-2,-44],[-5,-36],[-8,-35],[-13,-39],[-18,-39],[-23,-42],[-25,-48],[-29,-49],[-34,-53],[-36,-57],[-39,-62],[-42,-64],[-46,-67],[-50,-69],[-53,-69],[-55,-67],[-54,-72],[-50,-75],[-45,-74],[-40,-73],[-33,-72],[-27,-71],[-18,-70],[-14,-76],[-6,-81],[-2,-80],[1,-79],[7,-77],[9,-76],[11,-73]],[[35,-6],[37,-1],[37,10],[33,11],[32,20],[31,25],[31,32],[28,33],[22,37],[15,39],[12,43],[11,51],[5,48],[0,42],[-5,39],[-10,40],[-15,40],[-20,35],[-25,33],[-30,31],[-34,26],[-35,20],[-33,18],[-29,16],[-22,14],[-17,12],[-12,14],[-6,12],[-1,9],[4,9],[4,6],[6,1],[5,-4],[6,-10],[10,-14],[14,-17],[21,-17],[26,-15],[30,-10],[33,-8],[35,-6]],[[36,-6],[37,-9],[43,-9],[43,-2],[46,-1],[48,-5],[49,0],[51,2],[53,5],[54,9],[57,8],[55,11],[54,14],[55,19],[59,23],[60,29],[65,25],[66,22],[63,18],[59,18],[58,12],[59,10],[58,6],[62,5],[66,13],[69,16],[71,26],[69,33],[66,40],[68,44],[69,55],[70,60],[73,70],[73,80],[60,100],[22,100],[16,95],[21,92],[22,89],[16,82],[13,80],[8,77],[16,73],[21,72],[24,67],[25,62],[25,57],[22,59],[17,52],[13,45],[15,42],[20,39],[25,37],[29,35],[31,34],[34,36],[36,36],[36,30],[37,27],[40,27],[41,26],[38,24],[37,22],[40,20],[42,19],[45,14],[45,13],[44,13],[42,16],[40,18],[38,16],[40,15],[42,12],[44,12],[44,9],[43,7],[43,3],[41,2],[39,0],[37,-2],[36,-6]],[[50,-5],[51,1],[53,0],[55,-2],[58,-3],[58,-6],[56,-6],[54,-3],[52,-5],[50,-5]]];
   const SIG=[[[[23.6,-49.1],[21.8,-45.5],[20.0,-43.6],[16.4,-41.8],[12.7,-41.8],[10.9,-45.5],[10.9,-49.1],[12.7,-54.5],[16.4,-58.2],[21.8,-60.0],[27.3,-60.0],[30.9,-58.2],[32.7,-54.5],[32.7,-47.3],[30.9,-41.8],[27.3,-34.5],[21.8,-29.1],[14.5,-23.6],[10.9,-21.8],[5.5,-21.8],[3.6,-23.6],[3.6,-27.3],[5.5,-29.1],[10.9,-29.1],[14.5,-27.3],[16.4,-25.5],[18.2,-21.8],[18.2,-16.4],[16.4,-10.9],[14.5,-7.3],[10.9,-1.8],[7.3,-0.0],[5.5,-1.8],[5.5,-5.5],[7.3,-10.9],[10.9,-16.4],[16.4,-21.8],[21.8,-25.5],[32.7,-30.9]],[[49.1,-38.2],[45.5,-38.2],[41.8,-36.4],[40.0,-34.5],[38.2,-30.9],[38.2,-27.3],[40.0,-23.6],[43.6,-21.8],[47.3,-21.8],[50.9,-23.6],[52.7,-25.5],[54.5,-29.1],[54.5,-32.7],[52.7,-36.4],[49.1,-38.2],[47.3,-36.4],[47.3,-32.7],[49.1,-29.1],[52.7,-27.3],[58.2,-27.3],[61.8,-29.1],[63.6,-30.9]],[[63.6,-30.9],[67.3,-36.4],[72.7,-45.5],[74.5,-49.1],[76.4,-54.5],[76.4,-58.2],[74.5,-60.0],[70.9,-58.2],[69.1,-54.5],[67.3,-47.3],[65.5,-36.4],[63.6,-21.8]],[[63.6,-21.8],[65.5,-27.3],[67.3,-30.9],[70.9,-36.4],[74.5,-38.2],[78.2,-38.2],[80.0,-36.4],[80.0,-32.7],[78.2,-27.3],[78.2,-23.6],[80.0,-21.8],[81.8,-21.8],[85.5,-23.6],[87.3,-25.5],[90.9,-30.9]],[[107.3,-32.7],[105.5,-36.4],[101.8,-38.2],[98.2,-38.2],[94.5,-36.4],[92.7,-34.5],[90.9,-30.9],[90.9,-27.3],[92.7,-23.6],[96.4,-21.8],[100.0,-21.8],[103.6,-23.6],[105.5,-27.3],[109.1,-38.2],[107.3,-29.1],[107.3,-23.6],[109.1,-21.8],[110.9,-21.8],[114.5,-23.6],[116.4,-25.5],[120.0,-30.9]],[[125.5,-47.3],[125.5,-45.5],[127.3,-45.5],[127.3,-47.3],[125.5,-47.3]],[[120.0,-30.9],[123.6,-38.2],[120.0,-27.3],[120.0,-23.6],[121.8,-21.8],[123.6,-21.8],[127.3,-23.6],[129.1,-25.5],[132.7,-30.9]],[[132.7,-30.9],[136.4,-36.4],[141.8,-45.5],[143.6,-49.1],[145.5,-54.5],[145.5,-58.2],[143.6,-60.0],[140.0,-58.2],[138.2,-54.5],[136.4,-47.3],[134.5,-34.5],[134.5,-23.6],[136.4,-21.8],[138.2,-21.8],[141.8,-23.6],[145.5,-27.3],[147.3,-32.7],[147.3,-38.2],[149.1,-30.9],[150.9,-29.1],[154.5,-29.1],[158.2,-30.9]]],[[[21.8,-49.1],[21.8,-47.3],[23.6,-45.5],[27.3,-45.5],[30.9,-47.3],[32.7,-50.9],[32.7,-54.5],[30.9,-58.2],[27.3,-60.0],[21.8,-60.0],[16.4,-58.2],[12.7,-54.5],[9.1,-49.1],[7.3,-45.5],[5.5,-38.2],[5.5,-30.9],[7.3,-25.5],[9.1,-23.6],[12.7,-21.8],[16.4,-21.8],[21.8,-23.6],[25.5,-27.3],[27.3,-30.9]],[[36.4,-30.9],[40.0,-36.4],[45.5,-45.5],[47.3,-49.1],[49.1,-54.5],[49.1,-58.2],[47.3,-60.0],[43.6,-58.2],[41.8,-54.5],[40.0,-47.3],[38.2,-36.4],[36.4,-21.8]],[[36.4,-21.8],[38.2,-27.3],[40.0,-30.9],[43.6,-36.4],[47.3,-38.2],[50.9,-38.2],[52.7,-36.4],[52.7,-32.7],[50.9,-27.3],[50.9,-23.6],[52.7,-21.8],[54.5,-21.8],[58.2,-23.6],[60.0,-25.5],[63.6,-30.9]],[[70.9,-30.9],[69.1,-29.1],[70.9,-27.3],[72.7,-29.1],[70.9,-30.9]]]];
