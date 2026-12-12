@@ -2547,7 +2547,9 @@ window.__setChrome=function(bg,fg,acc){ const de=document.documentElement; if(!b
   secs.forEach((s,i)=>{const prev=i?secs[i-1].sec:root.querySelector(".vhero");s.prevBg=getComputedStyle(prev).getPropertyValue("--sbg").trim();s.sec.style.background=s.prevBg;});
   // each chapter opens under a soft hand-drawn curve in the previous chapter's colour (static shapes: no masks, which iPhones repaint badly)
   secs.forEach((s,i)=>{const cap=mk("svg",{class:"vcap",viewBox:"0 0 400 56",preserveAspectRatio:"none","aria-hidden":"true"});
-    s.wave=i%2?"M0,0 H400 V38 C330,12 262,14 196,32 C126,50 56,46 0,18 Z":"M0,0 H400 V14 C352,44 286,52 214,34 C150,18 78,14 0,40 Z";
+    // waves only where the story turns (chosen by vote: opening, Spark, Edges, Family, Drives, Travels, Off the Clock); clean straight cuts elsewhere
+    {const WV=["map","spark","edges","home","drives","travels","off"], k=WV.indexOf(s.name);
+     s.wave=k<0?"M0,0 H400 V1 H0 Z":(k%2?"M0,0 H400 V38 C330,12 262,14 196,32 C126,50 56,46 0,18 Z":"M0,0 H400 V14 C352,44 286,52 214,34 C150,18 78,14 0,40 Z");}
     mk("path",{d:s.wave,fill:s.prevBg},cap);
     // the line keeps the previous chapter's colour across this wave, and changes exactly where the background does
     // two plain clip-paths (the wave, and everything but the wave): no masks, which iPhones re-render on every frame of drawing
