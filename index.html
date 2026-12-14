@@ -1183,8 +1183,9 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 .ffly{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF07A;box-shadow:0 0 8px 2px rgba(255,230,90,.7);animation:fwander var(--fd) ease-in-out var(--fl) infinite alternate,fblink var(--fb) ease-in-out infinite alternate}
 @keyframes fwander{from{transform:translate(0,0)}to{transform:translate(var(--fx),var(--fy))}}
 @keyframes fblink{from{opacity:.15}to{opacity:1}}
-.vs > .vspool{right:30px;top:auto;bottom:64px;width:58px;height:71px;transform:rotate(-8deg)}
-.vspool .wind{animation:windp 3s linear infinite}
+.vs > .vspool{right:16px;top:auto;bottom:34px;width:58px;height:71px;transform:rotate(-8deg)}
+.vs > .vredthr{left:0;top:0;width:100%;overflow:visible;pointer-events:none}
+.vredthr path{fill:none;stroke:#EE1C25;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 99999}
 @keyframes windp{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 .vs > .vskies{left:0;top:0;width:100%;height:100%;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.sneedle,.sflame,.sky,.sky svg,.ffly,.vspool .wind{animation:none!important}.sky{opacity:.8}}
@@ -3271,6 +3272,31 @@ html:not(.heroready) .vnav{opacity:0}
    else if(/frugalspark\.ca/.test(h)) send('Frugal Spark click',{where});
    else if(h.startsWith('mailto:')) send('Email click',{where});
    else if(a.id==='copyMail'||a.id==='vcopy') send('Email copied',{where:a.id==='vcopy'?'phone':'desktop'}); },true);
+})();
+</script>
+<script>
+/* phone: a red thread runs under the Snapshots prints, down the right edge and into the spool, then reels in as you scroll.
+   Each section clips its own content, so the thread is two pieces that meet exactly at the boundary. */
+(()=>{const sn=document.querySelector('#vstory [data-route="snaps"]'), th=document.querySelector('#vstory [data-route="thread"]'), sp=th&&th.querySelector('.vspool'); if(!sn||!th||!sp) return;
+ const NS='http://www.w3.org/2000/svg';
+ const mkSvg=host=>{const v=document.createElementNS(NS,'svg'); v.setAttribute('class','vscene vredthr'); v.setAttribute('aria-hidden','true'); const p=document.createElementNS(NS,'path'); v.appendChild(p); host.appendChild(v); return [v,p];};
+ const [v1,p1]=mkSvg(sn), [v2,p2]=mkSvg(th);
+ const wind=sp.querySelector('.wind'); let L1=0,L2=0, built=false;
+ function build(){ if(!sn.offsetWidth) return; const W=sn.clientWidth, H1=sn.offsetHeight, H2=th.offsetHeight, sr=sp.getBoundingClientRect(), tr=th.getBoundingClientRect();
+   const sx=sr.right-tr.left-6, sy=(sr.top-tr.top)+sr.height*.52, y0=H1-30, ex=W-14;
+   v1.setAttribute('height',H1); v1.setAttribute('viewBox',`0 0 ${W} ${H1}`); v2.setAttribute('height',H2); v2.setAttribute('viewBox',`0 0 ${W} ${H2}`);
+   p1.setAttribute('d',`M40,${y0} Q${W*.22},${y0+12} ${W*.4},${y0} T${W*.75},${y0+2} Q${ex},${y0-4} ${ex},${H1}`);
+   p2.setAttribute('d',`M${ex},0 L${ex},${sy-70} Q${ex},${sy-8} ${sx},${sy}`);
+   L1=p1.getTotalLength(); L2=p2.getTotalLength(); built=true; tick(); }
+ const seg=(p,lo,hi,len)=>{ if(hi<=lo){p.style.strokeDasharray=`0 ${(len*3).toFixed(0)}`;return;} p.style.strokeDasharray=`${(hi-lo).toFixed(1)} ${(len*3).toFixed(0)}`; p.style.strokeDashoffset=(-lo).toFixed(1); };
+ function tick(){ if(!built) return; const vh=innerHeight, s=sn.getBoundingClientRect(), r=sp.getBoundingClientRect(), L=L1+L2;
+   const D=r.top-s.bottom, draw=Math.min(1,Math.max(0,(vh*.9+D-r.top)/(D+vh*.12)));   /* fully drawn once the spool is 78% down the screen */
+   const reel=Math.min(1,Math.max(0,(vh*.7-r.top)/240));
+   const b=L*draw, a=(L-18)*reel;
+   seg(p1,Math.max(0,a),Math.min(b,L1),L1); seg(p2,Math.max(0,a-L1),Math.min(b-L1,L2),L2);
+   if(wind) wind.style.transform=`translateY(${(-(a*.3)%14).toFixed(2)}px)`; }
+ let q=false; addEventListener('scroll',()=>{ if(q) return; q=true; requestAnimationFrame(()=>{q=false; tick();}); },{passive:true});
+ let t; const rb=()=>{clearTimeout(t); t=setTimeout(build,150);}; addEventListener('resize',rb); addEventListener('load',rb); if(document.fonts) document.fonts.ready.then(rb); rb(); setTimeout(build,1600);
 })();
 </script>
 </body>
