@@ -3215,5 +3215,25 @@ html:not(.heroready) .vnav{opacity:0}
  els.forEach(e=>io.observe(e));
  setInterval(()=>els.forEach(e=>{ if(e.classList.contains("on"))return; const r=e.getBoundingClientRect(), c=e.closest(".cap"); if(r.left>innerWidth*.05&&r.right<innerWidth*.95&&r.width>0&&(!c||+getComputedStyle(c).opacity>.6)) e.classList.add("on"); }),400);})();
 </script>
+<script>
+/* phone: tie each Lahore kite string down to a rooftop of the skyline below it */
+(()=>{const PROF=[0.98,0.643,0.602,0.589,0.642,0.711,0.775,0.775,0.751,0.751,0.775,0.673,0.677,0.751,0.751,0.775,0.775,0.751,0.711,0.617,0.568,0.607,0.711,0.98,1,0.979,0.884,0.884,0.804,0.465,0.393,0.74,0.884,0.884,0.968,1,1,0.864,0.808,0.8,0.739,0.69,0.673,0.667,0.668,0.677,0.704,0.797,0.787,0.816,0.996];
+ const ROOFS=[3,19,43], MINAR=30; // gate left tower, gate right tower, dome; the cut kite ties to the minar
+ const endOf=d=>{const n=d.match(/-?\d+(\.\d+)?/g).map(Number); return [n[n.length-2],n[n.length-1]];};
+ function tie(){const hs=document.querySelector('.vhandsun'), sky=document.querySelector('.vsky-lhr'); if(!hs||!sky||!sky.offsetWidth) return;
+  const r=sky.getBoundingClientRect(), w=Math.min(.72*innerWidth,390), ih=w*759/1077, il=r.left+(r.width-w)/2, it=r.bottom-ih;
+  const roof=i=>[il+w*i/50, it+ih*PROF[i]+9];
+  const ks=[...hs.querySelectorAll('.vkites > .vbk')].map(k=>{const prev=k.style.transform; k.style.animation='none'; k.style.transform='none'; const a=k.getBoundingClientRect(); k.style.animation=''; k.style.transform=prev;
+     const cut=k.classList.contains('vcutsw'), p=cut?k.querySelector('.vcutstr path'):k.querySelector(':scope > svg path'); p._d0=p._d0||p.getAttribute('d');
+     const e=cut?[0,0]:endOf(p._d0); return {k,p,cut,ax:a.left,ay:a.top,kx:a.left+e[0]};});
+  const free=ks.filter(o=>!o.cut).sort((a,b)=>a.kx-b.kx);
+  free.forEach((o,n)=>{o.t=roof(ROOFS[Math.min(n,ROOFS.length-1)]);}); ks.filter(o=>o.cut).forEach(o=>o.t=roof(MINAR));
+  ks.forEach(o=>{const dx=o.t[0]-o.ax, dy=o.t[1]-o.ay;
+   if(o.cut){o.p.setAttribute('d',o.p._d0+` L${(-26+dx).toFixed(1)},${(170+dy).toFixed(1)}`);}
+   else {const e=endOf(o.p._d0), cx=(dx+e[0])/2+(e[0]>dx?-10:10), cy=(dy+e[1])/2; o.p.setAttribute('d',`M${dx.toFixed(1)},${dy.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${e[0]},${e[1]}`);}
+   o.k.style.transformOrigin=`${dx.toFixed(1)}px ${dy.toFixed(1)}px`;});}
+ let t; const go=()=>{clearTimeout(t); t=setTimeout(tie,120);};
+ addEventListener('resize',go); addEventListener('load',go); if(document.fonts) document.fonts.ready.then(go); go(); setTimeout(tie,1500);})();
+</script>
 </body>
 </html>
