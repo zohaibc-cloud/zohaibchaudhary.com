@@ -1150,6 +1150,14 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 .vs .vedge{font-size:clamp(30px,8.6vw,38px);line-height:1.12}
 .vs .vedgesub{margin-top:.2em}
 @media (prefers-reduced-motion:reduce){.torn::before{transform:rotate(-2.2deg)!important;transition:none}.inkline path{stroke-dashoffset:0!important;transition:none}}
+/* phone: "together." assembles from scattered letters */
+.vtog .tg{display:inline-block;white-space:nowrap}
+.vtog .tg span{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7);transition:transform 1.3s cubic-bezier(.2,.9,.25,1) calc(.15s + var(--i) * .07s),opacity .6s calc(.15s + var(--i) * .07s)}
+.vtog.in .tg span{opacity:1;transform:none}
+.vtog.in .tg{animation:tgpulse 1s ease-out 2.1s 1}
+@keyframes tgpulse{0%{text-shadow:0 0 0 rgba(252,223,3,0)}40%{text-shadow:0 0 22px rgba(252,223,3,.55)}100%{text-shadow:0 0 0 rgba(252,223,3,0)}}
+.vtog.rv{transform:none}
+@media (prefers-reduced-motion:reduce){.vtog .tg span{opacity:1!important;transform:none!important;transition:none}.vtog.in .tg{animation:none}}
 /* ===== batch 3 ===== */
 .sspool{position:absolute;width:90px;height:110px;transform:rotate(-8deg);animation:spwob 3.4s ease-in-out infinite alternate}
 @keyframes spwob{from{transform:rotate(-11deg)}to{transform:rotate(-5deg)}}
@@ -1643,8 +1651,7 @@ html.heroready .vname span:last-child,html.heroready .bigname span:last-child{ba
 
   <section class="vs" data-route="together" style="--sbg:#0A090B;--sfg:#F3F3F3;--sacc:#FCDF03">
     <p class="vsay rv">So we fix them,</p>
-    <p class="vtog rv">together.</p>
-    <svg class="vlink rv" viewBox="0 0 300 54" aria-hidden="true"><g class="ln"><path d="M10,30 L105,14"/><path d="M105,14 L200,40"/><path d="M200,40 L290,20"/></g><g class="nd"><circle cx="10" cy="30" r="6"/><circle cx="105" cy="14" r="4.5"/><circle cx="200" cy="40" r="4.5"/><circle cx="290" cy="20" r="6"/></g><circle class="vpl" r="3.2" cx="10" cy="30" style="--bx:95px;--by:-16px;animation-delay:0.00s"/><circle class="vpl" r="3.2" cx="105" cy="14" style="--bx:95px;--by:26px;animation-delay:0.45s"/><circle class="vpl" r="3.2" cx="200" cy="40" style="--bx:90px;--by:-20px;animation-delay:0.90s"/></svg>
+    <p class="vtog rv" aria-label="together."><span class="tg" aria-hidden="true"><span style="--x:-120px;--y:-90px;--r:-24deg;--i:0">t</span><span style="--x:80px;--y:-140px;--r:18deg;--i:1">o</span><span style="--x:-60px;--y:120px;--r:-30deg;--i:2">g</span><span style="--x:140px;--y:60px;--r:22deg;--i:3">e</span><span style="--x:-150px;--y:30px;--r:-14deg;--i:4">t</span><span style="--x:40px;--y:150px;--r:26deg;--i:5">h</span><span style="--x:110px;--y:-70px;--r:-20deg;--i:6">e</span><span style="--x:-90px;--y:-150px;--r:16deg;--i:7">r</span><span style="--x:150px;--y:120px;--r:30deg;--i:8">.</span></span></p>
   </section>
 
   <section data-route="home" class="vs" style="--sbg:#0A8FB6;--sfg:#F3F3F3;--sacc:#FCDF03">
